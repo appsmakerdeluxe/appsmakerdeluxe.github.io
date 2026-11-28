@@ -216,6 +216,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Heilpflanzen & Kräuterlexikon',
         description: 'Kompaktes Offline-Lexikon für Heilpflanzen und Küchenkräuter mit Saisonzeiten, Sammelbuch, Verwechslungswarnungen und Botanikwissen. 100 % offline und werbefrei.',
       },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Weihnachts-Wimmelbild & Rätsel',
+        description: 'Märchenhaftes Weihnachts-Wimmelbildabenteuer in Sternwinkel mit sechs liebevoll gestalteten Schauplätzen, kniffligen Rätseln und einer warmen Geschichte. 100 % offline und werbefrei.',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -493,6 +498,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Herbalunio',
         tag: 'Herbal & Medicinal Plant Guide',
         description: 'Compact offline guide to medicinal herbs and kitchen plants featuring harvest seasons, a field journal, lookalike warnings, and botanical insights. 100% offline and ad-free.',
+      },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Christmas Hidden-Object Mystery',
+        description: 'A heartwarming Christmas hidden-object adventure in Sternwinkel featuring six richly illustrated scenes, clever puzzles, and a festive story. 100% offline and ad-free.',
       },
     },
     statement: {
@@ -772,6 +782,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Guide des Plantes Médicinales',
         description: 'Guide compact hors ligne des plantes médicinales et herbes aromatiques avec périodes de récolte, carnet de cueillette et conseils botaniques. 100 % hors ligne et sans pub.',
       },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Objets cachés & énigmes de Noël',
+        description: 'Une aventure féerique d’objets cachés de Noël à Sternwinkel avec six scènes illustrées, des énigmes astucieuses et une histoire chaleureuse. 100 % hors ligne et sans pub.',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -1049,6 +1064,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Herbalunio',
         tag: 'Guía de Plantas Medicinales',
         description: 'Guía compacta sin conexión de plantas medicinales y aromáticas con temporadas de recolección, diario de campo y consejos botánicos. 100 % sin conexión y sin anuncios.',
+      },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Aventura navideña de objetos ocultos',
+        description: 'Una entrañable aventura navideña de objetos ocultos en Sternwinkel con seis escenarios ilustrados, ingeniosos rompecabezas y una historia festiva. 100 % sin conexión y sin anuncios.',
       },
     },
     statement: {
@@ -1328,6 +1348,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'دليل الأعشاب والنباتات الطبية',
         description: 'دليل مدمج يعمل بلا إنترنت للنباتات الطبية والأعشاب مع مواسم الحصاد وسجل الملاحظات والتحذيرات النباتية. 100% بدون إنترنت وخالٍ من الإعلانات.',
       },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'مغامرة أشياء مخفية وألغاز شتوية',
+        description: 'مغامرة شتوية دافئة للأشياء المخفية في شتيرنوينكل تضم ستة مشاهد مرسومة بعناية وألغازاً ذكية وقصة مؤثرة. 100% بدون إنترنت وخالٍ من الإعلانات.',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -1605,6 +1630,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Herbalunio',
         tag: 'راهنمای گیاهان دارویی و سبزیجات',
         description: 'راهنمای کم‌حجم و آفلاین برای گیاهان دارویی و خوراکی با زمان برداشت، دفترچه یادداشت، هشدارهای تشخیصی و دانش گیاه‌شناسی. ۱۰۰٪ آفلاین و بدون تبلیغات.',
+      },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'ماجراجویی اشیای پنهان و معمای زمستانی',
+        description: 'ماجراجویی دل‌نشین اشیای پنهان در روستای برفی اشترن‌وینکل با شش صحنه مصور، معماهای هوشمندانه و داستانی گرم. ۱۰۰٪ آفلاین و بدون تبلیغات.',
       },
     },
     statement: {
@@ -1884,6 +1914,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: '薬草・ハーブ事典',
         description: '薬草・ハーブを収録した完全オフライン事典。採取時期、野帳、類似種の見分け方、植物学知識を網羅。広告なし・100%オフライン。',
       },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'クリスマス探し物＆謎解き冒険',
+        description: '雪の村シュテルンヴィンケルを舞台に、6つの美しいシーンと多彩なパズル、心温まる物語を楽しめるクリスマス探し物アドベンチャー。広告なし・100%オフライン。',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -2161,6 +2196,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Herbalunio',
         tag: '草药与药用植物图鉴',
         description: '草药与药用植物紧凑型离线图鉴，包含采摘季节、野外笔记、易混淆植物警示与植物学知识。100%离线，纯净无广告。',
+      },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: '圣诞寻物与解谜冒险',
+        description: '在雪夜村庄星角展开温馨的圣诞寻物冒险，包含六个精美插画场景、巧思谜题与动人故事。100%离线，纯净无广告。',
       },
     },
     statement: {
@@ -2440,6 +2480,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Guida alle Piante ed Erbe',
         description: 'Guida tascabile offline a piante medicinali ed erbe aromatiche con calendari di raccolta, diario di campo e note botaniche. 100% offline e senza pubblicità.',
       },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Avventura natalizia di oggetti nascosti',
+        description: 'Una calda avventura natalizia di oggetti nascosti a Sternwinkel con sei scenari illustrati, enigmi ingegnosi e una storia toccante. 100% offline e senza pubblicità.',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -2717,6 +2762,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Herbalunio',
         tag: 'Guia de Plantas Medicinais',
         description: 'Guia compacto offline de plantas medicinais e ervas aromáticas com épocas de colheita, diário de campo e orientações botânicas. 100% offline e sem anúncios.',
+      },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Aventura natalina de objetos ocultos',
+        description: 'Uma encantadora aventura natalina de objetos ocultos em Sternwinkel com seis cenários ilustrados, quebra-cabeças criativos e uma história acolhedora. 100% offline e sem anúncios.',
       },
     },
     statement: {
@@ -2996,6 +3046,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Справочник трав и растений',
         description: 'Компактный офлайн-справочник по лекарственным и кулинарным травам с календарем сбора, дневником находок и ботаническими данными. 100% офлайн и без рекламы.',
       },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Рождественский поиск предметов и загадки',
+        description: 'Уютное рождественское приключение с поиском предметов в Штернвинкеле: шесть атмосферных сцен, увлекательные головоломки и добрая история. 100% офлайн и без рекламы.',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -3273,6 +3328,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Herbalunio',
         tag: 'Şifalı Bitkiler Rehberi',
         description: 'Şifalı bitkiler ve mutfak otları için derlenmiş, hasat takvimi, toplama günlüğü ve botanik bilgiler içeren pratik rehber. %100 çevrimdışı ve reklamsız.',
+      },
+      noelstoria: {
+        name: 'Noelstoria',
+        tag: 'Kış Gizli Nesne ve Bulmaca Macerası',
+        description: 'Sternwinkel’de altı özenle çizilmiş sahne, zekice bulmacalar ve sıcak bir hikâye sunan büyülü bir kış gizli nesne macerası. %100 çevrimdışı ve reklamsız.',
       },
     },
     statement: {

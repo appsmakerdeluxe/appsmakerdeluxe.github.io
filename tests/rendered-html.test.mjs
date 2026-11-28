@@ -53,7 +53,9 @@ test("renders the finished German portfolio with real app links", async () => {
     "com.appsmakerdeluxe.rotiluma",
     "com.appsmakerdeluxe.petalnori",
     "com.appsmakerdeluxe.herbalunio",
+    "com.appsmakerdeluxe.noelstoria",
   ]) assert.match(html, new RegExp(appId.replaceAll(".", "\\.")));
+  assert.match(html, /Noelstoria/);
   assert.match(html, /Herbalunio/);
   assert.match(html, /Mosaquli/);
   assert.match(html, /Rotiluma/);
@@ -126,6 +128,7 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /https:\/\/appgallery\.huawei\.com\/app\/C119601413/);
   assert.match(html, /https:\/\/appgallery\.huawei\.com\/app\/C119700797/);
   assert.match(html, /https:\/\/appgallery\.huawei\.com\/app\/C119718957/);
+  assert.match(html, /https:\/\/appgallery\.huawei\.com\/app\/C120031841/);
   assert.match(html, /app-secondary-huawei-link/);
   assert.match(html, /app-link-main/);
   assert.doesNotMatch(html, /itchio|header-itch-btn|footer-itch-link/);
@@ -176,6 +179,9 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.equal(dict.apps.beatskieslite.name, "BeatSkies Lite", `BeatSkies Lite name is localized for ${lang.code}`);
     assert.ok(dict.apps.beatskieslite.tag, `beatskieslite tag exists for ${lang.code}`);
     assert.ok(dict.apps.beatskieslite.description, `beatskieslite description exists for ${lang.code}`);
+    assert.ok(dict.apps.noelstoria.name, `noelstoria exists for ${lang.code}`);
+    assert.ok(dict.apps.noelstoria.tag, `noelstoria tag exists for ${lang.code}`);
+    assert.ok(dict.apps.noelstoria.description, `noelstoria description exists for ${lang.code}`);
     if (lang.code === "de") {
       assert.match(dict.apps.brewvori.tag, /Kaffee/);
       assert.match(dict.apps.brewvori.description, /Kaffeewissen/);
@@ -230,6 +236,7 @@ test("keeps final assets and accessibility safeguards in place", async () => {
   await access(new URL("../public/apps/herbalunio.webp", import.meta.url));
   await access(new URL("../public/apps/brewvori-feature.webp", import.meta.url));
   await access(new URL("../public/apps/beatskieslite-feature.webp", import.meta.url));
+  await access(new URL("../public/apps/noelstoria-feature.webp", import.meta.url));
   await access(new URL("../public/trailer-solitowers.webp", import.meta.url));
   await access(new URL("../public/youtube-avatar.webp", import.meta.url));
   await access(new URL("../public/logo-mark.webp", import.meta.url));

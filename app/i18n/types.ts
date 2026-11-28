@@ -99,6 +99,7 @@ export interface TranslationSchema {
     herbalunio: AppItemTranslation;
     brewvori: AppItemTranslation;
     beatskieslite: AppItemTranslation;
+    noelstoria: AppItemTranslation;
   };
   statement: {
     eyebrow: string;
