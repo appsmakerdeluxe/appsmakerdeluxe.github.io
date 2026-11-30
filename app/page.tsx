@@ -5,7 +5,7 @@
 import React from "react";
 import ContactForm from "./ContactForm";
 import LanguageSelector from "./components/LanguageSelector";
-import ChristmasDecor from "./components/ChristmasDecor";
+import SeasonalDecor from "./components/SeasonalDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AppsMakerDeluxeStudios";
@@ -443,7 +443,7 @@ function PortfolioView() {
       </header>
 
       <section className="hero" id="top">
-        <ChristmasDecor />
+        <SeasonalDecor />
         <div className="hero-glow glow-one" aria-hidden="true" />
         <div className="hero-glow glow-two" aria-hidden="true" />
         <div className="eyebrow">
