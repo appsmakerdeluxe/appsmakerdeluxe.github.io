@@ -5,6 +5,7 @@
 import React from "react";
 import ContactForm from "./ContactForm";
 import LanguageSelector from "./components/LanguageSelector";
+import ChristmasDecor from "./components/ChristmasDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AppsMakerDeluxeStudios";
@@ -353,6 +354,7 @@ const initialMainApp = APPS_META.find((a) => a.key === "daymigo")!;
 const otherHeroApps = APPS_META.filter(
   (a) =>
     a.category === "phone" &&
+    Boolean(a.url) &&
     !a.tone.includes("wide") &&
     a.key !== "everago" &&
     a.key !== "daymigo"
@@ -441,6 +443,7 @@ function PortfolioView() {
       </header>
 
       <section className="hero" id="top">
+        <ChristmasDecor />
         <div className="hero-glow glow-one" aria-hidden="true" />
         <div className="hero-glow glow-two" aria-hidden="true" />
         <div className="eyebrow">

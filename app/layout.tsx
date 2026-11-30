@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import "./christmas.css";
 
 const manrope = Manrope({ variable: "--font-body", subsets: ["latin"] });
 const spaceGrotesk = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });

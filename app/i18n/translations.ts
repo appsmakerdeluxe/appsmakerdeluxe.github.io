@@ -169,7 +169,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D Diner & Restaurant Arcade",
-        description: "Führe dein Restaurant zum Erfolg: Nimm Bestellungen auf, koche am Herd, serviere zügig und meistere herausfordernde Schichten – 100 % werbefrei und ohne In-App-Käufe.",
+        description: "Führe dein Restaurant zum Erfolg: Nimm Bestellungen auf, koche am Herd, serviere zügig und meistere herausfordernde Schichten – 100 % werbefrei und ohne In-App-Käufe. Spiele solo oder online im Koop per Raumcode oder Einladungslink.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -224,7 +224,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon gegen KI - offline',
-        description: 'Spiele offline gegen drei KI-Spielstärken, lerne mit geführten Übungen und wähle aus fünf Brettdesigns.',
+        description: 'Spiele offline gegen drei KI-Spielstärken, lerne mit geführten Übungen und wähle aus fünf Brettdesigns. Online-Partien sind geplant.',
         availability: 'Store-Veröffentlichung in Vorbereitung',
       },
       glacierfortprologue: {
@@ -464,7 +464,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D Diner & Restaurant Arcade",
-        description: "Run your restaurant to victory: Take customer orders, cook on the stove, serve fast, and master demanding shifts – 100% ad-free and without in-app purchases.",
+        description: "Run your restaurant to victory: Take customer orders, cook on the stove, serve fast, and master demanding shifts – 100% ad-free and without in-app purchases. Play solo or join online co-op via a room code or invite link.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -519,7 +519,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Offline backgammon vs AI',
-        description: 'Play offline against three AI strengths, learn through guided exercises, and choose from five board themes.',
+        description: 'Play offline against three AI strengths, learn through guided exercises, and choose from five board themes. Online matches are planned.',
         availability: 'Store release in preparation',
       },
       glacierfortprologue: {
@@ -759,7 +759,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade Restaurant & Diner 3D",
-        description: "Menez votre restaurant au succès : prenez les commandes, cuisinez aux fourneaux, servez vite et maîtrisez des services rythmés – 100 % sans pub ni achat intégré.",
+        description: "Menez votre restaurant au succès : prenez les commandes, cuisinez aux fourneaux, servez vite et maîtrisez des services rythmés – 100 % sans pub ni achat intégré. Jouez en solo ou en coopération en ligne avec un code de salle ou un lien d’invitation.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -814,7 +814,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon hors ligne contre l’intelligence artificielle',
-        description: 'Jouez hors ligne contre trois niveaux d’intelligence artificielle, apprenez grâce à des exercices guidés et choisissez parmi cinq plateaux.',
+        description: 'Jouez hors ligne contre trois niveaux d’intelligence artificielle, apprenez grâce à des exercices guidés et choisissez parmi cinq plateaux. Des parties en ligne sont prévues.',
         availability: 'Bientôt disponible sur les stores',
       },
       glacierfortprologue: {
@@ -1054,7 +1054,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade de Restaurante y Diner 3D",
-        description: "Lleva tu restaurante al éxito: anota pedidos, cocina en los fogones, sirve con rapidez y domina turnos desafiantes: 100 % sin anuncios ni compras integradas.",
+        description: "Lleva tu restaurante al éxito: anota pedidos, cocina en los fogones, sirve con rapidez y domina turnos desafiantes: 100 % sin anuncios ni compras integradas. Juega en solitario o en cooperativo en línea con un código de sala o un enlace de invitación.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -1109,7 +1109,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon sin conexión contra la inteligencia artificial',
-        description: 'Juega sin conexión contra tres niveles de inteligencia artificial, aprende con ejercicios guiados y elige entre cinco tableros.',
+        description: 'Juega sin conexión contra tres niveles de inteligencia artificial, aprende con ejercicios guiados y elige entre cinco tableros. Está previsto añadir partidas en línea.',
         availability: 'Próximamente en las tiendas',
       },
       glacierfortprologue: {
@@ -1349,7 +1349,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "لعبة مطعم ثلاثية الأبعاد",
-        description: "قم بإدارة مطعمك نحو النجاح: استلم طلبات الزبائن، واطبخ على الموقد، وقدّم الأطباق بسرعة وتغلّب على نوبات العمل الحماسية - خالية تماماً من الإعلانات وعمليات الشراء.",
+        description: "قم بإدارة مطعمك نحو النجاح: استلم طلبات الزبائن، واطبخ على الموقد، وقدّم الأطباق بسرعة وتغلّب على نوبات العمل الحماسية - خالية تماماً من الإعلانات وعمليات الشراء. العب منفردًا أو تعاون عبر الإنترنت باستخدام رمز الغرفة أو رابط الدعوة.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -1404,7 +1404,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'طاولة الزهر دون اتصال ضد الذكاء الاصطناعي',
-        description: 'العب دون اتصال ضد ثلاثة مستويات من الذكاء الاصطناعي، وتعلّم عبر تمارين إرشادية، واختر من بين خمسة تصاميم للوحة.',
+        description: 'العب دون اتصال ضد ثلاثة مستويات من الذكاء الاصطناعي، وتعلّم عبر تمارين إرشادية، واختر من بين خمسة تصاميم للوحة. المباريات عبر الإنترنت مخطّط لها.',
         availability: 'الإصدار في المتاجر قيد التحضير',
       },
       glacierfortprologue: {
@@ -1644,7 +1644,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "بازی آرکید رستوران سه‌بعدی",
-        description: "رستوران خود را به اوج برسانید: سفارش‌ها را ثبت کنید، روی اجاق آشپزی کنید، با سرعت سفارش‌ها را تحویل دهید و شیفت‌های پرهیجان را فتح کنید - ۱۰۰٪ بدون تبلیغات و خرید درون‌برنامه‌ای.",
+        description: "رستوران خود را به اوج برسانید: سفارش‌ها را ثبت کنید، روی اجاق آشپزی کنید، با سرعت سفارش‌ها را تحویل دهید و شیفت‌های پرهیجان را فتح کنید - ۱۰۰٪ بدون تبلیغات و خرید درون‌برنامه‌ای. تک‌نفره بازی کنید یا با کد اتاق یا پیوند دعوت به بازی گروهی آنلاین بپیوندید.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -1699,7 +1699,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'تخته‌نرد آفلاین در برابر هوش مصنوعی',
-        description: 'آفلاین در برابر سه سطح هوش مصنوعی بازی کنید، با تمرین‌های هدایت‌شده یاد بگیرید و از میان پنج طرح تخته انتخاب کنید.',
+        description: 'آفلاین در برابر سه سطح هوش مصنوعی بازی کنید، با تمرین‌های هدایت‌شده یاد بگیرید و از میان پنج طرح تخته انتخاب کنید. مسابقات آنلاین در برنامه‌اند.',
         availability: 'انتشار در فروشگاه‌ها به‌زودی',
       },
       glacierfortprologue: {
@@ -1939,7 +1939,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D ダイナー＆レストラン・アーケード",
-        description: "レストランを大繁盛させよう！注文を受け、コンロで調理し、手際よく料理を提供して忙しいシフトを攻略。広告なし、アプリ内課金も一切なしの快適プレイ。",
+        description: "レストランを大繁盛させよう！注文を受け、コンロで調理し、手際よく料理を提供して忙しいシフトを攻略。広告なし、アプリ内課金も一切なしの快適プレイ。 ソロプレイに加え、ルームコードや招待リンクでオンライン協力プレイも楽しめます。",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -1994,7 +1994,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'オフラインでAIと対戦するバックギャモン',
-        description: '3段階のAIとオフラインで対戦し、ガイド付き練習で学び、5種類の盤面から選べます。',
+        description: '3段階のAIとオフラインで対戦し、ガイド付き練習で学び、5種類の盤面から選べます。 オンライン対戦も予定しています。',
         availability: 'ストア公開の準備中',
       },
       glacierfortprologue: {
@@ -2234,7 +2234,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D 餐馆与餐厅街机游戏",
-        description: "引领你的餐厅走向成功：接收顾客订单、在炉灶前烹饪、迅速上菜并征服充满挑战的忙碌轮班——100% 无广告、无应用内购买。",
+        description: "引领你的餐厅走向成功：接收顾客订单、在炉灶前烹饪、迅速上菜并征服充满挑战的忙碌轮班——100% 无广告、无应用内购买。 可单人游玩，也可通过房间码或邀请链接参与在线合作。",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -2289,7 +2289,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: '离线与 AI 对弈的西洋双陆棋',
-        description: '离线挑战三个 AI 难度，通过引导练习学习规则，并从五种棋盘主题中选择。',
+        description: '离线挑战三个 AI 难度，通过引导练习学习规则，并从五种棋盘主题中选择。 在线对战也在计划中。',
         availability: '商店上架准备中',
       },
       glacierfortprologue: {
@@ -2529,7 +2529,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade Ristorante & Diner 3D",
-        description: "Porta il tuo ristorante al successo: prendi le ordinazioni, cucina sui fornelli, servi in fretta e affronta turni entusiasmanti: 100% senza pubblicità e senza acquisti in-app.",
+        description: "Porta il tuo ristorante al successo: prendi le ordinazioni, cucina sui fornelli, servi in fretta e affronta turni entusiasmanti: 100% senza pubblicità e senza acquisti in-app. Gioca in solitaria o in cooperativa online con un codice stanza o un link di invito.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -2584,7 +2584,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon offline contro l’intelligenza artificiale',
-        description: 'Gioca offline contro tre livelli di intelligenza artificiale, impara con esercizi guidati e scegli tra cinque tavoli da gioco.',
+        description: 'Gioca offline contro tre livelli di intelligenza artificiale, impara con esercizi guidati e scegli tra cinque tavoli da gioco. Sono previste anche partite online.',
         availability: 'Disponibilità negli store in preparazione',
       },
       glacierfortprologue: {
@@ -2824,7 +2824,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade de Restaurante e Diner 3D",
-        description: "Leve o seu restaurante ao sucesso: anote pedidos, cozinhe no fogão, sirva com agilidade e domine turnos dinâmicos – 100% sem anúncios e sem compras na app.",
+        description: "Leve o seu restaurante ao sucesso: anote pedidos, cozinhe no fogão, sirva com agilidade e domine turnos dinâmicos – 100% sem anúncios e sem compras na app. Jogue a solo ou em cooperação online com um código de sala ou um link de convite.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -2879,7 +2879,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Gamão offline contra IA',
-        description: 'Jogue offline contra três níveis de IA, aprenda com exercícios guiados e escolha entre cinco tabuleiros.',
+        description: 'Jogue offline contra três níveis de IA, aprenda com exercícios guiados e escolha entre cinco tabuleiros. Também estão previstas partidas online.',
         availability: 'Lançamento nas lojas em preparação',
       },
       glacierfortprologue: {
@@ -3119,7 +3119,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D-аркада ресторана и закусочной",
-        description: "Приведите свой ресторан к успеху: принимайте заказы, готовьте на плите, быстро подавайте блюда и преодолевайте напряженные смены — 100% без рекламы и встроенных покупок.",
+        description: "Приведите свой ресторан к успеху: принимайте заказы, готовьте на плите, быстро подавайте блюда и преодолевайте напряженные смены — 100% без рекламы и встроенных покупок. Играйте в одиночку или вместе по сети, используя код комнаты или ссылку-приглашение.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -3174,7 +3174,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Нарды офлайн против ИИ',
-        description: 'Играйте офлайн против трёх уровней ИИ, учитесь с помощью упражнений и выбирайте одну из пяти досок.',
+        description: 'Играйте офлайн против трёх уровней ИИ, учитесь с помощью упражнений и выбирайте одну из пяти досок. Планируются и сетевые матчи.',
         availability: 'Подготовка к публикации в магазинах',
       },
       glacierfortprologue: {
@@ -3414,7 +3414,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D Restoran & Lokanta Atari Oyunu",
-        description: "Restoranınızı başarıya taşıyın: Müşteri siparişlerini alın, ocakta leziz yemekler pişirin, hızlı servis yapın ve yoğun vardiyaları yönetin - %100 reklamsız ve uygulama içi satın almasız.",
+        description: "Restoranınızı başarıya taşıyın: Müşteri siparişlerini alın, ocakta leziz yemekler pişirin, hızlı servis yapın ve yoğun vardiyaları yönetin - %100 reklamsız ve uygulama içi satın almasız. Tek başına oyna veya oda kodu ya da davet bağlantısıyla çevrimiçi iş birliğine katıl.",
       },
       mahlvori: {
         name: "Mahlvori",
@@ -3469,7 +3469,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Yapay zekâya karşı çevrimdışı tavla',
-        description: 'Üç yapay zekâ seviyesine karşı çevrimdışı oyna, rehberli alıştırmalarla öğren ve beş tahta temasından birini seç.',
+        description: 'Üç yapay zekâ seviyesine karşı çevrimdışı oyna, rehberli alıştırmalarla öğren ve beş tahta temasından birini seç. Çevrimiçi maçlar da planlanıyor.',
         availability: 'Mağaza yayını hazırlanıyor',
       },
       glacierfortprologue: {

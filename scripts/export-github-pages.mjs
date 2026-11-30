@@ -19,7 +19,13 @@ if (!response.ok) throw new Error(`Static export failed with HTTP ${response.sta
 
 await mkdir(pagesRoot, { recursive: true });
 await cp(clientRoot, pagesRoot, { recursive: true, force: true });
-await writeFile(new URL("index.html", pagesRoot), await response.text(), "utf8");
+// Vinext can render build-machine paths into next/font styles on Windows.
+// The corresponding font files are already copied with the client assets.
+const html = (await response.text()).replace(
+  /url\(["']?(?:[A-Za-z]:)?[^()"'\r\n]*?[/\\]\.vinext[/\\]fonts[/\\]([\w-]+)[/\\]([\w.-]+\.woff2)["']?\)/g,
+  "url(/assets/_vinext_fonts/$1/$2)",
+);
+await writeFile(new URL("index.html", pagesRoot), html, "utf8");
 await writeFile(
   new URL(".nojekyll", pagesRoot),
   "",

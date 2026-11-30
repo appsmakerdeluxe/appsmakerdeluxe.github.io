@@ -1,0 +1,97 @@
+/* One seasonal palette for the same layout and content. */
+html[data-christmas] {
+  --ink: #081c18;
+  --paper: #f4f2e9;
+  --blue: #f2cf8e;
+  --blue-bright: #ffe4b4;
+  --blue-deep: #825420;
+  --violet: #b77d7a;
+  --purple-accent: #d89992;
+  --line: rgb(242 207 142 / .21);
+}
+
+[data-christmas] .hero {
+  background:
+    radial-gradient(ellipse at 78% 38%, rgb(97 149 120 / .28), transparent 49%),
+    radial-gradient(ellipse at 10% 91%, rgb(111 38 47 / .37), transparent 51%),
+    linear-gradient(130deg, #091a17, #0e2e27 68%, #081a18);
+}
+
+[data-christmas] .glow-one { background: #74b89b; }
+[data-christmas] .glow-two { background: #a53949; }
+[data-christmas] .button.primary { box-shadow: 0 12px 36px rgb(242 207 142 / .21); }
+[data-christmas] .button.primary:hover { box-shadow: 0 16px 44px rgb(242 207 142 / .34); }
+[data-christmas] .button:focus-visible,
+.christmas-snow-toggle:focus-visible { outline: 2px solid #ffe4b4; outline-offset: 4px; }
+[data-christmas] .youtube-section {
+  background: radial-gradient(ellipse at 83% 30%, #2a191c, transparent 60%), #091c19;
+}
+[data-christmas] .statement { background: linear-gradient(125deg, #16382d, #1f2120 73%, #34201f); }
+[data-christmas] .contact-form input,
+[data-christmas] .contact-form textarea,
+[data-christmas] .contact-form select { background: #112923; }
+
+.christmas-lights {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 23px;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 14px 12px, #ffe2a3 1px, #eec36d 2px, #f6bd5440 5px, transparent 12px),
+    radial-gradient(circle at 40px 7px, #ed9794 1px, #be5555 2px, #dc615340 5px, transparent 10px),
+    radial-gradient(circle at 67px 13px, #dbfae1 1px, #a2dcb2 2px, #93dcaa38 5px, transparent 10px);
+  background-size: 82px 23px;
+}
+
+.christmas-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-snow i {
+  position: absolute;
+  inset-inline-start: var(--flake-x);
+  top: -12px;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 0 6px rgb(226 250 240 / .45);
+  animation: christmas-snowfall var(--flake-time) var(--flake-delay) linear infinite;
+}
+
+@keyframes christmas-snowfall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  12% { opacity: .67; }
+  84% { opacity: .54; }
+  100% { opacity: 0; transform: translate3d(var(--flake-drift), 112vh, 0); }
+}
+
+.christmas-snow-toggle {
+  position: absolute;
+  inset-inline-start: max(5vw, 24px);
+  bottom: 18px;
+  z-index: 4;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: #102922;
+  color: #ffebc9;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.christmas-snow-toggle[aria-pressed="false"] { color: #c2d1ca; }
+.christmas-snow-toggle:hover { border-color: #f2cf8e; }
+
+@media (max-width: 640px) {
+  .christmas-snow i:nth-child(n + 19) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow, .christmas-snow-toggle { display: none; }
+}
