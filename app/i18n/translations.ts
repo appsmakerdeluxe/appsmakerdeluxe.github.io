@@ -221,6 +221,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Weihnachts-Wimmelbild & Rätsel',
         description: 'Märchenhaftes Weihnachts-Wimmelbildabenteuer in Sternwinkel mit sechs liebevoll gestalteten Schauplätzen, kniffligen Rätseln und einer warmen Geschichte. 100 % offline und werbefrei.',
       },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Backgammon gegen KI - offline',
+        description: 'Spiele offline gegen drei KI-Spielstärken, lerne mit geführten Übungen und wähle aus fünf Brettdesigns.',
+        availability: 'Store-Veröffentlichung in Vorbereitung',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prolog',
+        tag: 'Zufluchtbau im ewigen Eis',
+        description: 'Errichte in einem verschneiten Berg eine Zuflucht, kümmere dich um die Bewohner und entdecke die Geschichte unter dem Eis.',
+        availability: 'In Entwicklung – bald verfügbar',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -503,6 +515,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Christmas Hidden-Object Mystery',
         description: 'A heartwarming Christmas hidden-object adventure in Sternwinkel featuring six richly illustrated scenes, clever puzzles, and a festive story. 100% offline and ad-free.',
+      },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Offline backgammon vs AI',
+        description: 'Play offline against three AI strengths, learn through guided exercises, and choose from five board themes.',
+        availability: 'Store release in preparation',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Build a refuge beneath the ice',
+        description: 'Build a refuge inside an icebound mountain, care for its residents, and uncover the story beneath the ice.',
+        availability: 'In development - coming soon',
       },
     },
     statement: {
@@ -787,6 +811,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Objets cachés & énigmes de Noël',
         description: 'Une aventure féerique d’objets cachés de Noël à Sternwinkel avec six scènes illustrées, des énigmes astucieuses et une histoire chaleureuse. 100 % hors ligne et sans pub.',
       },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Backgammon hors ligne contre l’intelligence artificielle',
+        description: 'Jouez hors ligne contre trois niveaux d’intelligence artificielle, apprenez grâce à des exercices guidés et choisissez parmi cinq plateaux.',
+        availability: 'Bientôt disponible sur les stores',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Bâtissez un refuge sous la glace',
+        description: 'Bâtissez un refuge dans une montagne glacée, veillez sur ses habitants et découvrez l’histoire enfouie sous la glace.',
+        availability: 'En développement - bientôt disponible',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -1069,6 +1105,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Aventura navideña de objetos ocultos',
         description: 'Una entrañable aventura navideña de objetos ocultos en Sternwinkel con seis escenarios ilustrados, ingeniosos rompecabezas y una historia festiva. 100 % sin conexión y sin anuncios.',
+      },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Backgammon sin conexión contra la inteligencia artificial',
+        description: 'Juega sin conexión contra tres niveles de inteligencia artificial, aprende con ejercicios guiados y elige entre cinco tableros.',
+        availability: 'Próximamente en las tiendas',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Construye un refugio bajo el hielo',
+        description: 'Construye un refugio dentro de una montaña helada, cuida de sus habitantes y descubre la historia oculta bajo el hielo.',
+        availability: 'En desarrollo - disponible próximamente',
       },
     },
     statement: {
@@ -1353,6 +1401,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'مغامرة أشياء مخفية وألغاز شتوية',
         description: 'مغامرة شتوية دافئة للأشياء المخفية في شتيرنوينكل تضم ستة مشاهد مرسومة بعناية وألغازاً ذكية وقصة مؤثرة. 100% بدون إنترنت وخالٍ من الإعلانات.',
       },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'طاولة الزهر دون اتصال ضد الذكاء الاصطناعي',
+        description: 'العب دون اتصال ضد ثلاثة مستويات من الذكاء الاصطناعي، وتعلّم عبر تمارين إرشادية، واختر من بين خمسة تصاميم للوحة.',
+        availability: 'الإصدار في المتاجر قيد التحضير',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'ابنِ ملاذًا تحت الجليد',
+        description: 'أنشئ ملاذًا داخل جبل جليدي، واعتنِ بسكانه، واكتشف القصة الكامنة تحت الجليد.',
+        availability: 'قيد التطوير - قريبًا',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -1635,6 +1695,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'ماجراجویی اشیای پنهان و معمای زمستانی',
         description: 'ماجراجویی دل‌نشین اشیای پنهان در روستای برفی اشترن‌وینکل با شش صحنه مصور، معماهای هوشمندانه و داستانی گرم. ۱۰۰٪ آفلاین و بدون تبلیغات.',
+      },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'تخته‌نرد آفلاین در برابر هوش مصنوعی',
+        description: 'آفلاین در برابر سه سطح هوش مصنوعی بازی کنید، با تمرین‌های هدایت‌شده یاد بگیرید و از میان پنج طرح تخته انتخاب کنید.',
+        availability: 'انتشار در فروشگاه‌ها به‌زودی',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'پناهگاهی زیر یخ بسازید',
+        description: 'در دل کوهی یخ‌زده پناهگاهی بسازید، از ساکنان آن مراقبت کنید و داستان پنهان زیر یخ را کشف کنید.',
+        availability: 'در حال توسعه - به‌زودی',
       },
     },
     statement: {
@@ -1919,6 +1991,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'クリスマス探し物＆謎解き冒険',
         description: '雪の村シュテルンヴィンケルを舞台に、6つの美しいシーンと多彩なパズル、心温まる物語を楽しめるクリスマス探し物アドベンチャー。広告なし・100%オフライン。',
       },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'オフラインでAIと対戦するバックギャモン',
+        description: '3段階のAIとオフラインで対戦し、ガイド付き練習で学び、5種類の盤面から選べます。',
+        availability: 'ストア公開の準備中',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: '氷の下に避難所を築こう',
+        description: '凍てつく山の中に避難所を築き、住民を支えながら氷の下に眠る物語を明らかにしよう。',
+        availability: '開発中 - 近日公開',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -2201,6 +2285,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: '圣诞寻物与解谜冒险',
         description: '在雪夜村庄星角展开温馨的圣诞寻物冒险，包含六个精美插画场景、巧思谜题与动人故事。100%离线，纯净无广告。',
+      },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: '离线与 AI 对弈的西洋双陆棋',
+        description: '离线挑战三个 AI 难度，通过引导练习学习规则，并从五种棋盘主题中选择。',
+        availability: '商店上架准备中',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: '在冰雪之下建造避难所',
+        description: '在冰封的山体中建造避难所，照料居民，并揭开冰层之下的故事。',
+        availability: '开发中 - 即将推出',
       },
     },
     statement: {
@@ -2485,6 +2581,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Avventura natalizia di oggetti nascosti',
         description: 'Una calda avventura natalizia di oggetti nascosti a Sternwinkel con sei scenari illustrati, enigmi ingegnosi e una storia toccante. 100% offline e senza pubblicità.',
       },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Backgammon offline contro l’intelligenza artificiale',
+        description: 'Gioca offline contro tre livelli di intelligenza artificiale, impara con esercizi guidati e scegli tra cinque tavoli da gioco.',
+        availability: 'Disponibilità negli store in preparazione',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Costruisci un rifugio sotto i ghiacci',
+        description: 'Costruisci un rifugio in una montagna gelata, prenditi cura dei suoi abitanti e scopri la storia nascosta sotto il ghiaccio.',
+        availability: 'In sviluppo - in arrivo',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -2767,6 +2875,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Aventura natalina de objetos ocultos',
         description: 'Uma encantadora aventura natalina de objetos ocultos em Sternwinkel com seis cenários ilustrados, quebra-cabeças criativos e uma história acolhedora. 100% offline e sem anúncios.',
+      },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Gamão offline contra IA',
+        description: 'Jogue offline contra três níveis de IA, aprenda com exercícios guiados e escolha entre cinco tabuleiros.',
+        availability: 'Lançamento nas lojas em preparação',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Construa um refúgio sob o gelo',
+        description: 'Construa um refúgio dentro de uma montanha congelada, cuide dos moradores e descubra a história sob o gelo.',
+        availability: 'Em desenvolvimento - em breve',
       },
     },
     statement: {
@@ -3051,6 +3171,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Рождественский поиск предметов и загадки',
         description: 'Уютное рождественское приключение с поиском предметов в Штернвинкеле: шесть атмосферных сцен, увлекательные головоломки и добрая история. 100% офлайн и без рекламы.',
       },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Нарды офлайн против ИИ',
+        description: 'Играйте офлайн против трёх уровней ИИ, учитесь с помощью упражнений и выбирайте одну из пяти досок.',
+        availability: 'Подготовка к публикации в магазинах',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Постройте убежище подо льдом',
+        description: 'Постройте убежище в ледяной горе, позаботьтесь о жителях и раскройте историю, скрытую подо льдом.',
+        availability: 'В разработке - скоро',
+      },
     },
     statement: {
       eyebrow: "AppsMakerDeluxe Studios",
@@ -3333,6 +3465,18 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Kış Gizli Nesne ve Bulmaca Macerası',
         description: 'Sternwinkel’de altı özenle çizilmiş sahne, zekice bulmacalar ve sıcak bir hikâye sunan büyülü bir kış gizli nesne macerası. %100 çevrimdışı ve reklamsız.',
+      },
+      tavlurio: {
+        name: 'Tavlurio Backgammon',
+        tag: 'Yapay zekâya karşı çevrimdışı tavla',
+        description: 'Üç yapay zekâ seviyesine karşı çevrimdışı oyna, rehberli alıştırmalarla öğren ve beş tahta temasından birini seç.',
+        availability: 'Mağaza yayını hazırlanıyor',
+      },
+      glacierfortprologue: {
+        name: 'GlacierFort: Prologue',
+        tag: 'Buzun altında bir sığınak kur',
+        description: 'Buzlarla kaplı bir dağın içinde sığınak kur, sakinlerle ilgilen ve buzun altındaki hikâyeyi keşfet.',
+        availability: 'Geliştiriliyor - yakında',
       },
     },
     statement: {

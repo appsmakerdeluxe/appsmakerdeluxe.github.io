@@ -100,6 +100,8 @@ export interface TranslationSchema {
     brewvori: AppItemTranslation;
     beatskieslite: AppItemTranslation;
     noelstoria: AppItemTranslation;
+    tavlurio: AppItemTranslation;
+    glacierfortprologue: AppItemTranslation;
   };
   statement: {
     eyebrow: string;

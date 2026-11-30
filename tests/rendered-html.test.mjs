@@ -56,6 +56,11 @@ test("renders the finished German portfolio with real app links", async () => {
     "com.appsmakerdeluxe.noelstoria",
   ]) assert.match(html, new RegExp(appId.replaceAll(".", "\\.")));
   assert.match(html, /Noelstoria/);
+  assert.match(html, /Tavlurio Backgammon/);
+  assert.match(html, /Store-Veröffentlichung in Vorbereitung/);
+  assert.doesNotMatch(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.tavlurio/);
+  assert.match(html, /GlacierFort: Prolog/);
+  assert.match(html, /In Entwicklung – bald verfügbar/);
   assert.match(html, /Herbalunio/);
   assert.match(html, /Mosaquli/);
   assert.match(html, /Rotiluma/);
@@ -180,6 +185,14 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.apps.beatskieslite.tag, `beatskieslite tag exists for ${lang.code}`);
     assert.ok(dict.apps.beatskieslite.description, `beatskieslite description exists for ${lang.code}`);
     assert.ok(dict.apps.noelstoria.name, `noelstoria exists for ${lang.code}`);
+    assert.equal(dict.apps.tavlurio.name, "Tavlurio Backgammon", `tavlurio exists for ${lang.code}`);
+    assert.ok(dict.apps.tavlurio.tag, `tavlurio tag exists for ${lang.code}`);
+    assert.ok(dict.apps.tavlurio.description, `tavlurio description exists for ${lang.code}`);
+    assert.ok(dict.apps.tavlurio.availability, `tavlurio availability exists for ${lang.code}`);
+    assert.ok(dict.apps.glacierfortprologue.name, `glacierfortprologue exists for ${lang.code}`);
+    assert.ok(dict.apps.glacierfortprologue.tag, `glacierfortprologue tag exists for ${lang.code}`);
+    assert.ok(dict.apps.glacierfortprologue.description, `glacierfortprologue description exists for ${lang.code}`);
+    assert.ok(dict.apps.glacierfortprologue.availability, `glacierfortprologue availability exists for ${lang.code}`);
     assert.ok(dict.apps.noelstoria.tag, `noelstoria tag exists for ${lang.code}`);
     assert.ok(dict.apps.noelstoria.description, `noelstoria description exists for ${lang.code}`);
     if (lang.code === "de") {
@@ -237,6 +250,8 @@ test("keeps final assets and accessibility safeguards in place", async () => {
   await access(new URL("../public/apps/brewvori-feature.webp", import.meta.url));
   await access(new URL("../public/apps/beatskieslite-feature.webp", import.meta.url));
   await access(new URL("../public/apps/noelstoria-feature.webp", import.meta.url));
+  await access(new URL("../public/apps/tavlurio.webp", import.meta.url));
+  await access(new URL("../public/apps/glacierfort-prologue.webp", import.meta.url));
   await access(new URL("../public/trailer-solitowers.webp", import.meta.url));
   await access(new URL("../public/youtube-avatar.webp", import.meta.url));
   await access(new URL("../public/logo-mark.webp", import.meta.url));

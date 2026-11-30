@@ -334,6 +334,18 @@ const APPS_META = [
     tone: "gold wide",
     category: "phone" as const,
   },
+  {
+    key: "tavlurio" as const,
+    image: "/apps/tavlurio.webp",
+    tone: "gold",
+    category: "phone" as const,
+  },
+  {
+    key: "glacierfortprologue" as const,
+    image: "/apps/glacierfort-prologue.webp",
+    tone: "blue wide",
+    category: "phone" as const,
+  },
 ];
 
 const initialBackApp = APPS_META.find((a) => a.key === "everago")!;
