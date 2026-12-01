@@ -301,11 +301,14 @@ test("includes canonical metadata on the Tavlurio privacy page", async () => {
 test("publishes a host-wide sitemap and crawlable robots policy", async () => {
   const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 37);
+  assert.equal(urls.length, 41);
   assert.equal(new Set(urls).size, urls.length);
   assert.ok(urls.includes("https://appsmakerdeluxe.github.io/"));
   assert.ok(urls.includes("https://appsmakerdeluxe.github.io/BeatSkies-privacy/"));
   assert.ok(urls.includes("https://appsmakerdeluxe.github.io/Kavorenza-Privacy/"));
+  for (const language of ["en", "es", "fr", "pt"]) {
+    assert.ok(urls.includes(`https://appsmakerdeluxe.github.io/glacierfort-privacy/${language}/`));
+  }
   assert.ok(urls.includes("https://appsmakerdeluxe.github.io/brewvori-privacy/"));
   assert.ok(urls.includes("https://appsmakerdeluxe.github.io/tavlurio-backgammon-privacy/"));
   assert.ok(urls.every((url) => new URL(url).origin === "https://appsmakerdeluxe.github.io"));
