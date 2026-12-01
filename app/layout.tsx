@@ -10,6 +10,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://appsmakerdeluxe.git
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: "AppsMakerDeluxe Studios | Android-Produkte",
   description: "AppsMakerDeluxe Studios präsentiert eigenständige Android-Produkte, die bei Google Play verfügbar sind.",
   icons: { icon: "/favicon.png", shortcut: "/favicon.png", apple: "/favicon.png" },
@@ -24,5 +25,24 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="de"><body className={`${manrope.variable} ${spaceGrotesk.variable}`}>{children}</body></html>;
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "AppsMakerDeluxe Studios",
+    url: `${siteUrl}/`,
+    logo: `${siteUrl}/logo.png`,
+    sameAs: ["https://www.youtube.com/@AppsMakerDeluxeStudios"],
+  };
+
+  return (
+    <html lang="de">
+      <body className={`${manrope.variable} ${spaceGrotesk.variable}`}>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+      </body>
+    </html>
+  );
 }

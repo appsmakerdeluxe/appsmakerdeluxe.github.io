@@ -396,9 +396,24 @@ function PortfolioView() {
   const visibleApps = APPS_META.filter(
     (app) => filter === "all" || app.category === filter
   );
+  const appListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: t.work.subtitle,
+    itemListElement: APPS_META.filter((app) => app.url).map((app, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: t.apps[app.key]?.name ?? app.key,
+      url: app.url,
+    })),
+  };
 
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appListSchema) }}
+      />
       <a className="skip-link" href="#main-content">
         {t.nav.skipLink}
       </a>

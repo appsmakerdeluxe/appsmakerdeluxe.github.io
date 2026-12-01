@@ -20,6 +20,16 @@ test("renders the finished German portfolio with real app links", async () => {
   const html = await response.text();
   assert.match(html, /<html lang="de">/i);
   assert.match(html, /<title>AppsMakerDeluxe Studios \| Android-Produkte<\/title>/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/appsmakerdeluxe\.github\.io\/"\s*\/>/i);
+  assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+noindex/i);
+  assert.match(html, /application\/ld\+json/);
+  const schemas = [...html.matchAll(/<script\b(?=[^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(([, json]) => JSON.parse(json));
+  assert.ok(schemas.some((schema) => schema["@type"] === "Organization"));
+  const appList = schemas.find((schema) => schema["@type"] === "ItemList");
+  assert.ok(appList);
+  assert.ok(appList.itemListElement.length >= 30);
+  assert.ok(appList.itemListElement.some((item) => item.name === "BrewVori"));
   assert.match(html, /Apps, die sich/);
   for (const appId of [
     "de.appsmakerdeluxe.daymigo",
@@ -88,6 +98,10 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /appsmakerdeluxe@gmail\.com/);
   assert.match(html, /id="kontakt"/);
   assert.match(html, /id="videos"/);
+  const pageIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  for (const [, target] of html.matchAll(/\bhref="#([^"]+)"/g)) {
+    assert.ok(pageIds.has(target), `internal link target #${target} exists`);
+  }
   assert.match(html, /https:\/\/www\.youtube\.com\/@AppsMakerDeluxeStudios/);
   assert.match(html, /@AppsMakerDeluxeStudios/);
   assert.doesNotMatch(html, /https:\/\/appsmakerdeluxe-studios\.itch\.io/);
@@ -271,10 +285,33 @@ test("hero rotating apps pool dynamically includes phone apps and supports hover
 
 test("includes the bilingual BrewVori privacy page in the Pages source", async () => {
   const page = await readFile(new URL("../public/brewvori-privacy/index.html", import.meta.url), "utf8");
+  assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.github\.io\/brewvori-privacy\/"/i);
   assert.match(page, /com\.appsmakerdeluxe\.brewvori/);
   assert.match(page, /com\.appsmakerdeluxe\.brewvoripro/);
   assert.match(page, /<section id="de"/);
   assert.match(page, /<section id="en"/);
   assert.match(page, /no Internet permission/i);
+});
+
+test("includes canonical metadata on the Tavlurio privacy page", async () => {
+  const page = await readFile(new URL("../public/tavlurio-backgammon-privacy/index.html", import.meta.url), "utf8");
+  assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.github\.io\/tavlurio-backgammon-privacy\/"/i);
+});
+
+test("publishes a host-wide sitemap and crawlable robots policy", async () => {
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(urls.length, 37);
+  assert.equal(new Set(urls).size, urls.length);
+  assert.ok(urls.includes("https://appsmakerdeluxe.github.io/"));
+  assert.ok(urls.includes("https://appsmakerdeluxe.github.io/BeatSkies-privacy/"));
+  assert.ok(urls.includes("https://appsmakerdeluxe.github.io/Kavorenza-Privacy/"));
+  assert.ok(urls.includes("https://appsmakerdeluxe.github.io/brewvori-privacy/"));
+  assert.ok(urls.includes("https://appsmakerdeluxe.github.io/tavlurio-backgammon-privacy/"));
+  assert.ok(urls.every((url) => new URL(url).origin === "https://appsmakerdeluxe.github.io"));
+  assert.ok(urls.every((url) => !url.includes("?theme=")));
+
+  const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
+  assert.match(robots, /^User-agent: \*\s+Allow: \/\s+Sitemap: https:\/\/appsmakerdeluxe\.github\.io\/sitemap\.xml\s*$/);
 });
 
