@@ -35,7 +35,7 @@
       <section id="de" class="card section-language" lang="de">
         <h2>Geltungsbereich und aktueller Stand</h2>
         <p>Diese Hinweise gelten für Tavlurio Backgammon, die kostenlose App von AppsMakerDeluxe. Sie beschreiben den derzeitigen Android-Entwicklungsprototyp.</p>
-        <p class="callout"><strong>Der aktuelle Prototyp spielt lokal gegen eine Computer-KI.</strong> Er bietet noch keine Online-Partien, Konten, Chat- oder Ranglistenfunktion. Vor einer späteren Veröffentlichung mit Online-Funktionen werden diese Hinweise anhand der tatsächlich eingesetzten Dienste und Datenflüsse aktualisiert.</p>
+        <p class="callout"><strong>Die aktuellen Free-Store-Builds spielen lokal gegen eine Computer-KI.</strong> Das Cloudflare-Backend für Online-Partien ist bereitgestellt, aber noch in keinem öffentlichen Free-Store-Build aktiviert. Sobald eine öffentliche Free-Version Online-Partien anbietet, gelten die nachstehenden Hinweise für die dabei verarbeiteten Daten. Konten, Chat und Ranglisten gibt es in Free nicht.</p>
       </section>
 
       <section class="card" lang="de">
@@ -46,12 +46,12 @@
 
       <section class="card" lang="de">
         <h2>Konten, Online-Dienste und Analyse</h2>
-        <p>Die aktuelle Store-Version enthält keine Anmeldung, keinen Online-Multiplayer, keinen Chat, keine Werbung und keine Analyse- oder Tracking-SDKs. Ein Konto, das gelöscht werden müsste, wird nicht angelegt. Der Online-Spielservice ist noch nicht für die App aktiviert.</p>
-        <p>Die folgenden Informationen beschreiben die Datenverarbeitung, die für eine spätere Aktivierung von Online-Partien vorgesehen ist. Wir gleichen diese Hinweise vor der Aktivierung erneut mit dem bereitgestellten Dienst ab.</p>
+        <p>Die aktuellen Free-Store-Builds enthalten keine Anmeldung, keinen Online-Multiplayer, keinen Chat, keine Werbung und keine Analyse- oder Tracking-SDKs. Ein Konto, das gelöscht werden müsste, wird nicht angelegt. Das bereitgestellte Online-Backend ist in diesen Builds noch nicht aktiviert.</p>
+        <p>Die folgenden Informationen beschreiben den bereitgestellten Online-Spielservice und gelten für eine spätere Free-Version, sobald sie Online-Partien aktiviert. Die Angaben werden vor dieser Aktivierung erneut mit App und Dienst abgeglichen.</p>
       </section>
 
       <section class="card" lang="de">
-        <h2>Online-Partien in einer späteren Version</h2>
+        <h2>Online-Partien, sobald sie in Free aktiviert sind</h2>
         <p>Wenn Online-Partien verfügbar werden, verbindet sich die App mit einem von Cloudflare Workers und SQLite-basierten Durable Objects bereitgestellten Spielservice. Cloudflare verarbeitet die Verbindungs-IP und technische Metadaten für die Übermittlung und Sicherheit. Die Konfiguration dieses Workers deaktiviert gespeicherte Workers-Observability-Protokolle; Cloudflare kann als Infrastrukturbetreiber trotzdem technische Verbindungsdaten verarbeiten. Tavlurio leitet aus der IP-Adresse keinen Standort ab. Für Begrenzungen wiederholter Anfragen verwendet der Dienst einen daraus gebildeten Hash.</p>
         <p>Die App erzeugt eine zufällige, app-spezifische Installationskennung. Der Spielservice speichert davon nur einen Hash, um nach einem ausdrücklich bestätigten Verlassen einer Partie eine dreiminütige Sperre für neue Partien und die Spielersuche durchzusetzen. Ein Verbindungsabbruch oder App-Absturz löst die Sperre nicht aus. Durch Löschen der App-Daten oder Neuinstallation kann die Kennung zurückgesetzt werden; sie ist kein Konto.</p>
         <p>Für Einladungen und Partien verarbeitet der Dienst kurzlebige Sitzungskennungen, Einladungscodes, Spielstände, Würfel, Züge, Spielrollen und den Sitzungsstatus. Für die zufällige Spielersuche kommen eine Warteschlangenkennung, ein zeitlich begrenztes Zugangstoken und Status-/Zeitstempel hinzu. Es gibt keine E-Mail-Anmeldung, frei gewählten Spielernamen, Chatfunktion oder Rangliste.</p>
@@ -75,7 +75,7 @@
       <section id="en" class="card section-language" lang="en">
         <h2>Scope and current status</h2>
         <p>This notice covers the free Tavlurio Backgammon app, published by AppsMakerDeluxe. It describes the current Android development prototype.</p>
-        <p class="callout"><strong>The current prototype plays locally against a computer opponent.</strong> It does not yet offer online matches, accounts, chat, or leaderboards. Before a future release adds online features, this notice will be updated to match the services and data flows actually used.</p>
+        <p class="callout"><strong>Current Free store builds play locally against a computer opponent.</strong> The Cloudflare backend for online matches is deployed but has not been enabled in a public Free store build. Once a public Free version offers online matches, the notice below applies to the data processed. Free has no accounts, chat, or leaderboards.</p>
       </section>
 
       <section class="card" lang="en">
@@ -86,12 +86,12 @@
 
       <section class="card" lang="en">
         <h2>Accounts, online services, and analytics</h2>
-        <p>The current Store version has no sign-in, online multiplayer, chat, advertising, or analytics and tracking SDKs. It does not create an account that would need deletion. The online game service has not yet been enabled for the app.</p>
-        <p>The information below describes the data processing planned for a future activation of online matches. We will check this notice again against the deployed service before activation.</p>
+        <p>Current Free store builds have no sign-in, online multiplayer, chat, advertising, or analytics and tracking SDKs. They do not create an account that would need deletion. The deployed online backend is not yet enabled in these builds.</p>
+        <p>The information below describes the deployed online game service and applies to a future Free version once it enables online matches. We will check this notice again against the app and service before activation.</p>
       </section>
 
       <section class="card" lang="en">
-        <h2>Online matches in a future version</h2>
+        <h2>Online matches once enabled in Free</h2>
         <p>If online matches become available, the app will connect to a game service hosted with Cloudflare Workers and SQLite-backed Durable Objects. Cloudflare processes the connection IP address and technical metadata to deliver and secure the service. This Worker's configuration disables persisted Workers Observability logs; Cloudflare may still process technical connection data as the infrastructure provider. Tavlurio does not infer a user's location from the IP address. The service uses a derived hash for request-rate limits.</p>
         <p>The app creates a random, app-specific installation identifier. The game service stores only a hash of it to enforce a three-minute cooldown for starting or matchmaking after a player explicitly confirms leaving a match. A connection loss or app crash does not trigger the cooldown. Clearing app data or reinstalling can reset the identifier; it is not an account.</p>
         <p>For invites and matches, the service processes temporary session identifiers, invite codes, board states, dice, moves, player roles, and session status. Random matchmaking also uses a queue ID, a time-limited access token, and status/timestamp data. There is no email sign-in, user-chosen player name, chat, or leaderboard.</p>
