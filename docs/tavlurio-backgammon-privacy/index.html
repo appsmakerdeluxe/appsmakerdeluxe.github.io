@@ -46,8 +46,18 @@
 
       <section class="card" lang="de">
         <h2>Konten, Online-Dienste und Analyse</h2>
-        <p>Der aktuelle Prototyp enthält keine Anmeldung, keinen Online-Multiplayer, keinen Chat, keine Werbung und keine Analyse- oder Tracking-SDKs. Ein Konto, das gelöscht werden müsste, wird in dieser Version nicht angelegt. Für die Entwicklungsversion ist kein Online-Spielservice aktiv.</p>
-        <p>Wenn diese Funktionen später ergänzt werden, veröffentlichen wir vor ihrer Aktivierung aktualisierte Hinweise mit den tatsächlichen Anbietern, Datenarten, Zwecken, Speicherzeiten und Löschwegen.</p>
+        <p>Die aktuelle Store-Version enthält keine Anmeldung, keinen Online-Multiplayer, keinen Chat, keine Werbung und keine Analyse- oder Tracking-SDKs. Ein Konto, das gelöscht werden müsste, wird nicht angelegt. Der Online-Spielservice ist noch nicht für die App aktiviert.</p>
+        <p>Die folgenden Informationen beschreiben die Datenverarbeitung, die für eine spätere Aktivierung von Online-Partien vorgesehen ist. Wir gleichen diese Hinweise vor der Aktivierung erneut mit dem bereitgestellten Dienst ab.</p>
+      </section>
+
+      <section class="card" lang="de">
+        <h2>Online-Partien in einer späteren Version</h2>
+        <p>Wenn Online-Partien verfügbar werden, verbindet sich die App mit einem von Cloudflare Workers und SQLite-basierten Durable Objects bereitgestellten Spielservice. Cloudflare verarbeitet die Verbindungs-IP und technische Metadaten für die Übermittlung und Sicherheit. Die Konfiguration dieses Workers deaktiviert gespeicherte Workers-Observability-Protokolle; Cloudflare kann als Infrastrukturbetreiber trotzdem technische Verbindungsdaten verarbeiten. Tavlurio leitet aus der IP-Adresse keinen Standort ab. Für Begrenzungen wiederholter Anfragen verwendet der Dienst einen daraus gebildeten Hash.</p>
+        <p>Die App erzeugt eine zufällige, app-spezifische Installationskennung. Der Spielservice speichert davon nur einen Hash, um nach einem ausdrücklich bestätigten Verlassen einer Partie eine dreiminütige Sperre für neue Partien und die Spielersuche durchzusetzen. Ein Verbindungsabbruch oder App-Absturz löst die Sperre nicht aus. Durch Löschen der App-Daten oder Neuinstallation kann die Kennung zurückgesetzt werden; sie ist kein Konto.</p>
+        <p>Für Einladungen und Partien verarbeitet der Dienst kurzlebige Sitzungskennungen, Einladungscodes, Spielstände, Würfel, Züge, Spielrollen und den Sitzungsstatus. Für die zufällige Spielersuche kommen eine Warteschlangenkennung, ein zeitlich begrenztes Zugangstoken und Status-/Zeitstempel hinzu. Es gibt keine E-Mail-Anmeldung, frei gewählten Spielernamen, Chatfunktion oder Rangliste.</p>
+        <p>Partie-, Warteschlangen-, Rate-Limit- und Cooldown-Daten sind für Cloudflares EU-Jurisdiktion konfiguriert. Die Anfragen können trotzdem an globalen Cloudflare-Edge-Standorten verarbeitet werden. Cloudflare weist darauf hin, dass Durable-Object-Kennungen außerhalb der Jurisdiktion zu Abrechnungs- und Debuggingzwecken protokolliert werden können. Weitere Informationen findest du in Cloudflares <a href="https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/">Unterauftragnehmerliste</a> und <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Datenschutzvereinbarung</a>.</p>
+        <p>Ungenutzte Einladungsräume laufen nach einer Stunde, inaktive Partien nach sechs Stunden ab. Beendete oder freiwillig verlassene Partien sind zur Löschung nach zwei Minuten eingeplant. Warteschlangentickets laufen nach zwei Minuten ab; ihr Endstatus nach fünf Minuten. Der Cooldown-Schlüssel ist auf drei Minuten begrenzt. Das sind geplante Bereinigungsfristen und keine minutengenaue Löschgarantie, da Cloudflare-Alarme verspätet ausgeführt werden können. Abgelaufene Daten werden außerdem bei erneutem Zugriff bereinigt, sofern die Sitzung bereits abgelaufen ist.</p>
+        <p>Die App speichert Sitzungszugangsdaten lokal im privaten App-Speicher, damit eine Partie nach einem App-Neustart fortgesetzt werden kann. Android-Backups sind deaktiviert; diese lokale Datei ist nicht verschlüsselt. Durch Löschen der App-Daten werden die lokalen Daten entfernt. Eine Partie kann ausdrücklich verlassen werden; danach endet die Sitzung und die serverseitigen Daten laufen zeitnah ab.</p>
       </section>
 
       <section class="card" lang="de">
@@ -76,8 +86,18 @@
 
       <section class="card" lang="en">
         <h2>Accounts, online services, and analytics</h2>
-        <p>The current prototype has no sign-in, online multiplayer, chat, advertising, or analytics and tracking SDKs. It does not create an account that would need deletion. No online game service is active for this development version.</p>
-        <p>If these features are added later, we will publish an updated notice before activation, describing the actual providers, data, purposes, retention, and deletion paths.</p>
+        <p>The current Store version has no sign-in, online multiplayer, chat, advertising, or analytics and tracking SDKs. It does not create an account that would need deletion. The online game service has not yet been enabled for the app.</p>
+        <p>The information below describes the data processing planned for a future activation of online matches. We will check this notice again against the deployed service before activation.</p>
+      </section>
+
+      <section class="card" lang="en">
+        <h2>Online matches in a future version</h2>
+        <p>If online matches become available, the app will connect to a game service hosted with Cloudflare Workers and SQLite-backed Durable Objects. Cloudflare processes the connection IP address and technical metadata to deliver and secure the service. This Worker's configuration disables persisted Workers Observability logs; Cloudflare may still process technical connection data as the infrastructure provider. Tavlurio does not infer a user's location from the IP address. The service uses a derived hash for request-rate limits.</p>
+        <p>The app creates a random, app-specific installation identifier. The game service stores only a hash of it to enforce a three-minute cooldown for starting or matchmaking after a player explicitly confirms leaving a match. A connection loss or app crash does not trigger the cooldown. Clearing app data or reinstalling can reset the identifier; it is not an account.</p>
+        <p>For invites and matches, the service processes temporary session identifiers, invite codes, board states, dice, moves, player roles, and session status. Random matchmaking also uses a queue ID, a time-limited access token, and status/timestamp data. There is no email sign-in, user-chosen player name, chat, or leaderboard.</p>
+        <p>Match, queue, rate-limit, and cooldown data are configured for Cloudflare's EU jurisdiction. Requests may still be processed at Cloudflare edge locations around the world. Cloudflare says Durable Object identifiers may be logged outside the jurisdiction for billing and debugging. See Cloudflare's <a href="https://www.cloudflare.com/gdpr/subprocessors/cloudflare-services/">subprocessor list</a> and <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">data processing addendum</a>.</p>
+        <p>Unused invite rooms expire after one hour and inactive matches after six hours. Finished or voluntarily left matches are scheduled for deletion after two minutes. Queue tickets expire after two minutes; terminal status after five minutes. The cooldown key is limited to three minutes. These are scheduled cleanup periods, not exact-to-the-minute deletion guarantees, because Cloudflare alarms may run late. Expired data is also cleared on a later access when the session is past its expiry.</p>
+        <p>The app stores session credentials in app-private storage so a match can be resumed after an app restart. Android backups are disabled; this local file is not encrypted. Clearing app data removes it. A match can be explicitly left; the session then ends and its server-side data expires shortly afterward.</p>
       </section>
 
       <section class="card" lang="en">
