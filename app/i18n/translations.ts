@@ -215,7 +215,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Weihnachts-Wimmelbild & Rätsel',
-        description: 'Märchenhaftes Weihnachts-Wimmelbildabenteuer in Sternwinkel mit sechs liebevoll gestalteten Schauplätzen, kniffligen Rätseln und einer warmen Geschichte. 100 % offline und werbefrei.',
+        description: 'Märchenhaftes Weihnachts-Wimmelbildabenteuer in Sternwinkel mit sechs liebevoll gestalteten Schauplätzen, kniffligen Rätseln und einer warmen Geschichte. 100 % offline spielbar.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -506,7 +506,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Christmas Hidden-Object Mystery',
-        description: 'A heartwarming Christmas hidden-object adventure in Sternwinkel featuring six richly illustrated scenes, clever puzzles, and a festive story. 100% offline and ad-free.',
+        description: 'A heartwarming Christmas hidden-object adventure in Sternwinkel featuring six richly illustrated scenes, clever puzzles, and a festive story. Fully playable offline.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -747,12 +747,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade Restaurant & Diner 3D",
-        description: "Menez votre restaurant au succès : prenez les commandes, cuisinez aux fourneaux, servez vite et maîtrisez des services rythmés – 100 % sans pub ni achat intégré. Jouez en solo ou en coopération en ligne avec un code de salle ou un lien d’invitation.",
+        description: "Menez votre restaurant au succès : prenez les commandes, cuisinez aux fourneaux, servez vite et maîtrisez des services rythmés. Jouez en solo ou en coopération en ligne avec un code de salle ou un lien d’invitation.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Planificateur de repas & Recettes",
-        description: "Planning hebdomadaire, recettes, placard et liste de courses : organisez vos repas selon vos envies et gagnez du temps – 100 % local, hors ligne et sans publicité.",
+        description: "Planning hebdomadaire, recettes, placard et liste de courses : organisez vos repas selon vos envies et gagnez du temps – 100 % local et hors ligne.",
       },
       dialvori: {
         name: "Dialvori: Cadran Hybride",
@@ -767,17 +767,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Puzzle de Couleurs & Mosaïque',
-        description: 'Guidez des billes de céramique colorées sur des rails et aiguillages pour compléter des mosaïques historiques. 100 % hors ligne et sans publicité.',
+        description: 'Guidez des billes de céramique colorées sur des rails et aiguillages pour compléter des mosaïques historiques. 100 % hors ligne.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: "Puzzle Mécanique d'Anneaux",
-        description: 'Tournez des anneaux entrelacés, engrenages et verrous pour déverrouiller des serrures mécaniques sophistiquées. 100 % hors ligne et sans publicité.',
+        description: 'Tournez des anneaux entrelacés, engrenages et verrous pour déverrouiller des serrures mécaniques sophistiquées. 100 % hors ligne.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Puzzle Botanique de Jardin',
-        description: "Disposez parterres et fleurs selon les règles de lumière et d'ombre pour faire fleurir votre jardin zen. 100 % hors ligne et sans publicité.",
+        description: "Disposez parterres et fleurs selon les règles de lumière et d'ombre pour faire fleurir votre jardin zen. 100 % hors ligne.",
       },
       brewvori: {
         name: 'BrewVori',
@@ -866,13 +866,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lead: "Retrouvez les bandes-annonces officielles, aperçus de gameplay et annonces de sortie de nos créations indépendantes Android et Wear OS sur YouTube.",
       badgeTrailer: "Bande-annonce officielle",
       trailerTitle: "SoliTowers: Tropics",
-      trailerSubtitle: "Solitaire Tri-Peaks au cœur des tropiques · 100 % sans publicité",
+      trailerSubtitle: "Solitaire Tri-Peaks au cœur des tropiques",
       watchOnYoutube: "Regarder sur YouTube",
       channelTitle: "AppsMakerDeluxe Studios",
       channelHandle: "@AppsMakerDeluxeStudios",
       channelDesc: "Bandes-annonces officielles, séquences de jeu et coulisses de nos applications indépendantes.",
       feature1: "Bandes-annonces officielles de gameplay & sorties",
-      feature2: "100 % sans publicité, aucun abonnement caché",
+      feature2: "Contenus officiels du studio et actualités de sortie",
       feature3: "Aperçus de nos projets Android & Wear OS",
       subscribeButton: "Visiter la chaîne YouTube",
       headerAria: "Chaîne YouTube officielle d'AppsMakerDeluxe Studios",
@@ -1088,7 +1088,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Aventura navideña de objetos ocultos',
-        description: 'Una entrañable aventura navideña de objetos ocultos en Sternwinkel con seis escenarios ilustrados, ingeniosos rompecabezas y una historia festiva. 100 % sin conexión y sin anuncios.',
+        description: 'Una entrañable aventura navideña de objetos ocultos en Sternwinkel con seis escenarios ilustrados, ingeniosos rompecabezas y una historia festiva. Se puede jugar completamente sin conexión.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -2834,7 +2834,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Aventura natalina de objetos ocultos',
-        description: 'Uma encantadora aventura natalina de objetos ocultos em Sternwinkel com seis cenários ilustrados, quebra-cabeças criativos e uma história acolhedora. 100% offline e sem anúncios.',
+        description: 'Uma encantadora aventura natalina de objetos ocultos em Sternwinkel com seis cenários ilustrados, quebra-cabeças criativos e uma história acolhedora. Jogo totalmente offline.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -3346,12 +3346,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Tropikal TriPeaks Solitaire",
-        description: "Güneşli tropik bir cennette geçen rahatlatıcı TriPeaks solitaire kart oyunu. Papağanlar, tukanlar ve palmiyelerle 52 egzotik kart – %100 reklamsız, çevrimdışı ve satın almasız.",
+        description: "Güneşli tropik bir cennette geçen rahatlatıcı TriPeaks solitaire kart oyunu. Papağanlar, tukanlar ve palmiyelerle 52 egzotik kart.",
       },
       wallivex: {
         name: "Wallivex",
         tag: "Yerel Android Güvenlik Duvarı",
-        description: "Harici sunucu olmadan gizliliğinizi koruyun: uygulama bazında internet erişimini denetleyin, izleyicileri engelleyin ve şifreli DNS seçin – %100 yerel ve reklamsız.",
+        description: "Harici sunucu olmadan gizliliğinizi koruyun: uygulama bazında internet erişimini denetleyin, izleyicileri engelleyin ve şifreli DNS seçin.",
       },
       reframiq: {
         name: "Reframiq",
@@ -3366,12 +3366,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D Restoran & Lokanta Atari Oyunu",
-        description: "Restoranınızı başarıya taşıyın: Müşteri siparişlerini alın, ocakta leziz yemekler pişirin, hızlı servis yapın ve yoğun vardiyaları yönetin - %100 reklamsız ve uygulama içi satın almasız. Tek başına oyna veya oda kodu ya da davet bağlantısıyla çevrimiçi iş birliğine katıl.",
+        description: "Restoranınızı başarıya taşıyın: Müşteri siparişlerini alın, ocakta leziz yemekler pişirin, hızlı servis yapın ve yoğun vardiyaları yönetin. Tek başına oyna veya oda kodu ya da davet bağlantısıyla çevrimiçi iş birliğine katıl.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Öğün Planlayıcı & Tarifler",
-        description: "Haftalık menü, tarifler, kiler takibi ve alışveriş listesi: Yemeklerinizi tercihlerinize göre planlayın ve zamandan tasarruf edin - %100 yerel, çevrimdışı ve reklamsız.",
+        description: "Haftalık menü, tarifler, kiler takibi ve alışveriş listesi: Yemeklerinizi tercihlerinize göre planlayın ve zamandan tasarruf edin.",
       },
       dialvori: {
         name: "Dialvori: Hibrit Saat Yüzü",
@@ -3386,17 +3386,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Renk ve Mozaik Bulmacası',
-        description: 'Tarihi mozaik desenlerini tamamlamak için renkli seramik misketleri raylar ve makaslar üzerinden yönlendirin. %100 çevrimdışı ve reklamsız.',
+        description: 'Tarihi mozaik desenlerini tamamlamak için renkli seramik misketleri raylar ve makaslar üzerinden yönlendirin.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: 'Mekanik Halka Bulmacası',
-        description: 'Zarif mekanik kilitleri açmak için iç içe geçmiş halkaları, dişlileri ve mandalları döndürün. %100 çevrimdışı ve reklamsız.',
+        description: 'Zarif mekanik kilitleri açmak için iç içe geçmiş halkaları, dişlileri ve mandalları döndürün.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Botanik Bahçe Bulmacası',
-        description: 'Huzurlu zen bahçenizi yeşertmek için çiçekleri güneş ve gölge kurallarına göre dikin. %100 çevrimdışı ve reklamsız.',
+        description: 'Huzurlu zen bahçenizi yeşertmek için çiçekleri güneş ve gölge kurallarına göre dikin.',
       },
       brewvori: {
         name: 'BrewVori',
@@ -3411,12 +3411,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Şifalı Bitkiler Rehberi',
-        description: 'Şifalı bitkiler ve mutfak otları için derlenmiş, hasat takvimi, toplama günlüğü ve botanik bilgiler içeren pratik rehber. %100 çevrimdışı ve reklamsız.',
+        description: 'Şifalı bitkiler ve mutfak otları için derlenmiş, hasat takvimi, toplama günlüğü ve botanik bilgiler içeren pratik rehber.',
       },
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Kış Gizli Nesne ve Bulmaca Macerası',
-        description: 'Sternwinkel’de altı özenle çizilmiş sahne, zekice bulmacalar ve sıcak bir hikâye sunan büyülü bir kış gizli nesne macerası. %100 çevrimdışı ve reklamsız.',
+        description: 'Sternwinkel’de altı özenle çizilmiş sahne, zekice bulmacalar ve sıcak bir hikâye sunan büyülü bir kış gizli nesne macerası. Tamamen çevrimdışı oynanabilir.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -3485,13 +3485,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lead: "Bağımsız Android ve Wear OS ürünlerimizin resmi oyun fragmanlarını, oynanış videolarını ve yeni sürüm tanıtımlarını YouTube kanalımızda izleyin.",
       badgeTrailer: "Resmi Fragman",
       trailerTitle: "SoliTowers: Tropics",
-      trailerSubtitle: "Egzotik tropik atmosferde Tri-Peaks Solitaire · %100 reklamsız",
+      trailerSubtitle: "Egzotik tropik atmosferde Tri-Peaks Solitaire",
       watchOnYoutube: "YouTube'da İzle",
       channelTitle: "AppsMakerDeluxe Studios",
       channelHandle: "@AppsMakerDeluxeStudios",
       channelDesc: "Resmi fragmanlar, oynanış önizlemeleri ve bağımsız uygulama geliştirmeye dair gelişmeler.",
       feature1: "Resmi oynanış ve yeni sürüm fragmanları",
-      feature2: "%100 reklamsız, abonelik tuzağı barındırmayan deneyim",
+      feature2: "Resmi oyun içerikleri ve yeni sürüm duyuruları",
       feature3: "Android ve Wear OS yeniliklerine dair bakış",
       subscribeButton: "YouTube Kanalını Ziyaret Et",
       headerAria: "AppsMakerDeluxe Studios resmi YouTube kanalı",
