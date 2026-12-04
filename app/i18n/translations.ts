@@ -436,7 +436,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Tropical TriPeaks Solitaire",
-        description: "Relaxing TriPeaks Solitaire set in a sunny tropical paradise. 52 exotic hand-drawn cards featuring parrots, toucans, and palms – 100% ad-free, offline, and no in-app purchases.",
+        description: "Relaxing TriPeaks Solitaire set in a sunny tropical paradise. 52 exotic hand-drawn cards featuring parrots, toucans, and palms – playable offline with no in-app purchases; the free Android version includes ads.",
       },
       wallivex: {
         name: "Wallivex",
