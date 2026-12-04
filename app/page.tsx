@@ -10,59 +10,12 @@ import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AppsMakerDeluxeStudios";
 
-const HUAWEI_DAYMIGO_URL = "https://appgallery.huawei.com/app/C119556483";
-const HUAWEI_LEMIVO_URL = "https://appgallery.huawei.com/app/C119544223";
-const HUAWEI_RIFTIVO_URL = "https://appgallery.huawei.com/app/C119556563";
-const HUAWEI_RIFTIVO3D_URL = "https://appgallery.huawei.com/app/C119556615";
-const HUAWEI_MYLOVECALCULATOR_URL = "https://appgallery.huawei.com/app/C119556661";
-const HUAWEI_BUYMORROW_URL = "https://appgallery.huawei.com/app/C119556739";
-const HUAWEI_STORIVIO_URL = "https://appgallery.huawei.com/app/C119544241";
-const HUAWEI_EVERAGO_URL = "https://appgallery.huawei.com/app/C119556859";
-const HUAWEI_CALLBLOCKERPLUS_URL = "https://appgallery.huawei.com/app/C119556929";
-const HUAWEI_INDEXGENIE_URL = "https://appgallery.huawei.com/app/C119451681";
-const HUAWEI_INDEXGENIE_PRO_URL = "https://appgallery.huawei.com/app/C119576747";
-const HUAWEI_LUXCUE_URL = "https://appgallery.huawei.com/app/C119557001";
-const HUAWEI_CHILIWISE_URL = "https://appgallery.huawei.com/app/C119557025";
-const HUAWEI_CHILIWISE_PRO_URL = "https://appgallery.huawei.com/app/C119559005";
-const HUAWEI_KAVORENZA_URL = "https://appgallery.huawei.com/app/C119557097";
-const HUAWEI_PAGINOTETRIAL_URL = "https://appgallery.huawei.com/app/C119544209";
-const HUAWEI_PAGINOTE_PRO_URL = "https://appgallery.huawei.com/app/C119559187";
-const HUAWEI_STIMMIVO_URL = "https://appgallery.huawei.com/app/C119557129";
-const HUAWEI_SHIFTANO_URL = "https://appgallery.huawei.com/app/C119557171";
-const HUAWEI_SHIFTANO_PRO_URL = "https://appgallery.huawei.com/app/C119571899";
-const HUAWEI_BATTERYNIVO_URL = "https://appgallery.huawei.com/app/C119557545";
-const HUAWEI_BATTERYNIVO_PRO_URL = "https://appgallery.huawei.com/app/C119559589";
-const HUAWEI_PDFPOUCH_URL = "https://appgallery.huawei.com/app/C119511015";
-const HUAWEI_PDFPOUCH_PRO_URL = "https://appgallery.huawei.com/app/C119570541";
-const HUAWEI_SOLITOWERS_URL = "https://appgallery.huawei.com/app/C119557585";
-const HUAWEI_WALLIVEX_URL = "https://appgallery.huawei.com/app/C119557663";
-const HUAWEI_REFRAMIQ_URL = "https://appgallery.huawei.com/app/C119510953";
-const HUAWEI_REFRAMIQ_PRO_URL = "https://appgallery.huawei.com/app/C119510933";
-const HUAWEI_NIWAJORI_DEMO_URL = "https://appgallery.huawei.com/app/C119442407";
-const HUAWEI_NIWAJORI_FULL_URL = "https://appgallery.huawei.com/app/C119543997";
-const HUAWEI_TAVOLUNIO_URL = "https://appgallery.huawei.com/app/C119511513";
-const HUAWEI_TAVOLUNIO_PRO_URL = "https://appgallery.huawei.com/app/C119582333";
-const HUAWEI_MAHLVORI_URL = "https://appgallery.huawei.com/app/C119557711";
-const HUAWEI_MOSAQULI_URL = "https://appgallery.huawei.com/app/C119600989";
-const HUAWEI_MOSAQULI_PRO_URL = "https://appgallery.huawei.com/app/C119601101";
-const HUAWEI_ROTILUMA_URL = "https://appgallery.huawei.com/app/C119601247";
-const HUAWEI_ROTILUMA_PRO_URL = "https://appgallery.huawei.com/app/C119601289";
-const HUAWEI_PETALNORI_URL = "https://appgallery.huawei.com/app/C119601383";
-const HUAWEI_PETALNORI_PRO_URL = "https://appgallery.huawei.com/app/C119601413";
-const HUAWEI_HERBALUNIO_URL = "https://appgallery.huawei.com/app/C119700797";
-const HUAWEI_HERBALUNIO_PRO_URL = "https://appgallery.huawei.com/app/C119718957";
-const HUAWEI_BREWVORI_URL = "https://appgallery.huawei.com/app/C119722237";
-const HUAWEI_BREWVORI_PRO_URL = "https://appgallery.huawei.com/app/C119722247";
-const HUAWEI_BEATSKIES_LITE_URL = "https://appgallery.huawei.com/app/C119737323";
-const HUAWEI_BEATSKIES_PRO_URL = "https://appgallery.huawei.com/app/C119737341";
-const HUAWEI_NOELSTORIA_URL = "https://appgallery.huawei.com/app/C120031841";
 
 const APPS_META = [
   {
     key: "daymigo" as const,
     image: "/apps/daymigo.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.daymigo",
-    huaweiUrl: HUAWEI_DAYMIGO_URL,
     tone: "mint",
     category: "phone" as const,
   },
@@ -70,7 +23,6 @@ const APPS_META = [
     key: "lemivo" as const,
     image: "/apps/lemivo.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.lemivo",
-    huaweiUrl: HUAWEI_LEMIVO_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -92,7 +44,6 @@ const APPS_META = [
     key: "riftivo" as const,
     image: "/apps/riftivo-store-2026-08.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.riftivo",
-    huaweiUrl: HUAWEI_RIFTIVO_URL,
     tone: "blue wide",
     category: "phone" as const,
   },
@@ -100,7 +51,6 @@ const APPS_META = [
     key: "riftivo3d" as const,
     image: "/apps/riftivo3d.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.riftivo3d",
-    huaweiUrl: HUAWEI_RIFTIVO3D_URL,
     tone: "lime",
     category: "phone" as const,
   },
@@ -108,7 +58,6 @@ const APPS_META = [
     key: "mylovecalculator" as const,
     image: "/apps/mylovecalculator.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.mylovecalculator",
-    huaweiUrl: HUAWEI_MYLOVECALCULATOR_URL,
     tone: "rose",
     category: "phone" as const,
   },
@@ -116,7 +65,6 @@ const APPS_META = [
     key: "buymorrow" as const,
     image: "/apps/buymorrow.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.buymorrow",
-    huaweiUrl: HUAWEI_BUYMORROW_URL,
     tone: "amber",
     category: "phone" as const,
   },
@@ -124,7 +72,6 @@ const APPS_META = [
     key: "storivio" as const,
     image: "/apps/storivio.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.storivio",
-    huaweiUrl: HUAWEI_STORIVIO_URL,
     tone: "green",
     category: "phone" as const,
   },
@@ -132,7 +79,6 @@ const APPS_META = [
     key: "everago" as const,
     image: "/apps/everago.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.everago",
-    huaweiUrl: HUAWEI_EVERAGO_URL,
     tone: "violet",
     category: "phone" as const,
   },
@@ -140,7 +86,6 @@ const APPS_META = [
     key: "callblockerplus" as const,
     image: "/apps/call-blocker-plus.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.callblockerplus",
-    huaweiUrl: HUAWEI_CALLBLOCKERPLUS_URL,
     tone: "coral",
     category: "phone" as const,
   },
@@ -148,8 +93,6 @@ const APPS_META = [
     key: "indexgenie" as const,
     image: "/apps/indexgenie.webp",
     url: "https://play.google.com/store/apps/details?id=com.draven.indexgenie",
-    huaweiUrl: HUAWEI_INDEXGENIE_URL,
-    huaweiProUrl: HUAWEI_INDEXGENIE_PRO_URL,
     tone: "cyan",
     category: "phone" as const,
   },
@@ -157,7 +100,6 @@ const APPS_META = [
     key: "luxcue" as const,
     image: "/apps/luxcue.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.luxcue",
-    huaweiUrl: HUAWEI_LUXCUE_URL,
     tone: "gold",
     category: "phone" as const,
   },
@@ -165,8 +107,6 @@ const APPS_META = [
     key: "chiliwise" as const,
     image: "/apps/chiliwise.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.chiliwise",
-    huaweiUrl: HUAWEI_CHILIWISE_URL,
-    huaweiProUrl: HUAWEI_CHILIWISE_PRO_URL,
     tone: "red",
     category: "phone" as const,
   },
@@ -174,7 +114,6 @@ const APPS_META = [
     key: "kavorenza" as const,
     image: "/apps/kavorenza-store.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.Kavorenza",
-    huaweiUrl: HUAWEI_KAVORENZA_URL,
     tone: "indigo",
     category: "phone" as const,
   },
@@ -182,8 +121,6 @@ const APPS_META = [
     key: "paginotetrial" as const,
     image: "/apps/paginotetrial.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.paginotetrial",
-    huaweiUrl: HUAWEI_PAGINOTETRIAL_URL,
-    huaweiProUrl: HUAWEI_PAGINOTE_PRO_URL,
     tone: "slate",
     category: "phone" as const,
   },
@@ -191,7 +128,6 @@ const APPS_META = [
     key: "stimmivo" as const,
     image: "/apps/stimmivo.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.stimmivo",
-    huaweiUrl: HUAWEI_STIMMIVO_URL,
     tone: "purple",
     category: "phone" as const,
   },
@@ -199,8 +135,6 @@ const APPS_META = [
     key: "shiftano" as const,
     image: "/apps/shiftano.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.shiftano",
-    huaweiUrl: HUAWEI_SHIFTANO_URL,
-    huaweiProUrl: HUAWEI_SHIFTANO_PRO_URL,
     tone: "blue",
     category: "phone" as const,
   },
@@ -208,8 +142,6 @@ const APPS_META = [
     key: "batterynivo" as const,
     image: "/apps/batterynivo.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.batterynivo",
-    huaweiUrl: HUAWEI_BATTERYNIVO_URL,
-    huaweiProUrl: HUAWEI_BATTERYNIVO_PRO_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -217,8 +149,6 @@ const APPS_META = [
     key: "pdfpouch" as const,
     image: "/apps/pdfpouch.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.pdfpouch",
-    huaweiUrl: HUAWEI_PDFPOUCH_URL,
-    huaweiProUrl: HUAWEI_PDFPOUCH_PRO_URL,
     tone: "coral",
     category: "phone" as const,
   },
@@ -226,7 +156,6 @@ const APPS_META = [
     key: "solitowers" as const,
     image: "/apps/solitowers.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.solitowers",
-    huaweiUrl: HUAWEI_SOLITOWERS_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -234,7 +163,6 @@ const APPS_META = [
     key: "wallivex" as const,
     image: "/apps/wallivex.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.wallivex",
-    huaweiUrl: HUAWEI_WALLIVEX_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -242,8 +170,6 @@ const APPS_META = [
     key: "reframiq" as const,
     image: "/apps/reframiq.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.reframiq",
-    huaweiUrl: HUAWEI_REFRAMIQ_URL,
-    huaweiProUrl: HUAWEI_REFRAMIQ_PRO_URL,
     tone: "indigo",
     category: "phone" as const,
   },
@@ -251,8 +177,6 @@ const APPS_META = [
     key: "niwajoridemo" as const,
     image: "/apps/niwajoridemo.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.niwajori.demo",
-    huaweiUrl: HUAWEI_NIWAJORI_DEMO_URL,
-    huaweiFullUrl: HUAWEI_NIWAJORI_FULL_URL,
     tone: "rose",
     category: "phone" as const,
   },
@@ -260,8 +184,6 @@ const APPS_META = [
     key: "tavolunio" as const,
     image: "/apps/tavolunio.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.tavolunio",
-    huaweiUrl: HUAWEI_TAVOLUNIO_URL,
-    huaweiProUrl: HUAWEI_TAVOLUNIO_PRO_URL,
     tone: "amber",
     category: "phone" as const,
   },
@@ -269,7 +191,6 @@ const APPS_META = [
     key: "mahlvori" as const,
     image: "/apps/mahlvori.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.mahlvori",
-    huaweiUrl: HUAWEI_MAHLVORI_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -277,8 +198,6 @@ const APPS_META = [
     key: "mosaquli" as const,
     image: "/apps/mosaquli.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.mosaquli",
-    huaweiUrl: HUAWEI_MOSAQULI_URL,
-    huaweiProUrl: HUAWEI_MOSAQULI_PRO_URL,
     tone: "cyan",
     category: "phone" as const,
   },
@@ -286,8 +205,6 @@ const APPS_META = [
     key: "rotiluma" as const,
     image: "/apps/rotiluma.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.rotiluma",
-    huaweiUrl: HUAWEI_ROTILUMA_URL,
-    huaweiProUrl: HUAWEI_ROTILUMA_PRO_URL,
     tone: "amber",
     category: "phone" as const,
   },
@@ -295,8 +212,6 @@ const APPS_META = [
     key: "petalnori" as const,
     image: "/apps/petalnori.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.petalnori",
-    huaweiUrl: HUAWEI_PETALNORI_URL,
-    huaweiProUrl: HUAWEI_PETALNORI_PRO_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -304,8 +219,6 @@ const APPS_META = [
     key: "herbalunio" as const,
     image: "/apps/herbalunio.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.herbalunio",
-    huaweiUrl: HUAWEI_HERBALUNIO_URL,
-    huaweiProUrl: HUAWEI_HERBALUNIO_PRO_URL,
     tone: "emerald",
     category: "phone" as const,
   },
@@ -313,8 +226,6 @@ const APPS_META = [
     key: "brewvori" as const,
     image: "/apps/brewvori-feature.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.brewvori",
-    huaweiUrl: HUAWEI_BREWVORI_URL,
-    huaweiProUrl: HUAWEI_BREWVORI_PRO_URL,
     tone: "amber wide",
     category: "phone" as const,
   },
@@ -322,8 +233,6 @@ const APPS_META = [
     key: "beatskieslite" as const,
     image: "/apps/beatskieslite-feature.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.beatskieslite",
-    huaweiUrl: HUAWEI_BEATSKIES_LITE_URL,
-    huaweiProUrl: HUAWEI_BEATSKIES_PRO_URL,
     tone: "cyber wide",
     category: "phone" as const,
   },
@@ -331,7 +240,6 @@ const APPS_META = [
     key: "noelstoria" as const,
     image: "/apps/noelstoria-feature.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.noelstoria",
-    huaweiUrl: HUAWEI_NOELSTORIA_URL,
     tone: "gold wide",
     category: "phone" as const,
   },
@@ -652,65 +560,6 @@ function PortfolioView() {
                         <span>{t.work.playStoreButton}</span>
                         <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
                       </a>
-                      {"huaweiUrl" in meta && meta.huaweiUrl && (
-                        <a
-                          href={meta.huaweiUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="app-secondary-huawei-link"
-                          aria-label={`${app.name} ${t.work.openHuaweiStoreAria}`}
-                        >
-                          <span className="app-link-main">
-                            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-                              <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
-                            </svg>
-                            <span>{t.work.huaweiStoreButton}</span>
-                          </span>
-                          <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
-                        </a>
-                      )}
-                      {"huaweiProUrl" in meta && meta.huaweiProUrl && (() => {
-                        const proTitle = meta.key === "paginotetrial"
-                          ? "PagiNote Pro"
-                          : meta.key === "beatskieslite"
-                            ? "BeatSkies Pro"
-                            : `${app.name} Pro`;
-                        const proLabel = t.work.huaweiProStoreButton.replace("Reframiq Pro", proTitle);
-                        return (
-                          <a
-                            href={meta.huaweiProUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="app-secondary-huawei-link"
-                            aria-label={`${proTitle} ${t.work.openHuaweiStoreAria}`}
-                          >
-                            <span className="app-link-main">
-                              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-                                <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
-                              </svg>
-                              <span>{proLabel}</span>
-                            </span>
-                            <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
-                          </a>
-                        );
-                      })()}
-                      {"huaweiFullUrl" in meta && meta.huaweiFullUrl && (
-                        <a
-                          href={meta.huaweiFullUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="app-secondary-huawei-link"
-                          aria-label={`Niwajori Mahjong ${t.work.openHuaweiStoreAria}`}
-                        >
-                          <span className="app-link-main">
-                            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
-                              <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
-                            </svg>
-                            <span>{t.work.huaweiFullStoreButton}</span>
-                          </span>
-                          <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
-                        </a>
-                      )}
                     </div>
                   ) : (
                     <span className="app-availability">{app.availability}</span>

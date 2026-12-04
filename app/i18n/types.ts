@@ -59,12 +59,8 @@ export interface TranslationSchema {
     filterPhone: string;
     filterWear: string;
     playStoreButton: string;
-    huaweiStoreButton: string;
-    huaweiProStoreButton: string;
-    huaweiFullStoreButton: string;
     screenshotAltPrefix: string;
     openPlayStoreAria: string;
-    openHuaweiStoreAria: string;
   };
   apps: {
     daymigo: AppItemTranslation;

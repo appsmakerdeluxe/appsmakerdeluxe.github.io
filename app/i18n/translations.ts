@@ -48,12 +48,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Smartphone",
       filterWear: "Wear OS & Smartwatch",
       playStoreButton: "Bei Google Play",
-      huaweiStoreButton: "In der AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Vollversion (AppGallery)",
       screenshotAltPrefix: "Originaler Google-Play-Screenshot von",
       openPlayStoreAria: "bei Google Play öffnen",
-      openHuaweiStoreAria: "in der Huawei AppGallery öffnen",
     },
     apps: {
       daymigo: {
@@ -343,12 +339,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Smartphone",
       filterWear: "Wear OS & Smartwatch",
       playStoreButton: "On Google Play",
-      huaweiStoreButton: "On AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Full Version (AppGallery)",
       screenshotAltPrefix: "Original Google Play screenshot of",
       openPlayStoreAria: "open on Google Play",
-      openHuaweiStoreAria: "open on Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -638,12 +630,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Smartphone",
       filterWear: "Wear OS & Montres",
       playStoreButton: "Sur Google Play",
-      huaweiStoreButton: "Sur AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Version complète (AppGallery)",
       screenshotAltPrefix: "Capture d'écran originale Google Play de",
       openPlayStoreAria: "ouvrir sur Google Play",
-      openHuaweiStoreAria: "ouvrir sur Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -933,12 +921,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Smartphone",
       filterWear: "Wear OS y Relojes",
       playStoreButton: "En Google Play",
-      huaweiStoreButton: "En AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Versión completa (AppGallery)",
       screenshotAltPrefix: "Captura de pantalla original de Google Play de",
       openPlayStoreAria: "abrir en Google Play",
-      openHuaweiStoreAria: "abrir en Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -1228,12 +1212,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "الهواتف الذكية",
       filterWear: "ساعات Wear OS",
       playStoreButton: "على Google Play",
-      huaweiStoreButton: "على AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (على AppGallery)",
-      huaweiFullStoreButton: "النسخة الكاملة (AppGallery)",
       screenshotAltPrefix: "لقطة شاشة أصلية من Google Play لتطبيق",
       openPlayStoreAria: "فتح على Google Play",
-      openHuaweiStoreAria: "الفتح على Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -1523,12 +1503,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "گوشی هوشمند",
       filterWear: "ساعت هوشمند Wear OS",
       playStoreButton: "در Google Play",
-      huaweiStoreButton: "در AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (در AppGallery)",
-      huaweiFullStoreButton: "نسخه کامل (AppGallery)",
       screenshotAltPrefix: "تصویر اصلی Google Play از",
       openPlayStoreAria: "مشاهده در Google Play",
-      openHuaweiStoreAria: "باز کردن در Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -1818,12 +1794,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "スマートフォン",
       filterWear: "Wear OS / スマートウォッチ",
       playStoreButton: "Google Play で見る",
-      huaweiStoreButton: "AppGalleryで見る",
-      huaweiProStoreButton: "Reframiq Pro（AppGallery）",
-      huaweiFullStoreButton: "完全版（AppGallery）",
       screenshotAltPrefix: "Google Play 公式スクリーンショット:",
       openPlayStoreAria: "Google Play で開く",
-      openHuaweiStoreAria: "Huawei AppGalleryで開く",
     },
     apps: {
       daymigo: {
@@ -2113,12 +2085,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "智能手机应用",
       filterWear: "Wear OS 智能手表",
       playStoreButton: "在 Google Play 查看",
-      huaweiStoreButton: "在华为应用市场",
-      huaweiProStoreButton: "Reframiq Pro（华为应用市场）",
-      huaweiFullStoreButton: "完整版（华为应用市场）",
       screenshotAltPrefix: "Google Play 官方截图：",
       openPlayStoreAria: "在 Google Play 打开",
-      openHuaweiStoreAria: "在华为应用市场打开",
     },
     apps: {
       daymigo: {
@@ -2408,12 +2376,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Smartphone",
       filterWear: "Wear OS & Smartwatch",
       playStoreButton: "Su Google Play",
-      huaweiStoreButton: "Su AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Versione completa (AppGallery)",
       screenshotAltPrefix: "Screenshot originale Google Play di",
       openPlayStoreAria: "apri su Google Play",
-      openHuaweiStoreAria: "apri su Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -2703,12 +2667,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Smartphone",
       filterWear: "Wear OS & Smartwatch",
       playStoreButton: "No Google Play",
-      huaweiStoreButton: "Na AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Versão completa (AppGallery)",
       screenshotAltPrefix: "Captura de tela original do Google Play de",
       openPlayStoreAria: "abrir no Google Play",
-      openHuaweiStoreAria: "abrir na Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -2998,12 +2958,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Смартфоны",
       filterWear: "Wear OS и смарт-часы",
       playStoreButton: "В Google Play",
-      huaweiStoreButton: "В AppGallery",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Полная версия (AppGallery)",
       screenshotAltPrefix: "Официальный скриншот из Google Play для",
       openPlayStoreAria: "открыть в Google Play",
-      openHuaweiStoreAria: "открыть в Huawei AppGallery",
     },
     apps: {
       daymigo: {
@@ -3293,12 +3249,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       filterPhone: "Akıllı Telefon",
       filterWear: "Wear OS & Akıllı Saat",
       playStoreButton: "Google Play'de Gör",
-      huaweiStoreButton: "AppGallery'de",
-      huaweiProStoreButton: "Reframiq Pro (AppGallery)",
-      huaweiFullStoreButton: "Tam Sürüm (AppGallery)",
       screenshotAltPrefix: "Google Play resmi ekran görüntüsü:",
       openPlayStoreAria: "Google Play'de aç",
-      openHuaweiStoreAria: "Huawei AppGallery'de aç",
     },
     apps: {
       daymigo: {
