@@ -125,7 +125,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Sprachnachrichten zu Text",
-        description: "Transkribiere Sprachnachrichten und Audiodateien lokal auf deinem Smartphone. 100 % privat, offlinefähig und ohne Cloud-Zwang.",
+        description: "Transkribiere Sprachnachrichten und Audiodateien lokal auf deinem Smartphone, ohne Cloud-Zwang. Die kostenlose Android-Version enthält Werbung.",
       },
       shiftano: {
         name: "Shiftano",
@@ -140,17 +140,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       pdfpouch: {
         name: "PDFPouch",
         tag: "PDF-Werkzeuge ohne Cloud",
-        description: "Privater Allrounder für Android: PDFs lokal öffnen, lesen, scannen, zusammenführen, Seiten sortieren, signieren und komprimieren – 100 % werbefrei und ohne Konto.",
+        description: "Privater Allrounder für Android: PDFs lokal öffnen, lesen, scannen, zusammenführen, Seiten sortieren, signieren und komprimieren – Die kostenlose Android-Version enthält Werbung; ein Konto ist nicht erforderlich.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Tropisches TriPeaks Solitaire",
-        description: "Entspannendes TriPeaks Solitaire im sonnigen Südsee-Paradies. 52 exotische Karten mit Papageien, Tukanen und Palmen – 100 % werbefrei, offline und ohne In-App-Käufe.",
+        description: "Entspannendes TriPeaks Solitaire im sonnigen Südsee-Paradies. 52 exotische Karten mit Papageien, Tukanen und Palmen – offline spielbar und ohne In-App-Käufe; die kostenlose Android-Version enthält Werbung.",
       },
       wallivex: {
         name: "Wallivex",
         tag: "Lokale Android-Firewall",
-        description: "Schütze deine Privatsphäre ohne externe Server: Kontrolliere den Datenverkehr jeder einzelnen App, blockiere Tracker und wähle sichere DNS-Anbieter – 100 % werbefrei und lokal.",
+        description: "Kontrolliere den Datenverkehr jeder App, blockiere Tracker und wähle sichere DNS-Anbieter. Firewall-Daten bleiben lokal; die kostenlose Android-Version enthält Werbung.",
       },
       reframiq: {
         name: "Reframiq",
@@ -165,12 +165,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D Diner & Restaurant Arcade",
-        description: "Führe dein Restaurant zum Erfolg: Nimm Bestellungen auf, koche am Herd, serviere zügig und meistere herausfordernde Schichten – 100 % werbefrei und ohne In-App-Käufe. Spiele solo oder online im Koop per Raumcode oder Einladungslink.",
+        description: "Führe dein Restaurant zum Erfolg: Nimm Bestellungen auf, koche am Herd, serviere zügig und meistere herausfordernde Schichten – ohne In-App-Käufe; die kostenlose Android-Version enthält Werbung. Spiele solo oder online im Koop per Raumcode oder Einladungslink.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Essensplaner & Rezepte",
-        description: "Wochenplan, Rezepte, Vorrat und Einkauf: Plane Mahlzeiten nach deinen Vorlieben, behalte Zutaten im Blick und spare Zeit – 100 % lokal, offline und werbefrei.",
+        description: "Wochenplan, Rezepte, Vorrat und Einkauf: Plane Mahlzeiten nach deinen Vorlieben, behalte Zutaten im Blick und spare Zeit – Mahlzeitenplanung und Daten bleiben lokal; die kostenlose Android-Version enthält Werbung.",
       },
       dialvori: {
         name: "Dialvori: Hybrid Watch Face",
@@ -185,17 +185,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Farben- & Mosaik-Puzzle',
-        description: 'Führe bunte Keramik-Murmeln über kunstvolle Schienen und Weichen, um historische Mosaikmuster zu vervollständigen. 100 % offline und werbefrei.',
+        description: 'Führe bunte Keramik-Murmeln über kunstvolle Schienen und Weichen, um historische Mosaikmuster zu vervollständigen. Die kostenlose Android-Version enthält Werbung.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: 'Mechanisches Ring-Puzzle',
-        description: 'Drehe verschränkte Ringe, Zahnräder und Riegel, um kunstvolle Schlösser und Schiebemechaniken zu entriegeln. 100 % offline und werbefrei.',
+        description: 'Drehe verschränkte Ringe, Zahnräder und Riegel, um kunstvolle Schlösser und Schiebemechaniken zu entriegeln. Die kostenlose Android-Version enthält Werbung.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Botanisches Garten-Puzzle',
-        description: 'Pflanze Beete und Blüten nach cleveren Sonnen- und Schattenregeln und bringe deinen Zen-Garten zum Erblühen. 100 % offline und werbefrei.',
+        description: 'Pflanze Beete und Blüten nach cleveren Sonnen- und Schattenregeln und bringe deinen Zen-Garten zum Erblühen. Die kostenlose Android-Version enthält Werbung.',
       },
       brewvori: {
         name: 'BrewVori',
@@ -210,7 +210,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Heilpflanzen & Kräuterlexikon',
-        description: 'Kompaktes Offline-Lexikon für Heilpflanzen und Küchenkräuter mit Saisonzeiten, Sammelbuch, Verwechslungswarnungen und Botanikwissen. 100 % offline und werbefrei.',
+        description: 'Kompaktes Offline-Lexikon für Heilpflanzen und Küchenkräuter mit Saisonzeiten, Sammelbuch, Verwechslungswarnungen und Botanikwissen. Die kostenlose Android-Version enthält Werbung.',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -284,13 +284,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lead: "Auf unserem offiziellen YouTube-Kanal präsentieren wir exklusive Game-Trailer, Gameplay-Premieren und Einblicke in unsere unabhängige Android- und Wear OS-Entwicklung.",
       badgeTrailer: "Offizieller Trailer",
       trailerTitle: "SoliTowers: Tropics",
-      trailerSubtitle: "Tri-Peaks Solitaire im exotischen Dschungel · 100% werbefrei",
+      trailerSubtitle: "Tri-Peaks Solitaire im exotischen Dschungel · Gameplay-Trailer",
       watchOnYoutube: "Auf YouTube ansehen",
       channelTitle: "AppsMakerDeluxe Studios",
       channelHandle: "@AppsMakerDeluxeStudios",
       channelDesc: "Offizielle Trailer, Gameplay-Premieren und Einblicke in unsere App-Entwicklung.",
       feature1: "Offizielle Gameplay- & Release-Trailer",
-      feature2: "100 % werbefrei, ohne versteckte Abos",
+      feature2: "Klare App-Infos und offizielle Release-Trailer",
       feature3: "Einblicke in Android & Wear OS Kreationen",
       subscribeButton: "Kanal auf YouTube entdecken",
       headerAria: "Offizieller YouTube-Kanal von AppsMakerDeluxe Studios",
@@ -416,7 +416,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Voice to Text",
-        description: "Transcribe voice messages and audio files locally on your phone. 100% private, offline-ready, and without any cloud tracking.",
+        description: "Transcribe voice messages and audio files locally on your phone without cloud transcription. The free Android version includes ads.",
       },
       shiftano: {
         name: "Shiftano",
@@ -441,7 +441,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       wallivex: {
         name: "Wallivex",
         tag: "Local Android Firewall",
-        description: "Protect your privacy with no external servers: control per-app network traffic, block trackers, and choose encrypted DNS – 100% ad-free, secure, and local.",
+        description: "Control per-app network traffic, block trackers, and choose encrypted DNS. Firewall data stays local; the free Android version includes ads.",
       },
       reframiq: {
         name: "Reframiq",
@@ -456,12 +456,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "3D Diner & Restaurant Arcade",
-        description: "Run your restaurant to victory: Take customer orders, cook on the stove, serve fast, and master demanding shifts – 100% ad-free and without in-app purchases. Play solo or join online co-op via a room code or invite link.",
+        description: "Run your restaurant to victory: Take customer orders, cook on the stove, serve fast, and master demanding shifts – with no in-app purchases; the free Android version includes ads. Play solo or join online co-op via a room code or invite link.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Meal Planner & Recipes",
-        description: "Weekly meal planner, recipes, pantry, and grocery list: Plan dishes around your preferences, track ingredients, and save time – 100% local, offline, and ad-free.",
+        description: "Weekly meal planner, recipes, pantry, and grocery list: Plan dishes around your preferences, track ingredients, and save time – with meal plans and data kept locally; the free Android version includes ads.",
       },
       dialvori: {
         name: "Dialvori: Hybrid Watch Face",
@@ -476,17 +476,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Color & Mosaic Puzzle',
-        description: 'Guide vibrant ceramic marbles along patterned tracks and switches to complete ancient mosaic artworks. 100% offline and ad-free.',
+        description: 'Guide vibrant ceramic marbles along patterned tracks and switches to complete ancient mosaic artworks. The free Android version includes ads.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: 'Mechanical Ring Puzzle',
-        description: 'Rotate interlocking rings, gears, and latches to unlock intricate mechanical lockboxes and puzzles. 100% offline and ad-free.',
+        description: 'Rotate interlocking rings, gears, and latches to unlock intricate mechanical lockboxes and puzzles. The free Android version includes ads.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Botanical Garden Puzzle',
-        description: 'Cultivate serene flower beds following sunlight and shade rules to build your tranquil zen garden. 100% offline and ad-free.',
+        description: 'Cultivate serene flower beds following sunlight and shade rules to build your tranquil zen garden. The free Android version includes ads.',
       },
       brewvori: {
         name: 'BrewVori',
@@ -501,7 +501,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Herbal & Medicinal Plant Guide',
-        description: 'Compact offline guide to medicinal herbs and kitchen plants featuring harvest seasons, a field journal, lookalike warnings, and botanical insights. 100% offline and ad-free.',
+        description: 'Compact offline guide to medicinal herbs and kitchen plants featuring harvest seasons, a field journal, lookalike warnings, and botanical insights. The free Android version includes ads.',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -575,13 +575,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lead: "Explore official game trailers, gameplay previews, and release premieres of our independent Android and Wear OS products on YouTube.",
       badgeTrailer: "Official Trailer",
       trailerTitle: "SoliTowers: Tropics",
-      trailerSubtitle: "Tri-Peaks Solitaire in an exotic jungle setting · 100% ad-free",
+      trailerSubtitle: "Tri-Peaks Solitaire in an exotic jungle setting · Gameplay trailer",
       watchOnYoutube: "Watch on YouTube",
       channelTitle: "AppsMakerDeluxe Studios",
       channelHandle: "@AppsMakerDeluxeStudios",
       channelDesc: "Official trailers, gameplay premieres, and behind-the-scenes insights into our independent app creation.",
       feature1: "Official gameplay & release trailers",
-      feature2: "100% ad-free, zero subscription traps",
+      feature2: "Clear app details and official release trailers",
       feature3: "Insights into Android & Wear OS creations",
       subscribeButton: "Visit YouTube Channel",
       headerAria: "AppsMakerDeluxe Studios official YouTube channel",
@@ -707,7 +707,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Messages Vocaux en Texte",
-        description: "Transcrivez vos messages vocaux et fichiers audio localement sur votre smartphone. 100 % privé, hors ligne et sans cloud.",
+        description: "Transcrivez vos messages vocaux et fichiers audio localement sur votre smartphone, sans transcription dans le cloud. La version gratuite Android affiche des annonces.",
       },
       shiftano: {
         name: "Shiftano",
@@ -998,7 +998,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Voz a Texto",
-        description: "Transcribe notas de voz y archivos de audio localmente en tu teléfono. 100% privado, sin conexión y sin enviar datos a la nube.",
+        description: "Transcribe notas de voz y archivos de audio localmente en tu teléfono, sin enviarlos a la nube. La versión gratuita para Android incluye anuncios.",
       },
       shiftano: {
         name: "Shiftano",
@@ -1018,12 +1018,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Solitario TriPeaks Tropical",
-        description: "Relajante solitario TriPeaks en un paraíso tropical soleado. 52 cartas exóticas con loros, tucanes y palmeras: 100 % sin anuncios, sin conexión y sin compras integradas.",
+        description: "Relajante solitario TriPeaks en un paraíso tropical soleado. 52 cartas exóticas con loros, tucanes y palmeras: sin conexión y sin compras integradas; la versión gratuita para Android incluye anuncios.",
       },
       wallivex: {
         name: "Wallivex",
         tag: "Cortafuegos Android Local",
-        description: "Protege tu privacidad sin servidores externos: controla el tráfico de cada app, bloquea rastreadores y elige un DNS seguro y cifrado: 100 % local y sin publicidad.",
+        description: "Controla el tráfico de cada app, bloquea rastreadores y elige un DNS seguro y cifrado. Los datos del cortafuegos se guardan localmente; la versión gratuita para Android incluye anuncios.",
       },
       reframiq: {
         name: "Reframiq",
@@ -1038,12 +1038,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade de Restaurante y Diner 3D",
-        description: "Lleva tu restaurante al éxito: anota pedidos, cocina en los fogones, sirve con rapidez y domina turnos desafiantes: 100 % sin anuncios ni compras integradas. Juega en solitario o en cooperativo en línea con un código de sala o un enlace de invitación.",
+        description: "Lleva tu restaurante al éxito: anota pedidos, cocina en los fogones, sirve con rapidez y domina turnos desafiantes: sin compras integradas; la versión gratuita para Android incluye anuncios. Juega en solitario o en cooperativo en línea con un código de sala o un enlace de invitación.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Planificador de Comidas y Recetas",
-        description: "Menú semanal, recetas, despensa y lista de la compra: planifica tus platos favoritos, controla los ingredientes y ahorra tiempo: 100 % local, sin conexión y sin anuncios.",
+        description: "Menú semanal, recetas, despensa y lista de la compra: planifica tus platos favoritos, controla los ingredientes y ahorra tiempo: con los datos del plan guardados localmente; la versión gratuita para Android incluye anuncios.",
       },
       dialvori: {
         name: "Dialvori: Esfera Híbrida",
@@ -1058,17 +1058,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Puzle de Colores y Mosaicos',
-        description: 'Guía canicas de cerámica por intrincadas vías e interruptores para completar mosaicos históricos. 100 % sin conexión y sin anuncios.',
+        description: 'Guía canicas de cerámica por intrincadas vías e interruptores para completar mosaicos históricos. La versión gratuita para Android incluye anuncios.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: 'Puzle Mecánico de Anillos',
-        description: 'Gira anillos entrelazados, engranajes y pestillos para abrir ingeniosos cerrojos mecánicos. 100 % sin conexión y sin anuncios.',
+        description: 'Gira anillos entrelazados, engranajes y pestillos para abrir ingeniosos cerrojos mecánicos. La versión gratuita para Android incluye anuncios.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Puzle Botánico de Jardín',
-        description: 'Planta flores y bancales siguiendo reglas de sol y sombra para hacer florecer tu apacible jardín zen. 100 % sin conexión y sin anuncios.',
+        description: 'Planta flores y bancales siguiendo reglas de sol y sombra para hacer florecer tu apacible jardín zen. La versión gratuita para Android incluye anuncios.',
       },
       brewvori: {
         name: 'BrewVori',
@@ -1083,7 +1083,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guía de Plantas Medicinales',
-        description: 'Guía compacta sin conexión de plantas medicinales y aromáticas con temporadas de recolección, diario de campo y consejos botánicos. 100 % sin conexión y sin anuncios.',
+        description: 'Guía compacta sin conexión de plantas medicinales y aromáticas con temporadas de recolección, diario de campo y consejos botánicos. La versión gratuita para Android incluye anuncios.',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -1289,7 +1289,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "تحويل الرسائل الصوتية إلى نص",
-        description: "تحويل الرسائل الصوتية والملفات الصوتية إلى نصوص محلياً على جهازك. خصوصية تامة 100%، يعمل دون اتصال وبدون سحابة.",
+        description: "تحويل الرسائل الصوتية والملفات الصوتية إلى نصوص محلياً على جهازك دون استخدام السحابة. يتضمن إصدار أندرويد المجاني إعلانات.",
       },
       shiftano: {
         name: "Shiftano",
@@ -1580,7 +1580,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "تبدیل پیام صوتی به متن",
-        description: "رونویسی پیام‌های صوتی و فایل‌های صوتی به صورت کاملاً محلی روی گوشی. ۱۰۰٪ خصوصی، آفلاین و بدون نیاز به کلود.",
+        description: "رونویسی پیام‌های صوتی و فایل‌های صوتی به‌صورت محلی روی گوشی و بدون پردازش ابری. نسخه رایگان اندروید شامل آگهی است.",
       },
       shiftano: {
         name: "Shiftano",
@@ -1871,7 +1871,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "音声メッセージをテキスト化",
-        description: "音声メッセージや録音ファイルを端末内で完全にローカル文字起こし。100%プライベート、オフライン対応、クラウド不要。",
+        description: "音声メッセージや録音ファイルを端末内で文字起こしし、クラウドでは処理しません。Android無料版には広告が含まれます。",
       },
       shiftano: {
         name: "Shiftano",
@@ -2162,7 +2162,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "语音信息转文字",
-        description: "完全在本地将语音消息与音频文件转录为文字。100% 隐私保护、离线可用且无需上传云端。",
+        description: "语音消息和音频文件均在设备本地转录，不使用云端转录。Android 免费版包含广告。",
       },
       shiftano: {
         name: "Shiftano",
@@ -2453,7 +2453,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Messaggi Vocali in Testo",
-        description: "Trascrivi messaggi vocali e file audio localmente sul tuo telefono. 100% privato, utilizzabile offline e senza cloud.",
+        description: "Trascrivi messaggi vocali e file audio localmente sul telefono, senza trascrizione cloud. La versione Android gratuita include annunci.",
       },
       shiftano: {
         name: "Shiftano",
@@ -2473,12 +2473,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Solitario TriPeaks Tropicale",
-        description: "Rilassante solitario TriPeaks in un paradiso tropicale soleggiato. 52 carte esotiche con pappagalli, tucani e palme: 100% senza pubblicità, offline e senza acquisti in-app.",
+        description: "Rilassante solitario TriPeaks in un paradiso tropicale soleggiato. 52 carte esotiche con pappagalli, tucani e palme: offline e senza acquisti in-app; la versione Android gratuita include annunci.",
       },
       wallivex: {
         name: "Wallivex",
         tag: "Firewall Locale Android",
-        description: "Proteggi la tua privacy senza server esterni: controlla il traffico di ogni singola app, blocca i tracker e imposta DNS sicuri e crittografati: 100% locale e senza pubblicità.",
+        description: "Controlla il traffico di ogni app, blocca i tracker e imposta DNS sicuri e crittografati. I dati del firewall restano sul dispositivo; la versione Android gratuita include annunci.",
       },
       reframiq: {
         name: "Reframiq",
@@ -2493,12 +2493,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade Ristorante & Diner 3D",
-        description: "Porta il tuo ristorante al successo: prendi le ordinazioni, cucina sui fornelli, servi in fretta e affronta turni entusiasmanti: 100% senza pubblicità e senza acquisti in-app. Gioca in solitaria o in cooperativa online con un codice stanza o un link di invito.",
+        description: "Porta il tuo ristorante al successo: prendi le ordinazioni, cucina sui fornelli, servi in fretta e affronta turni entusiasmanti: senza acquisti in-app; la versione Android gratuita include annunci. Gioca in solitaria o in cooperativa online con un codice stanza o un link di invito.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Pianificatore Pasti & Ricette",
-        description: "Piano settimanale, ricette, dispensa e lista della spesa: organizza i tuoi pasti con semplicità e risparmia tempo: 100% locale sul tuo dispositivo, offline e senza annunci.",
+        description: "Piano settimanale, ricette, dispensa e lista della spesa: organizza i tuoi pasti con semplicità e risparmia tempo: con i dati dei pasti conservati localmente; la versione Android gratuita include annunci.",
       },
       dialvori: {
         name: "Dialvori: Quadrante Ibrido",
@@ -2513,17 +2513,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Rompicapo a Colori e Mosaici',
-        description: 'Guida biglie in ceramica lungo binari e scambi per completare splendidi mosaici storici. 100% offline e senza pubblicità.',
+        description: 'Guida biglie in ceramica lungo binari e scambi per completare splendidi mosaici storici. la versione Android gratuita include annunci.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: 'Rompicapo Meccanico ad Anelli',
-        description: 'Ruota anelli interconnessi, ingranaggi e scrocchi per sbloccare sofisticati meccanismi e lucchetti. 100% offline e senza pubblicità.',
+        description: 'Ruota anelli interconnessi, ingranaggi e scrocchi per sbloccare sofisticati meccanismi e lucchetti. la versione Android gratuita include annunci.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Rompicapo Botanico da Giardino',
-        description: 'Coltiva aiuole e fiori seguendo regole di sole e ombra per far fiorire il tuo rilassante giardino zen. 100% offline e senza pubblicità.',
+        description: 'Coltiva aiuole e fiori seguendo regole di sole e ombra per far fiorire il tuo rilassante giardino zen. la versione Android gratuita include annunci.',
       },
       brewvori: {
         name: 'BrewVori',
@@ -2538,7 +2538,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guida alle Piante ed Erbe',
-        description: 'Guida tascabile offline a piante medicinali ed erbe aromatiche con calendari di raccolta, diario di campo e note botaniche. 100% offline e senza pubblicità.',
+        description: 'Guida tascabile offline a piante medicinali ed erbe aromatiche con calendari di raccolta, diario di campo e note botaniche. la versione Android gratuita include annunci.',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -2612,13 +2612,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lead: "Guarda trailer ufficiali, anteprime di gameplay e annunci di lancio dei nostri prodotti indipendenti Android e Wear OS su YouTube.",
       badgeTrailer: "Trailer Ufficiale",
       trailerTitle: "SoliTowers: Tropics",
-      trailerSubtitle: "Solitario Tri-Peaks in un'ambientazione tropicale · 100% senza pubblicità",
+      trailerSubtitle: "Solitario Tri-Peaks in un'ambientazione tropicale · trailer di gioco",
       watchOnYoutube: "Guarda su YouTube",
       channelTitle: "AppsMakerDeluxe Studios",
       channelHandle: "@AppsMakerDeluxeStudios",
       channelDesc: "Trailer ufficiali, sequenze di gameplay e aggiornamenti sui nostri progetti indipendenti.",
       feature1: "Trailer ufficiali di gameplay e nuovi lanci",
-      feature2: "100% senza pubblicità invadente né abbonamenti",
+      feature2: "Informazioni chiare sulle app e trailer ufficiali",
       feature3: "Panoramica esclusiva delle app per Android e Wear OS",
       subscribeButton: "Visita il canale YouTube",
       headerAria: "Canale YouTube ufficiale di AppsMakerDeluxe Studios",
@@ -2744,7 +2744,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Mensagens de Voz em Texto",
-        description: "Transcreva mensagens de voz e arquivos de áudio localmente no seu celular. 100% privado, offline e sem nuvem.",
+        description: "Transcreva mensagens de voz e arquivos de áudio localmente no celular, sem transcrição na nuvem. A versão gratuita para Android inclui anúncios.",
       },
       shiftano: {
         name: "Shiftano",
@@ -2764,12 +2764,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Solitário TriPeaks Tropical",
-        description: "Solitário TriPeaks relaxante num paraíso tropical ensolarado. 52 cartas exóticas com araras, tucanos e palmeiras – 100% sem anúncios, offline e sem compras na app.",
+        description: "Solitário TriPeaks relaxante num paraíso tropical ensolarado. 52 cartas exóticas com araras, tucanos e palmeiras – offline e sem compras na app; a versão gratuita para Android inclui anúncios.",
       },
       wallivex: {
         name: "Wallivex",
         tag: "Firewall Local para Android",
-        description: "Proteja a sua privacidade sem servidores externos: controle o tráfego de rede de cada app, bloqueie rastreadores e escolha DNS encriptado – 100% local e sem anúncios.",
+        description: "Controle o tráfego de rede de cada app, bloqueie rastreadores e escolha DNS encriptado. Os dados da firewall ficam guardados localmente; a versão gratuita para Android inclui anúncios.",
       },
       reframiq: {
         name: "Reframiq",
@@ -2784,12 +2784,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavolunio: {
         name: "Tavolunio",
         tag: "Arcade de Restaurante e Diner 3D",
-        description: "Leve o seu restaurante ao sucesso: anote pedidos, cozinhe no fogão, sirva com agilidade e domine turnos dinâmicos – 100% sem anúncios e sem compras na app. Jogue a solo ou em cooperação online com um código de sala ou um link de convite.",
+        description: "Leve o seu restaurante ao sucesso: anote pedidos, cozinhe no fogão, sirva com agilidade e domine turnos dinâmicos – sem compras na app; a versão gratuita para Android inclui anúncios. Jogue a solo ou em cooperação online com um código de sala ou um link de convite.",
       },
       mahlvori: {
         name: "Mahlvori",
         tag: "Planeador de Refeições e Receitas",
-        description: "Plano semanal, receitas, despensa e lista de compras: organize as suas refeições à medida e poupe tempo – 100% local no dispositivo, offline e sem anúncios.",
+        description: "Plano semanal, receitas, despensa e lista de compras: organize as suas refeições à medida e poupe tempo – com os dados das refeições guardados localmente; a versão gratuita para Android inclui anúncios.",
       },
       dialvori: {
         name: "Dialvori: Mostrador Híbrido",
@@ -2804,17 +2804,17 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mosaquli: {
         name: 'Mosaquli',
         tag: 'Quebra-cabeça de Cores e Mosaicos',
-        description: 'Guie bolinhas de cerâmica coloridas por trilhos e desvios para completar mosaicos históricos. 100% offline e sem anúncios.',
+        description: 'Guie bolinhas de cerâmica coloridas por trilhos e desvios para completar mosaicos históricos. A versão gratuita para Android inclui anúncios.',
       },
       rotiluma: {
         name: 'Rotiluma',
         tag: 'Quebra-cabeça Mecânico de Anéis',
-        description: 'Gire anéis entrelaçados, engrenagens e trincos para desbloquear fechaduras mecânicas engenhosas. 100% offline e sem anúncios.',
+        description: 'Gire anéis entrelaçados, engrenagens e trincos para desbloquear fechaduras mecânicas engenhosas. A versão gratuita para Android inclui anúncios.',
       },
       petalnori: {
         name: 'Petalnori',
         tag: 'Quebra-cabeça Botânico de Jardim',
-        description: 'Cultive canteiros e flores seguindo regras de sol e sombra para criar seu sereno jardim zen. 100% offline e sem anúncios.',
+        description: 'Cultive canteiros e flores seguindo regras de sol e sombra para criar seu sereno jardim zen. A versão gratuita para Android inclui anúncios.',
       },
       brewvori: {
         name: 'BrewVori',
@@ -2829,7 +2829,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guia de Plantas Medicinais',
-        description: 'Guia compacto offline de plantas medicinais e ervas aromáticas com épocas de colheita, diário de campo e orientações botânicas. 100% offline e sem anúncios.',
+        description: 'Guia compacto offline de plantas medicinais e ervas aromáticas com épocas de colheita, diário de campo e orientações botânicas. A versão gratuita para Android inclui anúncios.',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -2909,7 +2909,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       channelHandle: "@AppsMakerDeluxeStudios",
       channelDesc: "Trailers oficiais, gameplays e novidades sobre o desenvolvimento independente de apps.",
       feature1: "Trailers oficiais de jogabilidade e lançamentos",
-      feature2: "100% sem anúncios e sem armadilhas de assinatura",
+      feature2: "Informações claras sobre as apps e trailers oficiais",
       feature3: "Visão completa das criações Android e Wear OS",
       subscribeButton: "Visitar canal no YouTube",
       headerAria: "Canal oficial no YouTube da AppsMakerDeluxe Studios",
@@ -3035,7 +3035,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Голосовые сообщения в текст",
-        description: "Транскрибируйте голосовые сообщения и аудиофайлы локально на устройстве. 100% приватность, работа офлайн и без облака.",
+        description: "Транскрибируйте голосовые сообщения и аудиофайлы локально на устройстве, без облачной обработки. Бесплатная версия для Android содержит рекламу.",
       },
       shiftano: {
         name: "Shiftano",
@@ -3326,7 +3326,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       stimmivo: {
         name: "Stimmivo",
         tag: "Sesli Mesajları Metne Dönüştürme",
-        description: "Sesli mesajları ve ses dosyalarını cihazınızda tamamen yerel olarak metne dönüştürün. %100 gizli, çevrimdışı ve bulutsuz.",
+        description: "Sesli mesajları ve ses dosyalarını bulutta işlemeden cihazınızda metne dönüştürün. Ücretsiz Android sürümünde reklamlar bulunur.",
       },
       shiftano: {
         name: "Shiftano",
