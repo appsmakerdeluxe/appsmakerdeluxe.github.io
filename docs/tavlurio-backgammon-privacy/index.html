@@ -26,7 +26,7 @@
     <header class="hero">
       <span class="brand">AppsMakerDeluxe</span>
       <h1>Tavlurio Backgammon</h1>
-      <p class="lead">Transparente Informationen zu lokalen Partien, anonymem Online-Spiel und optionaler Werbung.</p>
+      <p class="lead">Transparente Informationen zu lokalen Partien, anonymen Online-Partien und dem Werbestatus.</p>
       <p class="hero-meta">Datenschutzhinweise · Stand 5. Dezember 2026</p>
       <nav class="languages" aria-label="Language / Sprache"><a href="#de">Deutsch</a><a href="#en">English</a></nav>
     </header>
@@ -35,27 +35,26 @@
       <section id="de" class="card section-language" lang="de">
         <h2>Geltungsbereich und aktueller Stand</h2>
         <p>Diese Hinweise gelten für Tavlurio Backgammon, die kostenlose App von AppsMakerDeluxe. Sie beschreiben die für Google Play vorbereitete Funktionsfassung 1.0.0. Ältere veröffentlichte Builds können einzelne der nachfolgend beschriebenen Funktionen noch nicht enthalten.</p>
-        <p class="callout"><strong>Die für Google Play vorbereitete Version kombiniert Offline-Partien gegen KI, interaktive Schulung und Analyse mit anonymen Online-Partien ohne Konto.</strong> Google AdMob kann nach einer abgeschlossenen Offline-Partie gelegentlich eine Vollbildanzeige anfordern, wenn Altersprüfung und der von UMP aktualisierte Einwilligungsstatus dies zulassen. Der Store-Release erfolgt erst nach Abschluss der Einwilligungs- und Store-Prüfungen.</p>
+        <p class="callout"><strong>Die erste Version für Google Play kombiniert Offline-Partien gegen KI, interaktive Schulung und Analyse mit anonymen Online-Partien ohne Konto.</strong> AdMob- und UMP-Code sind enthalten, doch die Werbefunktion bleibt gesperrt, bis der Einwilligungsablauf zur Laufzeit verifiziert ist. Dieses Build initialisiert das Werbe-SDK nicht und fordert keine Anzeigen an.</p>
       </section>
 
       <section class="card" lang="de">
         <h2>Daten auf deinem Gerät</h2>
-        <p>Die Spielzüge, Würfe und der lokale Spielstand werden für das Spiel auf deinem Gerät verarbeitet. Eine manuell gewählte Sprache, ein gewähltes Brettdesign, die KI-Spielstärke, Hintergrundmusik und die abgeschlossene Altersprüfung (nur Ja/Nein, ohne Geburtsdatum) werden lokal gespeichert. Diese Angaben werden nicht an AppsMakerDeluxe übertragen.</p>
-        <p>Du kannst lokale Einstellungsdaten durch das Löschen der App-Daten in Android oder durch Deinstallation entfernen. Die Entwicklungsversion synchronisiert diese Einstellungen nicht mit einem Server.</p>
+        <p>Die Spielzüge, Würfe und der lokale Spielstand werden für das Spiel auf deinem Gerät verarbeitet. Eine manuell gewählte Sprache, ein gewähltes Brettdesign, die KI-Spielstärke und Hintergrundmusik werden lokal gespeichert. Diese Angaben werden nicht an AppsMakerDeluxe übertragen.</p>
+        <p>Du kannst lokale Einstellungsdaten durch das Löschen der App-Daten in Android oder durch Deinstallation entfernen. Diese Einstellungen werden nicht mit einem Server synchronisiert.</p>
       </section>
 
       <section class="card" lang="de">
         <h2>Konten, Online-Dienste und Analyse</h2>
         <p>Die Google-Play-Fassung benötigt keine Anmeldung und keine E-Mail-Adresse. Online-Partien verwenden kurzlebige Gast-Sitzungen; frei wählbare Spielernamen, Chat und Rangliste gibt es nicht. Ein separates Analyse-SDK ist nicht eingebunden.</p>
-        <p>Die Angaben unten beschreiben Online-Partien und optionale AdMob-Werbung der für Google Play vorbereiteten Fassung. Andere Store-Verteilungen können einzelne Funktionen deaktivieren.</p>
+        <p>Die folgenden Angaben beschreiben Online-Partien und den aktuellen Werbestatus der ersten Google-Play-Fassung. Andere Store-Verteilungen können einzelne Funktionen deaktivieren.</p>
       </section>
 
       <section class="card" lang="de">
         <h2>Werbung und Einwilligung</h2>
-        <p>Nach jeweils drei abgeschlossenen Offline-Partien kann ein Vollbild-Interstitial von Google AdMob erscheinen. Es wird nur nach der Ergebniskarte angefordert und höchstens einmal in zehn Minuten pro App-Lauf. Während einer Partie, einer Lektion, einer Zuganalyse, beim App-Start oder nach einer Online-Partie erscheint keine Werbung. Werbung ist keine Voraussetzung für Spiel- oder Lernfunktionen.</p>
-        <p>Eine neutrale Altersprüfung wird erst gezeigt, wenn eine Anzeige nach einer abgeschlossenen Offline-Partie infrage kommt. Das eingegebene Geburtsdatum wird nur im Arbeitsspeicher ausgewertet und sofort verworfen. Lokal bleibt nur gespeichert, ob die Prüfung abgeschlossen und 18+ bestätigt wurde. Bei Minderjährigen, unbekanntem Alter oder Überspringen wird keine Anzeige angefordert.</p>
-        <p>Die App aktualisiert die Einwilligungsinformationen über Googles User Messaging Platform (UMP) bei jedem Start. Eine erforderliche Einwilligungsnachricht wird vor einer späteren Anzeigenanfrage angezeigt. Anzeigen werden nur geladen, wenn der UMP-Status dies zulässt; schlägt die Aktualisierung fehl und erlaubt kein zuvor gültiger UMP-Status eine Anzeigenanfrage, bleibt das Spiel werbefrei. Erfordert UMP einen jederzeit sichtbaren Einstieg zu Datenschutzoptionen, erscheint dieser in den Einstellungen. Anzeigenanfragen sind nicht personalisiert und auf die Inhaltsbewertung G begrenzt.</p>
-        <p>Das Google-Mobile-Ads-SDK kann für Anzeigenbereitstellung, Messung und Betrugsprävention die IP-Adresse, Produkt- und Anzeigeninteraktionen, Diagnosedaten sowie Geräte- oder Werbekennungen verarbeiten und mit Google teilen. Aus der IP-Adresse kann eine ungefähre Region abgeleitet werden. Tavlurio fordert keine präzise Standortberechtigung an. Google und die in der Einwilligungsnachricht angezeigten Partner handeln nach ihren eigenen Datenschutzinformationen. Weitere Informationen: <a href="https://policies.google.com/privacy">Googles Datenschutzhinweise</a> und <a href="https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure">SDK-Datenangaben</a>.</p>
+        <p>Der erste Google-Play-Build enthält die AdMob- und UMP-Bibliotheken. Die Werbefunktion bleibt durch eine Release-Sperre deaktiviert, bis die Tavlurio-Einwilligungsnachricht in der Laufzeit verifiziert ist. Dieses Build initialisiert das Google-Mobile-Ads-SDK nicht und fordert keine Anzeigen an.</p>
+        <p>Spiel, Schulung und Analyse bleiben ohne Werbung verfügbar. Eine spätere Version kann nach geprüfter Einwilligungsfunktion gelegentlich eine nicht personalisierte Vollbildanzeige nach jeweils drei abgeschlossenen Offline-Partien anfragen, höchstens einmal in zehn Minuten. Vor jeder Anzeigenanfrage muss ein neutraler Alterscheck 18+ bestätigen. Minderjährige, unbekanntes Alter, Überspringen und nicht zulässige Einwilligungszustände bleiben werbefrei. Geburtsdaten werden nicht gespeichert.</p>
+        <p>Da das Werbe-SDK im aktuellen Build nicht gestartet wird, verarbeitet es darin keine Anzeigen-, Geräte- oder Werbekennungsdaten. Datenschutzerklärung und Store-Datenschutzangaben werden vor einer späteren Werbeaktivierung mit dem ausgelieferten Datenfluss abgeglichen.</p>
       </section>
 
       <section class="card" lang="de">
@@ -83,27 +82,26 @@
       <section id="en" class="card section-language" lang="en">
         <h2>Scope and current status</h2>
         <p>This notice covers the free Tavlurio Backgammon app, published by AppsMakerDeluxe. It describes feature set 1.0.0 prepared for Google Play. Earlier released builds may not include every feature described below.</p>
-        <p class="callout"><strong>The version prepared for Google Play combines offline matches against AI, interactive lessons and analysis with anonymous online matches that need no account.</strong> Google AdMob may request an occasional full-screen ad after a completed offline match only when the local age check and the UMP-updated consent state allow it. The store release will follow completion of the consent and store checks.</p>
+        <p class="callout"><strong>The first Google Play version combines offline matches against AI, interactive lessons and analysis with anonymous online matches that require no account.</strong> AdMob and UMP code is included, but the ad feature remains disabled until its consent flow is verified at runtime. This build does not initialize the advertising SDK or request ads.</p>
       </section>
 
       <section class="card" lang="en">
         <h2>Data on your device</h2>
-        <p>Moves, dice rolls, and the local game state are processed on your device. Your selected language and board theme, computer difficulty, background-music setting, and completed age-check result (yes/no only, without the birth date) are stored locally. These settings are not sent to AppsMakerDeluxe.</p>
-        <p>You can remove local settings by clearing the app's data in Android or uninstalling the app. The development version does not sync these preferences to a server.</p>
+        <p>Moves, dice rolls, and the local game state are processed on your device. Your selected language and board theme, computer difficulty, and background-music setting are stored locally. These settings are not sent to AppsMakerDeluxe.</p>
+        <p>You can remove local settings by clearing the app's data in Android or uninstalling the app. These settings are not synced to a server.</p>
       </section>
 
       <section class="card" lang="en">
         <h2>Accounts, online services, and analytics</h2>
         <p>The Google Play version needs no sign-in or email address. Online matches use temporary guest sessions; there are no user-chosen public names, chat, or leaderboard. No separate analytics SDK is included.</p>
-        <p>The sections below describe online matches and optional AdMob advertising in the version prepared for Google Play. Other store distributions may disable individual features.</p>
+        <p>The following sections describe online matches and the current ad status of the first Google Play version. Other store distributions may disable individual features.</p>
       </section>
 
       <section class="card" lang="en">
         <h2>Advertising and consent</h2>
-        <p>In the Google Play version, a full-screen Google AdMob interstitial may appear occasionally after each three completed offline matches. It is requested only after the result card and no more than once every ten minutes in one app run. Ads never appear during a match, lesson, move analysis, app startup, or after an online match. Ads are not required to use play or learning features.</p>
-        <p>A neutral age check appears only when a completed offline match makes an ad eligible. The entered birth date is evaluated in memory and immediately discarded. Tavlurio stores only a local yes/no flag for a completed check and confirmed age 18+. Minors, unknown age, and anyone who skips the check receive no ad requests.</p>
-        <p>The app refreshes consent information through Google's User Messaging Platform (UMP) at every launch. Any required consent message is shown before a later ad request. Ads are loaded only when UMP permits them; if an update fails and no previously valid UMP state permits an ad request, the game remains ad-free. If UMP requires a privacy-options entry point, it appears in Settings. Ad requests are non-personalized and limited to the G content rating.</p>
-        <p>The Google Mobile Ads SDK may process and share IP address, product and ad interactions, diagnostic data, and device or advertising identifiers for ad delivery, measurement, and fraud prevention. An approximate region may be inferred from IP. Tavlurio does not request precise-location permission. Google and partners shown in the consent message act under their own privacy notices. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure">SDK data disclosure</a>.</p>
+        <p>The first Google Play build includes the AdMob and UMP libraries. The ad feature is kept disabled by a release gate until the Tavlurio consent message has been verified at runtime. This build does not initialize the Google Mobile Ads SDK or request ads.</p>
+        <p>Play, lessons, and analysis remain available without ads. A later version may request an occasional non-personalized full-screen ad after every three completed offline matches, at most once in ten minutes, after the consent flow has been verified. A neutral age check must confirm 18+ before any ad request. Minors, unknown age, skipped checks, and disallowed consent states remain ad-free. Birth dates are not stored.</p>
+        <p>Because the advertising SDK is not started in the current build, it processes no ad, device, or advertising-identifier data in this version. The privacy notice and store data disclosures will be reconciled with the actual data flow before ads are activated in a later version.</p>
       </section>
 
       <section class="card" lang="en">
