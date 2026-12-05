@@ -246,12 +246,14 @@ const APPS_META = [
   {
     key: "tavlurio" as const,
     image: "/apps/tavlurio.webp",
+    url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.tavlurio",
     tone: "gold",
     category: "phone" as const,
   },
   {
     key: "glacierfortprologue" as const,
     image: "/apps/glacierfort-prologue.webp",
+    url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.glacierfortprologue",
     tone: "blue wide",
     category: "phone" as const,
   },

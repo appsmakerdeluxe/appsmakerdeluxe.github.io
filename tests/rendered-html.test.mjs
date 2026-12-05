@@ -67,10 +67,9 @@ test("renders the finished German portfolio with real app links", async () => {
   ]) assert.match(html, new RegExp(appId.replaceAll(".", "\\.")));
   assert.match(html, /Noelstoria/);
   assert.match(html, /Tavlurio Backgammon/);
-  assert.match(html, /Store-Veröffentlichung in Vorbereitung/);
-  assert.doesNotMatch(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.tavlurio/);
+  assert.match(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.tavlurio/);
   assert.match(html, /GlacierFort: Prolog/);
-  assert.match(html, /In Entwicklung – bald verfügbar/);
+  assert.match(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.glacierfortprologue/);
   assert.match(html, /Herbalunio/);
   assert.match(html, /Mosaquli/);
   assert.match(html, /Rotiluma/);
