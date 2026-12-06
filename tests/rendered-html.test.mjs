@@ -68,7 +68,8 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /Noelstoria/);
   assert.match(html, /Tavlurio Backgammon/);
   assert.match(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.tavlurio/);
-  assert.match(html, /GlacierFort: Prolog/);
+  assert.match(html, /GlacierFort/);
+  assert.doesNotMatch(html, /GlacierFort: Prolog|Online-Partien sind geplant/);
   assert.match(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.glacierfortprologue/);
   assert.match(html, /Herbalunio/);
   assert.match(html, /Mosaquli/);
@@ -242,7 +243,8 @@ test("includes the bilingual BrewVori privacy page in the Pages source", async (
   assert.match(page, /com\.appsmakerdeluxe\.brewvoripro/);
   assert.match(page, /<section id="de"/);
   assert.match(page, /<section id="en"/);
-  assert.match(page, /no Internet permission/i);
+  assert.match(page, /Google Play Free version of BrewVori displays ads through Google AdMob/i);
+  assert.match(page, /BrewVori Pro does not include ad SDKs or display ads/i);
 });
 
 test("includes canonical metadata on the Tavlurio privacy page", async () => {

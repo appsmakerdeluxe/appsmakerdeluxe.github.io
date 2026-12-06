@@ -220,14 +220,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon gegen KI - offline',
-        description: 'Spiele offline gegen drei KI-Spielstärken, lerne mit geführten Übungen und wähle aus fünf Brettdesigns. Online-Partien sind geplant.',
-        availability: 'Store-Veröffentlichung in Vorbereitung',
+        description: 'Spiele offline gegen drei KI-Spielstärken, lerne mit geführten Übungen und wähle aus fünf Brettdesigns.',
+        availability: 'Bei Google Play verfügbar',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prolog',
+        name: 'GlacierFort',
         tag: 'Zufluchtbau im ewigen Eis',
         description: 'Errichte in einem verschneiten Berg eine Zuflucht, kümmere dich um die Bewohner und entdecke die Geschichte unter dem Eis.',
-        availability: 'In Entwicklung – bald verfügbar',
+        availability: 'Bei Google Play verfügbar',
       },
     },
     statement: {
@@ -511,14 +511,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Offline backgammon vs AI',
-        description: 'Play offline against three AI strengths, learn through guided exercises, and choose from five board themes. Online matches are planned.',
-        availability: 'Store release in preparation',
+        description: 'Play offline against three AI strengths, learn through guided exercises, and choose from five board themes.',
+        availability: 'Available on Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Build a refuge beneath the ice',
         description: 'Build a refuge inside an icebound mountain, care for its residents, and uncover the story beneath the ice.',
-        availability: 'In development - coming soon',
+        availability: 'Available on Google Play',
       },
     },
     statement: {
@@ -797,19 +797,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Objets cachés & énigmes de Noël',
-        description: 'Une aventure féerique d’objets cachés de Noël à Sternwinkel avec six scènes illustrées, des énigmes astucieuses et une histoire chaleureuse. 100 % hors ligne et sans pub.',
+        description: 'Une aventure féerique d’objets cachés de Noël à Sternwinkel avec six scènes illustrées, des énigmes astucieuses et une histoire chaleureuse. 100 % hors ligne.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon hors ligne contre l’intelligence artificielle',
-        description: 'Jouez hors ligne contre trois niveaux d’intelligence artificielle, apprenez grâce à des exercices guidés et choisissez parmi cinq plateaux. Des parties en ligne sont prévues.',
-        availability: 'Bientôt disponible sur les stores',
+        description: 'Jouez hors ligne contre trois niveaux d’intelligence artificielle, apprenez grâce à des exercices guidés et choisissez parmi cinq plateaux.',
+        availability: 'Disponible sur Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Bâtissez un refuge sous la glace',
         description: 'Bâtissez un refuge dans une montagne glacée, veillez sur ses habitants et découvrez l’histoire enfouie sous la glace.',
-        availability: 'En développement - bientôt disponible',
+        availability: 'Disponible sur Google Play',
       },
     },
     statement: {
@@ -1093,14 +1093,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon sin conexión contra la inteligencia artificial',
-        description: 'Juega sin conexión contra tres niveles de inteligencia artificial, aprende con ejercicios guiados y elige entre cinco tableros. Está previsto añadir partidas en línea.',
-        availability: 'Próximamente en las tiendas',
+        description: 'Juega sin conexión contra tres niveles de inteligencia artificial, aprende con ejercicios guiados y elige entre cinco tableros.',
+        availability: 'Disponible en Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Construye un refugio bajo el hielo',
         description: 'Construye un refugio dentro de una montaña helada, cuida de sus habitantes y descubre la historia oculta bajo el hielo.',
-        availability: 'En desarrollo - disponible próximamente',
+        availability: 'Disponible en Google Play',
       },
     },
     statement: {
@@ -1379,19 +1379,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'مغامرة أشياء مخفية وألغاز شتوية',
-        description: 'مغامرة شتوية دافئة للأشياء المخفية في شتيرنوينكل تضم ستة مشاهد مرسومة بعناية وألغازاً ذكية وقصة مؤثرة. 100% بدون إنترنت وخالٍ من الإعلانات.',
+        description: 'مغامرة شتوية دافئة للأشياء المخفية في شتيرنوينكل تضم ستة مشاهد مرسومة بعناية وألغازاً ذكية وقصة مؤثرة. 100% بدون إنترنت.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'طاولة الزهر دون اتصال ضد الذكاء الاصطناعي',
-        description: 'العب دون اتصال ضد ثلاثة مستويات من الذكاء الاصطناعي، وتعلّم عبر تمارين إرشادية، واختر من بين خمسة تصاميم للوحة. المباريات عبر الإنترنت مخطّط لها.',
-        availability: 'الإصدار في المتاجر قيد التحضير',
+        description: 'العب دون اتصال ضد ثلاثة مستويات من الذكاء الاصطناعي، وتعلّم عبر تمارين إرشادية، واختر من بين خمسة تصاميم للوحة.',
+        availability: 'متاح على Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'ابنِ ملاذًا تحت الجليد',
         description: 'أنشئ ملاذًا داخل جبل جليدي، واعتنِ بسكانه، واكتشف القصة الكامنة تحت الجليد.',
-        availability: 'قيد التطوير - قريبًا',
+        availability: 'متاح على Google Play',
       },
     },
     statement: {
@@ -1670,19 +1670,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'ماجراجویی اشیای پنهان و معمای زمستانی',
-        description: 'ماجراجویی دل‌نشین اشیای پنهان در روستای برفی اشترن‌وینکل با شش صحنه مصور، معماهای هوشمندانه و داستانی گرم. ۱۰۰٪ آفلاین و بدون تبلیغات.',
+        description: 'ماجراجویی دل‌نشین اشیای پنهان در روستای برفی اشترن‌وینکل با شش صحنه مصور، معماهای هوشمندانه و داستانی گرم. ۱۰۰٪ آفلاین.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'تخته‌نرد آفلاین در برابر هوش مصنوعی',
-        description: 'آفلاین در برابر سه سطح هوش مصنوعی بازی کنید، با تمرین‌های هدایت‌شده یاد بگیرید و از میان پنج طرح تخته انتخاب کنید. مسابقات آنلاین در برنامه‌اند.',
-        availability: 'انتشار در فروشگاه‌ها به‌زودی',
+        description: 'آفلاین در برابر سه سطح هوش مصنوعی بازی کنید، با تمرین‌های هدایت‌شده یاد بگیرید و از میان پنج طرح تخته انتخاب کنید.',
+        availability: 'در Google Play در دسترس است',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'پناهگاهی زیر یخ بسازید',
         description: 'در دل کوهی یخ‌زده پناهگاهی بسازید، از ساکنان آن مراقبت کنید و داستان پنهان زیر یخ را کشف کنید.',
-        availability: 'در حال توسعه - به‌زودی',
+        availability: 'در Google Play در دسترس است',
       },
     },
     statement: {
@@ -1961,19 +1961,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'クリスマス探し物＆謎解き冒険',
-        description: '雪の村シュテルンヴィンケルを舞台に、6つの美しいシーンと多彩なパズル、心温まる物語を楽しめるクリスマス探し物アドベンチャー。広告なし・100%オフライン。',
+        description: '雪の村シュテルンヴィンケルを舞台に、6つの美しいシーンと多彩なパズル、心温まる物語を楽しめるクリスマス探し物アドベンチャー。100%オフライン。',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'オフラインでAIと対戦するバックギャモン',
         description: '3段階のAIとオフラインで対戦し、ガイド付き練習で学び、5種類の盤面から選べます。 オンライン対戦も予定しています。',
-        availability: 'ストア公開の準備中',
+        availability: 'Google Play で配信中',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: '氷の下に避難所を築こう',
         description: '凍てつく山の中に避難所を築き、住民を支えながら氷の下に眠る物語を明らかにしよう。',
-        availability: '開発中 - 近日公開',
+        availability: 'Google Play で配信中',
       },
     },
     statement: {
@@ -2252,19 +2252,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: '圣诞寻物与解谜冒险',
-        description: '在雪夜村庄星角展开温馨的圣诞寻物冒险，包含六个精美插画场景、巧思谜题与动人故事。100%离线，纯净无广告。',
+        description: '在雪夜村庄星角展开温馨的圣诞寻物冒险，包含六个精美插画场景、巧思谜题与动人故事。100%离线。',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: '离线与 AI 对弈的西洋双陆棋',
         description: '离线挑战三个 AI 难度，通过引导练习学习规则，并从五种棋盘主题中选择。 在线对战也在计划中。',
-        availability: '商店上架准备中',
+        availability: '已在 Google Play 上架',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: '在冰雪之下建造避难所',
         description: '在冰封的山体中建造避难所，照料居民，并揭开冰层之下的故事。',
-        availability: '开发中 - 即将推出',
+        availability: '已在 Google Play 上架',
       },
     },
     statement: {
@@ -2543,19 +2543,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Avventura natalizia di oggetti nascosti',
-        description: 'Una calda avventura natalizia di oggetti nascosti a Sternwinkel con sei scenari illustrati, enigmi ingegnosi e una storia toccante. 100% offline e senza pubblicità.',
+        description: 'Una calda avventura natalizia di oggetti nascosti a Sternwinkel con sei scenari illustrati, enigmi ingegnosi e una storia toccante. 100% offline.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon offline contro l’intelligenza artificiale',
-        description: 'Gioca offline contro tre livelli di intelligenza artificiale, impara con esercizi guidati e scegli tra cinque tavoli da gioco. Sono previste anche partite online.',
-        availability: 'Disponibilità negli store in preparazione',
+        description: 'Gioca offline contro tre livelli di intelligenza artificiale, impara con esercizi guidati e scegli tra cinque tavoli da gioco.',
+        availability: 'Disponibile su Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Costruisci un rifugio sotto i ghiacci',
         description: 'Costruisci un rifugio in una montagna gelata, prenditi cura dei suoi abitanti e scopri la storia nascosta sotto il ghiaccio.',
-        availability: 'In sviluppo - in arrivo',
+        availability: 'Disponibile su Google Play',
       },
     },
     statement: {
@@ -2839,14 +2839,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Gamão offline contra IA',
-        description: 'Jogue offline contra três níveis de IA, aprenda com exercícios guiados e escolha entre cinco tabuleiros. Também estão previstas partidas online.',
-        availability: 'Lançamento nas lojas em preparação',
+        description: 'Jogue offline contra três níveis de IA, aprenda com exercícios guiados e escolha entre cinco tabuleiros.',
+        availability: 'Disponível no Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Construa um refúgio sob o gelo',
         description: 'Construa um refúgio dentro de uma montanha congelada, cuide dos moradores e descubra a história sob o gelo.',
-        availability: 'Em desenvolvimento - em breve',
+        availability: 'Disponível no Google Play',
       },
     },
     statement: {
@@ -3125,19 +3125,19 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       noelstoria: {
         name: 'Noelstoria',
         tag: 'Рождественский поиск предметов и загадки',
-        description: 'Уютное рождественское приключение с поиском предметов в Штернвинкеле: шесть атмосферных сцен, увлекательные головоломки и добрая история. 100% офлайн и без рекламы.',
+        description: 'Уютное рождественское приключение с поиском предметов в Штернвинкеле: шесть атмосферных сцен, увлекательные головоломки и добрая история. 100% офлайн.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Нарды офлайн против ИИ',
-        description: 'Играйте офлайн против трёх уровней ИИ, учитесь с помощью упражнений и выбирайте одну из пяти досок. Планируются и сетевые матчи.',
-        availability: 'Подготовка к публикации в магазинах',
+        description: 'Играйте офлайн против трёх уровней ИИ, учитесь с помощью упражнений и выбирайте одну из пяти досок.',
+        availability: 'Доступно в Google Play',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Постройте убежище подо льдом',
         description: 'Постройте убежище в ледяной горе, позаботьтесь о жителях и раскройте историю, скрытую подо льдом.',
-        availability: 'В разработке - скоро',
+        availability: 'Доступно в Google Play',
       },
     },
     statement: {
@@ -3421,14 +3421,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Yapay zekâya karşı çevrimdışı tavla',
-        description: 'Üç yapay zekâ seviyesine karşı çevrimdışı oyna, rehberli alıştırmalarla öğren ve beş tahta temasından birini seç. Çevrimiçi maçlar da planlanıyor.',
-        availability: 'Mağaza yayını hazırlanıyor',
+        description: 'Üç yapay zekâ seviyesine karşı çevrimdışı oyna, rehberli alıştırmalarla öğren ve beş tahta temasından birini seç.',
+        availability: 'Google Play’de mevcut',
       },
       glacierfortprologue: {
-        name: 'GlacierFort: Prologue',
+        name: 'GlacierFort',
         tag: 'Buzun altında bir sığınak kur',
         description: 'Buzlarla kaplı bir dağın içinde sığınak kur, sakinlerle ilgilen ve buzun altındaki hikâyeyi keşfet.',
-        availability: 'Geliştiriliyor - yakında',
+        availability: 'Google Play’de mevcut',
       },
     },
     statement: {
