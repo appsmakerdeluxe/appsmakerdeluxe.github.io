@@ -30,20 +30,28 @@ function corsHeaders(request: Request): Record<string, string> {
   };
 }
 
+let cachedGoogleToken: { token: string; expiresAt: number } | null = null;
+const verifiedUserCache = new Map<string, number>();
+
 async function verifyGoogleUser(request: Request): Promise<boolean> {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Bearer ")) return false;
   const idToken = auth.slice(7).trim();
   if (!idToken) return false;
+  const cachedExp = verifiedUserCache.get(idToken);
+  if (cachedExp && cachedExp > Date.now()) return true;
   try {
     const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
     if (!res.ok) return false;
     const info = (await res.json()) as { aud?: string; email?: string; email_verified?: string | boolean };
-    return (
+    const ok =
       info.aud === OAUTH_CLIENT_ID &&
       info.email === ALLOWED_EMAIL &&
-      (info.email_verified === true || info.email_verified === "true")
-    );
+      (info.email_verified === true || info.email_verified === "true");
+    if (ok) {
+      verifiedUserCache.set(idToken, Date.now() + 5 * 60 * 1000);
+    }
+    return ok;
   } catch {
     return false;
   }
@@ -82,6 +90,9 @@ function pemToArrayBuffer(pem: string): ArrayBuffer {
 }
 
 async function getGoogleAccessToken(sa: ServiceAccountKey): Promise<string> {
+  if (cachedGoogleToken && cachedGoogleToken.expiresAt > Date.now()) {
+    return cachedGoogleToken.token;
+  }
   const now = Math.floor(Date.now() / 1000);
   const header = base64UrlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const payload = base64UrlEncode(
@@ -126,6 +137,10 @@ async function getGoogleAccessToken(sa: ServiceAccountKey): Promise<string> {
     throw new Error(`OAuth token error: ${tokenRes.status}`);
   }
   const tokenData = (await tokenRes.json()) as { access_token: string };
+  cachedGoogleToken = {
+    token: tokenData.access_token,
+    expiresAt: Date.now() + 50 * 60 * 1000,
+  };
   return tokenData.access_token;
 }
 

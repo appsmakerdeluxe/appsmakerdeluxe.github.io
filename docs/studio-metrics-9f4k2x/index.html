@@ -722,37 +722,47 @@
         }
       } catch {}
 
-      for (let i = 0; i < APPS.length; i++) {
-        const app = APPS[i];
-        setProgress(i, APPS.length, `Lade App ${i + 1} von ${APPS.length}: ${app.name}…`);
-        try {
-          const res = await fetch(`${WORKER_URL}/metrics?package=${encodeURIComponent(app.pkg)}`, {
-            headers: { Authorization: `Bearer ${googleIdToken}` }
-          });
-          if (res.status === 401 || res.status === 403) {
-            lockDashboard("Sitzung abgelaufen oder nicht berechtigt. Bitte erneut anmelden.");
-            return;
-          }
-          const data = await res.json();
-          appMetrics[i] = {
-            ...app,
-            totalDownloads: data.totalDownloads ?? null,
-            activeInstalls: data.activeInstalls ?? null,
-            dailyInstalls: data.dailyInstalls ?? null,
-            dailyUninstalls: data.dailyUninstalls ?? null,
-            dailyUpgrades: data.dailyUpgrades ?? null,
-            installEvents: data.installEvents ?? null,
-            uninstallEvents: data.uninstallEvents ?? null,
-            updateEvents: data.updateEvents ?? null,
-            avgRating: data.avgRating ?? null,
-            reviewCount: data.reviewCount ?? null,
-            crashRate: data.crashRate ?? null,
-            anrRate: data.anrRate ?? null
-          };
-        } catch {}
-        updateKpis();
-        renderTable();
+      let completed = 0;
+      let nextIdx = 0;
+      const CONCURRENCY = 6;
+
+      async function worker() {
+        while (nextIdx < APPS.length) {
+          const i = nextIdx++;
+          const app = APPS[i];
+          try {
+            const res = await fetch(`${WORKER_URL}/metrics?package=${encodeURIComponent(app.pkg)}`, {
+              headers: { Authorization: `Bearer ${googleIdToken}` }
+            });
+            if (res.status === 401 || res.status === 403) {
+              lockDashboard("Sitzung abgelaufen oder nicht berechtigt. Bitte erneut anmelden.");
+              return;
+            }
+            const data = await res.json();
+            appMetrics[i] = {
+              ...app,
+              totalDownloads: data.totalDownloads ?? null,
+              activeInstalls: data.activeInstalls ?? null,
+              dailyInstalls: data.dailyInstalls ?? null,
+              dailyUninstalls: data.dailyUninstalls ?? null,
+              dailyUpgrades: data.dailyUpgrades ?? null,
+              installEvents: data.installEvents ?? null,
+              uninstallEvents: data.uninstallEvents ?? null,
+              updateEvents: data.updateEvents ?? null,
+              avgRating: data.avgRating ?? null,
+              reviewCount: data.reviewCount ?? null,
+              crashRate: data.crashRate ?? null,
+              anrRate: data.anrRate ?? null
+            };
+          } catch {}
+          completed++;
+          setProgress(completed, APPS.length, `Lade Apps (${completed} / ${APPS.length}): ${app.name}…`);
+          updateKpis();
+          renderTable();
+        }
       }
+
+      await Promise.all(Array.from({ length: Math.min(CONCURRENCY, APPS.length) }, () => worker()));
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
     }
 
