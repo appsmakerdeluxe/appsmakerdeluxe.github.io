@@ -611,11 +611,83 @@ async function fetchAdMobForPackage(
   return hit ? { admobEarnings: hit.earnings, admobImpressions: hit.impressions, admobClicks: hit.clicks, admobEcpm: hit.ecpm } : empty;
 }
 
-        const [installs, vitals, reviews, admob] = await Promise.all([
+async function fetchCountryBreakdownFromGcs(
+  token: string,
+  bucket: string,
+  packageName: string
+): Promise<Array<{ country: string; downloads: number; activeInstalls: number | null }>> {
+  const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o?prefix=${encodeURIComponent(`stats/installs/installs_${packageName}_`)}`;
+  const listRes = await fetch(listUrl, { headers: { Authorization: `Bearer ${token}` } });
+  if (!listRes.ok) return [];
+  const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
+  const countryFiles = (listData.items || [])
+    .map((i) => i.name)
+    .filter((n) => n.endsWith("_country.csv"))
+    .sort();
+  if (countryFiles.length === 0) return [];
+
+  const latestObject = countryFiles[countryFiles.length - 1];
+  const res = await fetch(
+    `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(latestObject)}?alt=media`,
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  if (!res.ok) return [];
+
+  const buf = await res.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const text =
+    bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe
+      ? new TextDecoder("utf-16le").decode(buf)
+      : new TextDecoder("utf-8").decode(buf);
+
+  const lines = text.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return [];
+
+  const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+  const countryIdx = headers.findIndex((h) => h.includes("country"));
+  const dailyIdx = (() => {
+    for (const kw of [["daily", "device", "installs"], ["daily", "user", "installs"], ["install", "events"]]) {
+      const idx = headers.findIndex((h) => kw.every((k) => h.includes(k)));
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  })();
+  const activeIdx = (() => {
+    for (const kw of [["active", "device", "installs"], ["active", "installs"]]) {
+      const idx = headers.findIndex((h) => kw.every((k) => h.includes(k)));
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  })();
+  if (countryIdx < 0 || dailyIdx < 0) return [];
+
+  const map = new Map<string, { downloads: number; activeInstalls: number | null }>();
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i].split(",").map((c) => c.trim());
+    const country = row[countryIdx];
+    if (!country) continue;
+    const dl = Number(row[dailyIdx]);
+    const act = activeIdx >= 0 && row[activeIdx] ? Number(row[activeIdx]) : null;
+    const prev = map.get(country) || { downloads: 0, activeInstalls: null };
+    map.set(country, {
+      downloads: prev.downloads + (Number.isNaN(dl) ? 0 : dl),
+      activeInstalls: act !== null && !Number.isNaN(act) ? act : prev.activeInstalls,
+    });
+  }
+
+  return Array.from(map.entries())
+    .map(([country, v]) => ({ country, downloads: v.downloads, activeInstalls: v.activeInstalls }))
+    .filter((x) => x.downloads > 0)
+    .sort((a, b) => b.downloads - a.downloads)
+    .slice(0, 15);
+}
+
+        const [installs, vitals, reviews, admob, topCountries] = await Promise.all([
           fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET, pkg),
           fetchVitals(token, pkg),
           fetchReviewsSummary(token, pkg),
           fetchAdMobForPackage(env, pkg),
+          fetchCountryBreakdownFromGcs(token, env.PLAY_GCS_BUCKET, pkg),
         ]);
 
         const payload = {
@@ -638,6 +710,7 @@ async function fetchAdMobForPackage(
           admobImpressions: admob.admobImpressions,
           admobClicks: admob.admobClicks,
           admobEcpm: admob.admobEcpm,
+          topCountries,
           fetchedAt: new Date().toISOString(),
         };
         const bodyStr = JSON.stringify(payload);
