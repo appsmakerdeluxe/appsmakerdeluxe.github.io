@@ -287,6 +287,8 @@
     }
     .store-link { color: var(--accent-1); text-decoration: none; font-weight: 600; white-space: nowrap; }
     .store-link:hover { text-decoration: underline; }
+    .metric-link { color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(56, 189, 248, 0.35); }
+    .metric-link:hover { color: var(--accent-1); border-bottom-color: var(--accent-1); }
 
     .auth-gate {
       max-width: 440px;
@@ -603,19 +605,21 @@
           return sortDir === "asc" ? na - nb : nb - na;
         });
 
+      const consoleLink = (val) => `<a class="metric-link" href="https://play.google.com/console/" target="_blank" rel="noreferrer" title="In Google Play Console öffnen">${val}</a>`;
+
       const tbody = document.getElementById("tableBody");
       tbody.innerHTML = rows.map((a, idx) => {
         const cells = activeCols.map((c) => {
           if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
           if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
-          if (c.id === "totalDownloads") return `<td class="num-strong">${fmt(a.totalDownloads)}</td>`;
-          if (c.id === "activeInstalls") return `<td>${fmt(a.activeInstalls)}</td>`;
-          if (c.id === "dailyInstalls") return `<td>${fmt(a.dailyInstalls)}</td>`;
-          if (c.id === "avgRating") return `<td class="rating-pill">${typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–"}</td>`;
-          if (c.id === "reviewCount") return `<td>${fmt(a.reviewCount)}</td>`;
-          if (c.id === "crashRate") return `<td>${typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–"}</td>`;
-          if (c.id === "anrRate") return `<td>${typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–"}</td>`;
+          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(fmt(a.totalDownloads))}</td>`;
+          if (c.id === "activeInstalls") return `<td>${consoleLink(fmt(a.activeInstalls))}</td>`;
+          if (c.id === "dailyInstalls") return `<td>${consoleLink(fmt(a.dailyInstalls))}</td>`;
+          if (c.id === "avgRating") return `<td class="rating-pill">${consoleLink(typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}</td>`;
+          if (c.id === "reviewCount") return `<td>${consoleLink(fmt(a.reviewCount))}</td>`;
+          if (c.id === "crashRate") return `<td>${consoleLink(typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–")}</td>`;
+          if (c.id === "anrRate") return `<td>${consoleLink(typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–")}</td>`;
           if (c.id === "pkg") return `<td style="color:var(--muted);font-size:0.8rem">${a.pkg}</td>`;
           if (c.id === "note") return `<td><input class="note-input" data-pkg="${a.pkg}" value="${(notesMap[a.pkg] || "").replace(/"/g, "&quot;")}" placeholder="Notiz…" /></td>`;
           if (c.id === "link") return `<td><a class="store-link" href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play ↗</a></td>`;
