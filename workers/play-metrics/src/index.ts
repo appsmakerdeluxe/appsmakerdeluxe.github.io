@@ -112,10 +112,25 @@ async function fetchInstallStatsFromGcs(
   bucket: string,
   packageName: string
 ): Promise<{ totalDownloads: number | null; activeInstalls: number | null; dailyInstalls: number | null }> {
-  const now = new Date();
-  const ym = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
-  const objectName = `stats/installs/installs_${packageName}_${ym}_overview.csv`;
-  const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(objectName)}?alt=media`;
+  const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o?prefix=${encodeURIComponent(`stats/installs/installs_${packageName}_`)}`;
+  const listRes = await fetch(listUrl, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!listRes.ok) {
+    return { totalDownloads: null, activeInstalls: null, dailyInstalls: null };
+  }
+  const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
+  const overviewFiles = (listData.items || [])
+    .map((i) => i.name)
+    .filter((n) => n.endsWith("_overview.csv"))
+    .sort();
+
+  if (overviewFiles.length === 0) {
+    return { totalDownloads: null, activeInstalls: null, dailyInstalls: null };
+  }
+
+  const latestObject = overviewFiles[overviewFiles.length - 1];
+  const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(latestObject)}?alt=media`;
 
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${token}` },
@@ -125,7 +140,6 @@ async function fetchInstallStatsFromGcs(
   }
 
   const buf = await res.arrayBuffer();
-  // Play Console CSVs are often UTF-16LE with BOM
   let text: string;
   const bytes = new Uint8Array(buf);
   if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
@@ -142,20 +156,76 @@ async function fetchInstallStatsFromGcs(
   const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
   const lastRow = lines[lines.length - 1].split(",").map((c) => c.trim());
 
-  const findCol = (keywords: string[]) =>
-    headers.findIndex((h) => keywords.every((k) => h.includes(k)));
+  const findCol = (candidates: string[][]) => {
+    for (const keywords of candidates) {
+      const idx = headers.findIndex((h) => keywords.every((k) => h.includes(k)));
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  };
 
-  const activeIdx = findCol(["active", "device", "installs"]);
-  const dailyIdx = findCol(["daily", "user", "installs"]);
-  const totalIdx = findCol(["total", "user", "installs"]);
+  const activeIdx = findCol([
+    ["active", "device", "installs"],
+    ["active", "installs"],
+  ]);
+  const dailyIdx = findCol([
+    ["daily", "device", "installs"],
+    ["daily", "user", "installs"],
+    ["install", "events"],
+  ]);
+  const totalIdx = findCol([
+    ["total", "user", "installs"],
+    ["total", "device", "installs"],
+    ["total", "installs"],
+  ]);
 
-  const parseNum = (idx: number) =>
-    idx >= 0 && lastRow[idx] && !Number.isNaN(Number(lastRow[idx])) ? Number(lastRow[idx]) : null;
+  const parseNum = (row: string[], idx: number) =>
+    idx >= 0 && row[idx] && !Number.isNaN(Number(row[idx])) ? Number(row[idx]) : null;
+
+  let totalDownloads = parseNum(lastRow, totalIdx);
+  if (totalDownloads === null || totalDownloads === 0) {
+    let sumAllMonths = 0;
+    for (const fileObj of overviewFiles) {
+      const fRes = await fetch(
+        `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(fileObj)}?alt=media`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (!fRes.ok) continue;
+      const fBuf = await fRes.arrayBuffer();
+      const fBytes = new Uint8Array(fBuf);
+      const fText =
+        fBytes.length >= 2 && fBytes[0] === 0xff && fBytes[1] === 0xfe
+          ? new TextDecoder("utf-16le").decode(fBuf)
+          : new TextDecoder("utf-8").decode(fBuf);
+      const fLines = fText.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (fLines.length < 2) continue;
+      const fHeaders = fLines[0].split(",").map((h) => h.trim().toLowerCase());
+      const fDailyIdx = (() => {
+        for (const keywords of [
+          ["daily", "device", "installs"],
+          ["daily", "user", "installs"],
+          ["install", "events"],
+        ]) {
+          const idx = fHeaders.findIndex((h) => keywords.every((k) => h.includes(k)));
+          if (idx >= 0) return idx;
+        }
+        return -1;
+      })();
+      if (fDailyIdx >= 0) {
+        for (let i = 1; i < fLines.length; i++) {
+          const row = fLines[i].split(",").map((c) => c.trim());
+          const v = parseNum(row, fDailyIdx);
+          if (v !== null) sumAllMonths += v;
+        }
+      }
+    }
+    totalDownloads = sumAllMonths;
+  }
 
   return {
-    totalDownloads: parseNum(totalIdx),
-    activeInstalls: parseNum(activeIdx),
-    dailyInstalls: parseNum(dailyIdx),
+    totalDownloads,
+    activeInstalls: parseNum(lastRow, activeIdx),
+    dailyInstalls: parseNum(lastRow, dailyIdx),
   };
 }
 
