@@ -267,6 +267,22 @@
     }
     .app-foot a { color: var(--accent-1); text-decoration: none; font-weight: 600; }
     .app-foot a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .container { padding: 18px 14px 48px; }
+      .topbar { flex-direction: column; align-items: stretch; gap: 12px; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      button, .btn-link { min-height: 44px; padding: 10px 12px; text-align: center; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-value { font-size: 1.45rem; }
+      .controls { flex-direction: column; align-items: stretch; gap: 10px; }
+      .search-input { max-width: none; width: 100%; min-height: 44px; }
+      .filter-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .chip { min-height: 40px; text-align: center; padding: 8px 6px; }
+      select { width: 100%; min-height: 44px; }
+      .apps-grid { grid-template-columns: 1fr; gap: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -386,8 +402,42 @@
       { name: "Noelstoria", pkg: "com.appsmakerdeluxe.noelstoria", cat: "phone" }
     ];
 
+    const FILTER_STORAGE_KEY = "amd_studio_metrics_filters_v1";
     let appMetrics = APPS.map((a) => ({ ...a, totalDownloads: null, activeInstalls: null, avgRating: null, crashRate: null, status: "pending" }));
     let currentFilter = "all";
+
+    function loadSavedFilters() {
+      try {
+        const raw = localStorage.getItem(FILTER_STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (typeof saved.q === "string") {
+          document.getElementById("searchInput").value = saved.q;
+        }
+        if (saved.filter === "all" || saved.filter === "phone" || saved.filter === "wearos") {
+          currentFilter = saved.filter;
+          document.querySelectorAll(".chip").forEach((b) => {
+            b.classList.toggle("active", b.dataset.filter === currentFilter);
+          });
+        }
+        if (["downloads", "active", "rating", "name"].includes(saved.sort)) {
+          document.getElementById("sortSelect").value = saved.sort;
+        }
+      } catch {}
+    }
+
+    function saveFilters() {
+      try {
+        localStorage.setItem(
+          FILTER_STORAGE_KEY,
+          JSON.stringify({
+            q: document.getElementById("searchInput").value,
+            filter: currentFilter,
+            sort: document.getElementById("sortSelect").value,
+          })
+        );
+      } catch {}
+    }
 
     const fmt = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "–");
 
@@ -528,17 +578,25 @@
 
     document.getElementById("refreshBtn").addEventListener("click", loadLiveMetrics);
     document.getElementById("demoBtn").addEventListener("click", loadDemoPreview);
-    document.getElementById("searchInput").addEventListener("input", renderGrid);
-    document.getElementById("sortSelect").addEventListener("change", renderGrid);
+    document.getElementById("searchInput").addEventListener("input", () => {
+      saveFilters();
+      renderGrid();
+    });
+    document.getElementById("sortSelect").addEventListener("change", () => {
+      saveFilters();
+      renderGrid();
+    });
     document.querySelectorAll(".chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentFilter = btn.dataset.filter;
+        saveFilters();
         renderGrid();
       });
     });
 
+    loadSavedFilters();
     loadLiveMetrics();
   </script>
 </body>
