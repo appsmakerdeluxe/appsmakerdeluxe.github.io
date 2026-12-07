@@ -505,6 +505,9 @@ export default {
       try {
         const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
         const token = await getGoogleAccessToken(sa);
+        const now = new Date();
+        const cutoffDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 2, 1));
+        const cutoffYm = `${cutoffDate.getUTCFullYear()}${String(cutoffDate.getUTCMonth() + 1).padStart(2, "0")}`;
         const pkgSet = new Set<string>();
         let pageToken = "";
         for (let page = 0; page < 10; page++) {
@@ -515,8 +518,8 @@ export default {
           if (!listRes.ok) break;
           const listData = (await listRes.json()) as { nextPageToken?: string; items?: Array<{ name: string }> };
           for (const item of listData.items || []) {
-            const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_\d{6}_overview\.csv$/);
-            if (m && m[1]) pkgSet.add(m[1]);
+            const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_(\d{6})_overview\.csv$/);
+            if (m && m[1] && m[2] >= cutoffYm) pkgSet.add(m[1]);
           }
           if (!listData.nextPageToken) break;
           pageToken = listData.nextPageToken;
