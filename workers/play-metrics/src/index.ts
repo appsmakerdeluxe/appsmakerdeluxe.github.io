@@ -420,29 +420,18 @@ export default {
         const packages = Array.from(pkgSet).sort();
         const results = await Promise.all(
           packages.map(async (pkg) => {
-            const [installs, vitals, reviews, admob] = await Promise.all([
-              fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET!, pkg),
-              fetchVitals(token, pkg),
-              fetchReviewsSummary(token, pkg),
-              fetchAdMobForPackage(env, pkg),
-            ]);
+            const installs = await fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET!, pkg);
             return {
               packageName: pkg,
               totalDownloads: installs.totalDownloads,
               activeInstalls: installs.activeInstalls,
               dailyInstalls: installs.dailyInstalls,
-              avgRating: reviews.avgRating,
-              reviewCount: reviews.reviewCount,
-              crashRate: vitals.crashRate,
-              anrRate: vitals.anrRate,
-              admobEarnings: admob.admobEarnings,
             };
           })
         );
         results.sort((a, b) => (b.totalDownloads ?? -1) - (a.totalDownloads ?? -1));
         const totalDownloads = results.reduce((s, r) => s + (r.totalDownloads || 0), 0);
         const activeInstalls = results.reduce((s, r) => s + (r.activeInstalls || 0), 0);
-        const totalAdMobEarnings = Number(results.reduce((s, r) => s + (r.admobEarnings || 0), 0).toFixed(2));
         return jsonResponse(
           {
             generatedAt: new Date().toISOString(),
@@ -450,7 +439,6 @@ export default {
               appCount: results.length,
               totalDownloads,
               activeInstalls,
-              totalAdMobEarnings,
             },
             apps: results,
           },
