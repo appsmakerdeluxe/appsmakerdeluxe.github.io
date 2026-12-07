@@ -270,6 +270,11 @@
     .badge-wearos { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
     .num-strong { font-weight: 700; color: #f8fafc; }
     .rating-pill { color: #fbbf24; font-weight: 700; }
+    .rating-good { color: #4ade80; font-weight: 700; }
+    .rating-warn { color: #fb923c; font-weight: 700; }
+    .vital-bad { color: #f87171; font-weight: 700; }
+    .vital-ok { color: #4ade80; }
+    .spark-svg { display: block; width: 84px; height: 24px; }
     .note-input {
       width: 100%;
       min-width: 140px;
@@ -452,6 +457,7 @@
       { id: "name", label: "App", defaultOn: true, sortable: true },
       { id: "cat", label: "Plattform", defaultOn: true, sortable: true },
       { id: "totalDownloads", label: "Downloads (Gesamt)", defaultOn: true, sortable: true },
+      { id: "trend14d", label: "14T-Trend", defaultOn: true, sortable: false },
       { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
       { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
       { id: "dailyUninstalls", label: "Tägl. Deinstalls", defaultOn: false, sortable: true },
@@ -610,7 +616,28 @@
           return sortDir === "asc" ? na - nb : nb - na;
         });
 
-      const consoleLink = (val) => `<a class="metric-link" href="https://play.google.com/console/" target="_blank" rel="noreferrer" title="In Google Play Console öffnen">${val}</a>`;
+      const PLAY_CONSOLE_APP_IDS = {};
+      const getConsoleUrl = (pkg) =>
+        PLAY_CONSOLE_APP_IDS[pkg]
+          ? `https://play.google.com/console/u/0/developers/app/${PLAY_CONSOLE_APP_IDS[pkg]}/statistics`
+          : "https://play.google.com/console/";
+      const consoleLink = (pkg, val) => `<a class="metric-link" href="${getConsoleUrl(pkg)}" target="_blank" rel="noreferrer" title="In Google Play Console öffnen">${val}</a>`;
+
+      const renderSparkline = (arr) => {
+        if (!Array.isArray(arr) || arr.length < 2) return "–";
+        const max = Math.max(...arr, 1);
+        const min = Math.min(...arr, 0);
+        const span = max - min || 1;
+        const pts = arr.map((v, i) => {
+          const x = (i / (arr.length - 1)) * 80 + 2;
+          const y = 21 - ((v - min) / span) * 18;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        const last = arr[arr.length - 1];
+        const first = arr[0];
+        const color = last >= first ? "#4ade80" : "#f87171";
+        return `<svg class="spark-svg" viewBox="0 0 84 24" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
+      };
 
       const tbody = document.getElementById("tableBody");
       tbody.innerHTML = rows.map((a, idx) => {
@@ -618,18 +645,28 @@
           if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
           if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
-          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(fmt(a.totalDownloads))}</td>`;
-          if (c.id === "activeInstalls") return `<td>${consoleLink(fmt(a.activeInstalls))}</td>`;
-          if (c.id === "dailyInstalls") return `<td>${consoleLink(fmt(a.dailyInstalls))}</td>`;
-          if (c.id === "dailyUninstalls") return `<td>${consoleLink(fmt(a.dailyUninstalls))}</td>`;
-          if (c.id === "dailyUpgrades") return `<td>${consoleLink(fmt(a.dailyUpgrades))}</td>`;
-          if (c.id === "installEvents") return `<td>${consoleLink(fmt(a.installEvents))}</td>`;
-          if (c.id === "uninstallEvents") return `<td>${consoleLink(fmt(a.uninstallEvents))}</td>`;
-          if (c.id === "updateEvents") return `<td>${consoleLink(fmt(a.updateEvents))}</td>`;
-          if (c.id === "avgRating") return `<td class="rating-pill">${consoleLink(typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}</td>`;
-          if (c.id === "reviewCount") return `<td>${consoleLink(fmt(a.reviewCount))}</td>`;
-          if (c.id === "crashRate") return `<td>${consoleLink(typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–")}</td>`;
-          if (c.id === "anrRate") return `<td>${consoleLink(typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–")}</td>`;
+          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(a.pkg, fmt(a.totalDownloads))}</td>`;
+          if (c.id === "trend14d") return `<td>${renderSparkline(a.trend14d)}</td>`;
+          if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmt(a.activeInstalls))}</td>`;
+          if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyInstalls))}</td>`;
+          if (c.id === "dailyUninstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyUninstalls))}</td>`;
+          if (c.id === "dailyUpgrades") return `<td>${consoleLink(a.pkg, fmt(a.dailyUpgrades))}</td>`;
+          if (c.id === "installEvents") return `<td>${consoleLink(a.pkg, fmt(a.installEvents))}</td>`;
+          if (c.id === "uninstallEvents") return `<td>${consoleLink(a.pkg, fmt(a.uninstallEvents))}</td>`;
+          if (c.id === "updateEvents") return `<td>${consoleLink(a.pkg, fmt(a.updateEvents))}</td>`;
+          if (c.id === "avgRating") {
+            const cls = typeof a.avgRating === "number" ? (a.avgRating >= 4.5 ? "rating-good" : a.avgRating < 4.0 ? "rating-warn" : "rating-pill") : "rating-pill";
+            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}</td>`;
+          }
+          if (c.id === "reviewCount") return `<td>${consoleLink(a.pkg, fmt(a.reviewCount))}</td>`;
+          if (c.id === "crashRate") {
+            const cls = typeof a.crashRate === "number" ? (a.crashRate > 0.0109 ? "vital-bad" : "vital-ok") : "";
+            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–")}</td>`;
+          }
+          if (c.id === "anrRate") {
+            const cls = typeof a.anrRate === "number" ? (a.anrRate > 0.0047 ? "vital-bad" : "vital-ok") : "";
+            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–")}</td>`;
+          }
           if (c.id === "pkg") return `<td style="color:var(--muted);font-size:0.8rem">${a.pkg}</td>`;
           if (c.id === "note") return `<td><input class="note-input" data-pkg="${a.pkg}" value="${(notesMap[a.pkg] || "").replace(/"/g, "&quot;")}" placeholder="Notiz…" /></td>`;
           if (c.id === "link") return `<td><a class="store-link" href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play ↗</a></td>`;
@@ -682,7 +719,7 @@
       unlockDashboard(response.credential);
     }
 
-    async function loadLiveMetrics() {
+    async function loadLiveMetrics(fresh = false) {
       if (!googleIdToken) return;
       setProgress(0, APPS.length, "Suche nach neuen Apps in der Play Console…");
       try {
@@ -731,7 +768,7 @@
           const i = nextIdx++;
           const app = APPS[i];
           try {
-            const res = await fetch(`${WORKER_URL}/metrics?package=${encodeURIComponent(app.pkg)}`, {
+            const res = await fetch(`${WORKER_URL}/metrics?package=${encodeURIComponent(app.pkg)}${fresh ? "&fresh=1" : ""}`, {
               headers: { Authorization: `Bearer ${googleIdToken}` }
             });
             if (res.status === 401 || res.status === 403) {
@@ -749,6 +786,7 @@
               installEvents: data.installEvents ?? null,
               uninstallEvents: data.uninstallEvents ?? null,
               updateEvents: data.updateEvents ?? null,
+              trend14d: Array.isArray(data.trend14d) ? data.trend14d : [],
               avgRating: data.avgRating ?? null,
               reviewCount: data.reviewCount ?? null,
               crashRate: data.crashRate ?? null,
@@ -766,7 +804,7 @@
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", loadLiveMetrics);
+    document.getElementById("refreshBtn").addEventListener("click", () => loadLiveMetrics(true));
     document.getElementById("toggleColsBtn").addEventListener("click", () => {
       document.getElementById("colEditor").classList.toggle("open");
     });

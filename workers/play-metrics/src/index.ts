@@ -157,6 +157,7 @@ async function fetchInstallStatsFromGcs(
   installEvents: number | null;
   uninstallEvents: number | null;
   updateEvents: number | null;
+  trend14d: number[];
 }> {
   const empty = {
     totalDownloads: null,
@@ -167,6 +168,7 @@ async function fetchInstallStatsFromGcs(
     installEvents: null,
     uninstallEvents: null,
     updateEvents: null,
+    trend14d: [],
   };
   const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o?prefix=${encodeURIComponent(`stats/installs/installs_${packageName}_`)}`;
   const listRes = await fetch(listUrl, {
@@ -264,6 +266,16 @@ async function fetchInstallStatsFromGcs(
     totalDownloads = sumAllMonths;
   }
 
+  const last14Daily: number[] = [];
+  if (dailyIdx >= 0) {
+    const startIdx = Math.max(1, lines.length - 14);
+    for (let i = startIdx; i < lines.length; i++) {
+      const row = lines[i].split(",").map((c) => c.trim());
+      const v = parseNum(row, dailyIdx);
+      last14Daily.push(v ?? 0);
+    }
+  }
+
   return {
     totalDownloads,
     activeInstalls: parseNum(lastRow, activeIdx),
@@ -273,6 +285,7 @@ async function fetchInstallStatsFromGcs(
     installEvents: parseNum(lastRow, installEventsIdx),
     uninstallEvents: parseNum(lastRow, uninstallEventsIdx),
     updateEvents: parseNum(lastRow, updateEventsIdx),
+    trend14d: last14Daily,
   };
 }
 
@@ -413,6 +426,23 @@ export default {
         return jsonResponse({ error: "Missing ?package= parameter" }, request, 400);
       }
 
+      const fresh = url.searchParams.get("fresh") === "1";
+      const cache = caches.default;
+      const cacheKey = new Request(`https://play-metrics-cache.internal/metrics?package=${encodeURIComponent(pkg)}`);
+      if (!fresh) {
+        const cached = await cache.match(cacheKey);
+        if (cached) {
+          const cachedBody = await cached.text();
+          return new Response(cachedBody, {
+            status: 200,
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              ...corsHeaders(request),
+            },
+          });
+        }
+      }
+
       if (!env.GOOGLE_SERVICE_ACCOUNT_JSON || !env.PLAY_GCS_BUCKET) {
         return jsonResponse(
           {
@@ -433,26 +463,41 @@ export default {
           fetchReviewsSummary(token, pkg),
         ]);
 
-        return jsonResponse(
-          {
-            configured: true,
-            packageName: pkg,
-            totalDownloads: installs.totalDownloads,
-            activeInstalls: installs.activeInstalls,
-            dailyInstalls: installs.dailyInstalls,
-            dailyUninstalls: installs.dailyUninstalls,
-            dailyUpgrades: installs.dailyUpgrades,
-            installEvents: installs.installEvents,
-            uninstallEvents: installs.uninstallEvents,
-            updateEvents: installs.updateEvents,
-            crashRate: vitals.crashRate,
-            anrRate: vitals.anrRate,
-            avgRating: reviews.avgRating,
-            reviewCount: reviews.reviewCount,
-            fetchedAt: new Date().toISOString(),
-          },
-          request
+        const payload = {
+          configured: true,
+          packageName: pkg,
+          totalDownloads: installs.totalDownloads,
+          activeInstalls: installs.activeInstalls,
+          dailyInstalls: installs.dailyInstalls,
+          dailyUninstalls: installs.dailyUninstalls,
+          dailyUpgrades: installs.dailyUpgrades,
+          installEvents: installs.installEvents,
+          uninstallEvents: installs.uninstallEvents,
+          updateEvents: installs.updateEvents,
+          trend14d: installs.trend14d,
+          crashRate: vitals.crashRate,
+          anrRate: vitals.anrRate,
+          avgRating: reviews.avgRating,
+          reviewCount: reviews.reviewCount,
+          fetchedAt: new Date().toISOString(),
+        };
+        const bodyStr = JSON.stringify(payload);
+        await cache.put(
+          cacheKey,
+          new Response(bodyStr, {
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "public, max-age=900",
+            },
+          })
         );
+        return new Response(bodyStr, {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            ...corsHeaders(request),
+          },
+        });
       } catch (err) {
         return jsonResponse(
           {
