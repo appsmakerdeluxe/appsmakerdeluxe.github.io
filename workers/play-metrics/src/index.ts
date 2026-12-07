@@ -419,7 +419,7 @@ export default {
         }
         const packages = Array.from(pkgSet).sort();
         const offset = Math.max(0, Number(url.searchParams.get("offset") || "0") || 0);
-        const limit = Math.min(15, Math.max(1, Number(url.searchParams.get("limit") || "15") || 15));
+        const limit = Math.min(5, Math.max(1, Number(url.searchParams.get("limit") || "5") || 5));
         const slice = packages.slice(offset, offset + limit);
         const results = await Promise.all(
           slice.map(async (pkg) => {
