@@ -454,6 +454,11 @@
       { id: "totalDownloads", label: "Downloads (Gesamt)", defaultOn: true, sortable: true },
       { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
       { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
+      { id: "dailyUninstalls", label: "Tägl. Deinstalls", defaultOn: false, sortable: true },
+      { id: "dailyUpgrades", label: "Tägl. Updates", defaultOn: false, sortable: true },
+      { id: "installEvents", label: "Install-Events", defaultOn: false, sortable: true },
+      { id: "uninstallEvents", label: "Deinstall-Events", defaultOn: false, sortable: true },
+      { id: "updateEvents", label: "Update-Events", defaultOn: false, sortable: true },
       { id: "avgRating", label: "Ø Bewertung", defaultOn: true, sortable: true },
       { id: "reviewCount", label: "Reviews", defaultOn: false, sortable: true },
       { id: "crashRate", label: "Crash-Rate", defaultOn: true, sortable: true },
@@ -616,6 +621,11 @@
           if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(fmt(a.totalDownloads))}</td>`;
           if (c.id === "activeInstalls") return `<td>${consoleLink(fmt(a.activeInstalls))}</td>`;
           if (c.id === "dailyInstalls") return `<td>${consoleLink(fmt(a.dailyInstalls))}</td>`;
+          if (c.id === "dailyUninstalls") return `<td>${consoleLink(fmt(a.dailyUninstalls))}</td>`;
+          if (c.id === "dailyUpgrades") return `<td>${consoleLink(fmt(a.dailyUpgrades))}</td>`;
+          if (c.id === "installEvents") return `<td>${consoleLink(fmt(a.installEvents))}</td>`;
+          if (c.id === "uninstallEvents") return `<td>${consoleLink(fmt(a.uninstallEvents))}</td>`;
+          if (c.id === "updateEvents") return `<td>${consoleLink(fmt(a.updateEvents))}</td>`;
           if (c.id === "avgRating") return `<td class="rating-pill">${consoleLink(typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}</td>`;
           if (c.id === "reviewCount") return `<td>${consoleLink(fmt(a.reviewCount))}</td>`;
           if (c.id === "crashRate") return `<td>${consoleLink(typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–")}</td>`;
@@ -691,6 +701,11 @@
             totalDownloads: data.totalDownloads ?? null,
             activeInstalls: data.activeInstalls ?? null,
             dailyInstalls: data.dailyInstalls ?? null,
+            dailyUninstalls: data.dailyUninstalls ?? null,
+            dailyUpgrades: data.dailyUpgrades ?? null,
+            installEvents: data.installEvents ?? null,
+            uninstallEvents: data.uninstallEvents ?? null,
+            updateEvents: data.updateEvents ?? null,
             avgRating: data.avgRating ?? null,
             reviewCount: data.reviewCount ?? null,
             crashRate: data.crashRate ?? null,

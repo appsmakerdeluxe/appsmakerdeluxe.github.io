@@ -133,23 +133,38 @@ async function fetchInstallStatsFromGcs(
   token: string,
   bucket: string,
   packageName: string
-): Promise<{ totalDownloads: number | null; activeInstalls: number | null; dailyInstalls: number | null }> {
+): Promise<{
+  totalDownloads: number | null;
+  activeInstalls: number | null;
+  dailyInstalls: number | null;
+  dailyUninstalls: number | null;
+  dailyUpgrades: number | null;
+  installEvents: number | null;
+  uninstallEvents: number | null;
+  updateEvents: number | null;
+}> {
+  const empty = {
+    totalDownloads: null,
+    activeInstalls: null,
+    dailyInstalls: null,
+    dailyUninstalls: null,
+    dailyUpgrades: null,
+    installEvents: null,
+    uninstallEvents: null,
+    updateEvents: null,
+  };
   const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o?prefix=${encodeURIComponent(`stats/installs/installs_${packageName}_`)}`;
   const listRes = await fetch(listUrl, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!listRes.ok) {
-    return { totalDownloads: null, activeInstalls: null, dailyInstalls: null };
-  }
+  if (!listRes.ok) return empty;
   const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
   const overviewFiles = (listData.items || [])
     .map((i) => i.name)
     .filter((n) => n.endsWith("_overview.csv"))
     .sort();
 
-  if (overviewFiles.length === 0) {
-    return { totalDownloads: null, activeInstalls: null, dailyInstalls: null };
-  }
+  if (overviewFiles.length === 0) return empty;
 
   const latestObject = overviewFiles[overviewFiles.length - 1];
   const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(latestObject)}?alt=media`;
@@ -157,9 +172,7 @@ async function fetchInstallStatsFromGcs(
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!res.ok) {
-    return { totalDownloads: null, activeInstalls: null, dailyInstalls: null };
-  }
+  if (!res.ok) return empty;
 
   const buf = await res.arrayBuffer();
   let text: string;
@@ -171,9 +184,7 @@ async function fetchInstallStatsFromGcs(
   }
 
   const lines = text.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 2) {
-    return { totalDownloads: null, activeInstalls: null, dailyInstalls: null };
-  }
+  if (lines.length < 2) return empty;
 
   const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
   const lastRow = lines[lines.length - 1].split(",").map((c) => c.trim());
@@ -186,20 +197,14 @@ async function fetchInstallStatsFromGcs(
     return -1;
   };
 
-  const activeIdx = findCol([
-    ["active", "device", "installs"],
-    ["active", "installs"],
-  ]);
-  const dailyIdx = findCol([
-    ["daily", "device", "installs"],
-    ["daily", "user", "installs"],
-    ["install", "events"],
-  ]);
-  const totalIdx = findCol([
-    ["total", "user", "installs"],
-    ["total", "device", "installs"],
-    ["total", "installs"],
-  ]);
+  const activeIdx = findCol([["active", "device", "installs"], ["active", "installs"]]);
+  const dailyIdx = findCol([["daily", "device", "installs"], ["daily", "user", "installs"], ["install", "events"]]);
+  const dailyUninstallIdx = findCol([["daily", "device", "uninstalls"], ["daily", "user", "uninstalls"], ["uninstall", "events"]]);
+  const dailyUpgradeIdx = findCol([["daily", "device", "upgrades"], ["update", "events"]]);
+  const installEventsIdx = findCol([["install", "events"]]);
+  const uninstallEventsIdx = findCol([["uninstall", "events"]]);
+  const updateEventsIdx = findCol([["update", "events"]]);
+  const totalIdx = findCol([["total", "user", "installs"], ["total", "device", "installs"], ["total", "installs"]]);
 
   const parseNum = (row: string[], idx: number) =>
     idx >= 0 && row[idx] && !Number.isNaN(Number(row[idx])) ? Number(row[idx]) : null;
@@ -248,6 +253,11 @@ async function fetchInstallStatsFromGcs(
     totalDownloads,
     activeInstalls: parseNum(lastRow, activeIdx),
     dailyInstalls: parseNum(lastRow, dailyIdx),
+    dailyUninstalls: parseNum(lastRow, dailyUninstallIdx),
+    dailyUpgrades: parseNum(lastRow, dailyUpgradeIdx),
+    installEvents: parseNum(lastRow, installEventsIdx),
+    uninstallEvents: parseNum(lastRow, uninstallEventsIdx),
+    updateEvents: parseNum(lastRow, updateEventsIdx),
   };
 }
 
@@ -376,6 +386,11 @@ export default {
             totalDownloads: installs.totalDownloads,
             activeInstalls: installs.activeInstalls,
             dailyInstalls: installs.dailyInstalls,
+            dailyUninstalls: installs.dailyUninstalls,
+            dailyUpgrades: installs.dailyUpgrades,
+            installEvents: installs.installEvents,
+            uninstallEvents: installs.uninstallEvents,
+            updateEvents: installs.updateEvents,
             crashRate: vitals.crashRate,
             anrRate: vitals.anrRate,
             avgRating: reviews.avgRating,
