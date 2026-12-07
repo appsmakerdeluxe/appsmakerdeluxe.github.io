@@ -471,7 +471,6 @@
       { id: "trend14d", label: "14T-Trend", defaultOn: true, sortable: false },
       { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
       { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
-      { id: "dailyUninstalls", label: "Tägl. Deinstalls", defaultOn: false, sortable: true },
       { id: "dailyUpgrades", label: "Tägl. Updates", defaultOn: false, sortable: true },
       { id: "installEvents", label: "Install-Events", defaultOn: false, sortable: true },
       { id: "uninstallEvents", label: "Deinstall-Events", defaultOn: false, sortable: true },
@@ -681,7 +680,6 @@
           if (c.id === "trend14d") return `<td>${renderSparkline(a.trend14d)}</td>`;
           if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmt(a.activeInstalls))}${renderDelta(a.pkg, "activeInstalls", a.activeInstalls)}</td>`;
           if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyInstalls))}${renderDelta(a.pkg, "dailyInstalls", a.dailyInstalls)}</td>`;
-          if (c.id === "dailyUninstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyUninstalls))}${renderDelta(a.pkg, "dailyUninstalls", a.dailyUninstalls, { invert: true })}</td>`;
           if (c.id === "dailyUpgrades") return `<td>${consoleLink(a.pkg, fmt(a.dailyUpgrades))}${renderDelta(a.pkg, "dailyUpgrades", a.dailyUpgrades)}</td>`;
           if (c.id === "installEvents") return `<td>${consoleLink(a.pkg, fmt(a.installEvents))}${renderDelta(a.pkg, "installEvents", a.installEvents)}</td>`;
           if (c.id === "uninstallEvents") return `<td>${consoleLink(a.pkg, fmt(a.uninstallEvents))}${renderDelta(a.pkg, "uninstallEvents", a.uninstallEvents, { invert: true })}</td>`;
