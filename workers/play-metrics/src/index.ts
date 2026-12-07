@@ -424,15 +424,27 @@ export default {
       }
       if (request.method === "POST") {
         try {
-          const body = await request.text();
-          await env.METRICS_KV.put("latest_snapshot", body);
-          return jsonResponse({ ok: true }, request);
+          const existingRaw = await env.METRICS_KV.get("latest_snapshot");
+          if (existingRaw) {
+            const existing = JSON.parse(existingRaw) as { savedAt?: number };
+            if (existing.savedAt && Date.now() - existing.savedAt < 12 * 3600 * 1000) {
+              return jsonResponse({ ok: true, skipped: true }, request);
+            }
+          }
+          const body = JSON.parse(await request.text()) as Record<string, unknown>;
+          await env.METRICS_KV.put(
+            "latest_snapshot",
+            JSON.stringify({ savedAt: Date.now(), snapshot: body })
+          );
+          return jsonResponse({ ok: true, skipped: false }, request);
         } catch {
           return jsonResponse({ ok: false }, request, 400);
         }
       }
       const raw = await env.METRICS_KV.get("latest_snapshot");
-      return jsonResponse({ snapshot: raw ? JSON.parse(raw) : {} }, request);
+      if (!raw) return jsonResponse({ snapshot: {} }, request);
+      const parsed = JSON.parse(raw) as { savedAt?: number; snapshot?: Record<string, unknown> };
+      return jsonResponse({ snapshot: parsed.snapshot || parsed, savedAt: parsed.savedAt || null }, request);
     }
 
     if (pathname === "/summary") {
