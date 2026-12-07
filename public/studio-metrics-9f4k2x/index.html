@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AppsMakerDeluxe Studio · Play Console Metriken</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b33;
+      --surface-2: #1a2444;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6ff;
+      --muted: #9aa7c7;
+      --accent-1: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-3: #22c55e;
+      --accent-4: #f59e0b;
+      --accent-5: #ec4899;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(34, 197, 94, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .title-wrap p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    button:hover, .btn-link:hover { transform: translateY(-1px); background: #233059; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border: none;
+      color: #fff;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #0ea5e9, #4f46e5); }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+    .progress-status { font-weight: 600; color: var(--text); }
+    .progress-pct { font-weight: 700; color: var(--accent-1); font-variant-numeric: tabular-nums; }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899, #22c55e);
+      background-size: 200% 100%;
+      transition: width 0.25s ease;
+      animation: shimmer 2.2s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Setup / Notice Banner */
+    .notice {
+      display: none;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(236, 72, 153, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .notice.visible { display: block; }
+    .notice h3 { margin: 0 0 8px; color: #fbbf24; font-size: 1.05rem; }
+    .notice code {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #fde68a;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      border-radius: 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+    }
+    .kpi-blue::before { background: linear-gradient(90deg, #38bdf8, #6366f1); }
+    .kpi-green::before { background: linear-gradient(90deg, #22c55e, #10b981); }
+    .kpi-purple::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
+    .kpi-amber::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
+    .kpi-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-value { font-size: 1.9rem; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      max-width: 360px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      color: #fff;
+      border-color: transparent;
+    }
+    select {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    /* App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .app-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
+    .app-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .app-name { font-weight: 700; font-size: 1.05rem; margin: 0; }
+    .app-pkg { font-size: 0.78rem; color: var(--muted); word-break: break-all; margin-top: 2px; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-phone { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .badge-wearos { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .metric-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .metric-k { font-size: 0.72rem; color: var(--muted); }
+    .metric-v { font-size: 1rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .app-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .app-foot a { color: var(--accent-1); text-decoration: none; font-weight: 600; }
+    .app-foot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-wrap">
+        <h1>Play Console Live-Metriken</h1>
+        <p>Unverlinktes Studio-Dashboard · AppsMakerDeluxe Studios</p>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn-primary" type="button">↻ Frisch laden</button>
+        <button id="demoBtn" type="button">✨ Demo-Vorschau</button>
+      </div>
+    </header>
+
+    <section class="progress-card" aria-live="polite">
+      <div class="progress-header">
+        <span id="progressStatus" class="progress-status">Initialisiere Abruf…</span>
+        <span id="progressPct" class="progress-pct">0 %</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section id="setupNotice" class="notice">
+      <h3>Google Play API-Secrets im Cloudflare Worker noch nicht hinterlegt</h3>
+      <p>
+        Der Cloudflare Worker (<code>appsmakerdeluxe-play-metrics</code>) ist live, benötigt aber noch deinen Google Service-Account-Key und die Play Console Bucket-ID, um echte Zahlen abzurufen:
+      </p>
+      <p>
+        <code>npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON</code><br />
+        <code>npx wrangler secret put PLAY_GCS_BUCKET</code>
+      </p>
+      <p style="margin-bottom:0">Bis dahin kannst du oben rechts über <strong>✨ Demo-Vorschau</strong> das Dashboard mit Beispieldaten testen.</p>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-label">Gesamt-Downloads</div>
+        <div id="kpiDownloads" class="kpi-value">–</div>
+        <div class="kpi-sub">Über alle geladenen Apps</div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-label">Aktive Installationen</div>
+        <div id="kpiActive" class="kpi-value">–</div>
+        <div class="kpi-sub">Aktive Geräte</div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-label">Ø Bewertung</div>
+        <div id="kpiRating" class="kpi-value">–</div>
+        <div class="kpi-sub">Basierend auf Play-Reviews</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-label">Ø Crash-Rate</div>
+        <div id="kpiCrash" class="kpi-value">–</div>
+        <div class="kpi-sub">Letzte 7 Tage (Vitals)</div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="searchInput" class="search-input" type="search" placeholder="App oder Paketname suchen…" />
+      <div class="filter-group">
+        <button class="chip active" data-filter="all" type="button">Alle</button>
+        <button class="chip" data-filter="phone" type="button">Android</button>
+        <button class="chip" data-filter="wearos" type="button">Wear OS</button>
+      </div>
+      <select id="sortSelect" aria-label="Sortierung">
+        <option value="downloads">Sortieren: Downloads</option>
+        <option value="active">Sortieren: Aktive Installs</option>
+        <option value="rating">Sortieren: Bewertung</option>
+        <option value="name">Sortieren: Name (A–Z)</option>
+      </select>
+    </section>
+
+    <section id="appsGrid" class="apps-grid"></section>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://appsmakerdeluxe-play-metrics.appsmakerdeluxe.workers.dev";
+
+    const APPS = [
+      { name: "Daymigo", pkg: "de.appsmakerdeluxe.daymigo", cat: "phone" },
+      { name: "Lemivo", pkg: "de.appsmakerdeluxe.lemivo", cat: "phone" },
+      { name: "Dialvori", pkg: "de.appsmakerdeluxe.dialvori", cat: "wearos" },
+      { name: "Dialvexa", pkg: "de.appsmakerdeluxe.dialvexa", cat: "wearos" },
+      { name: "Riftivo", pkg: "de.appsmakerdeluxe.riftivo", cat: "phone" },
+      { name: "Riftivo 3D", pkg: "de.appsmakerdeluxe.riftivo3d", cat: "phone" },
+      { name: "My Love Calculator", pkg: "com.appsmakerdeluxe.mylovecalculator", cat: "phone" },
+      { name: "BuyMorrow", pkg: "de.appsmakerdeluxe.buymorrow", cat: "phone" },
+      { name: "Storivio", pkg: "de.appsmakerdeluxe.storivio", cat: "phone" },
+      { name: "Everago", pkg: "de.appsmakerdeluxe.everago", cat: "phone" },
+      { name: "Call Blocker Plus", pkg: "com.appsmakerdeluxe.callblockerplus", cat: "phone" },
+      { name: "IndexGenie", pkg: "com.draven.indexgenie", cat: "phone" },
+      { name: "LuxCue", pkg: "de.appsmakerdeluxe.luxcue", cat: "phone" },
+      { name: "ChiliWise", pkg: "de.appsmakerdeluxe.chiliwise", cat: "phone" },
+      { name: "Kavorenza", pkg: "de.appsmakerdeluxe.Kavorenza", cat: "phone" },
+      { name: "PagiNote Trial", pkg: "com.appsmakerdeluxe.paginotetrial", cat: "phone" },
+      { name: "Stimmivo", pkg: "de.appsmakerdeluxe.stimmivo", cat: "phone" },
+      { name: "Shiftano", pkg: "de.appsmakerdeluxe.shiftano", cat: "phone" },
+      { name: "BatteryNivo", pkg: "de.appsmakerdeluxe.batterynivo", cat: "phone" },
+      { name: "PDFPouch", pkg: "com.appsmakerdeluxe.pdfpouch", cat: "phone" },
+      { name: "SoliTowers", pkg: "com.appsmakerdeluxe.solitowers", cat: "phone" },
+      { name: "Wallivex", pkg: "com.appsmakerdeluxe.wallivex", cat: "phone" },
+      { name: "Reframiq", pkg: "com.appsmakerdeluxe.reframiq", cat: "phone" },
+      { name: "Niwajori Mahjong", pkg: "com.appsmakerdeluxe.niwajori.demo", cat: "phone" },
+      { name: "Tavolunio", pkg: "com.appsmakerdeluxe.tavolunio", cat: "phone" },
+      { name: "Mahlvori", pkg: "com.appsmakerdeluxe.mahlvori", cat: "phone" },
+      { name: "Mosaquli", pkg: "com.appsmakerdeluxe.mosaquli", cat: "phone" },
+      { name: "Rotiluma", pkg: "com.appsmakerdeluxe.rotiluma", cat: "phone" },
+      { name: "Petalnori", pkg: "com.appsmakerdeluxe.petalnori", cat: "phone" },
+      { name: "Herbalunio", pkg: "com.appsmakerdeluxe.herbalunio", cat: "phone" },
+      { name: "BrewVori", pkg: "com.appsmakerdeluxe.brewvori", cat: "phone" },
+      { name: "BeatSkies Lite", pkg: "com.appsmakerdeluxe.beatskieslite", cat: "phone" },
+      { name: "Tavlurio Backgammon", pkg: "com.appsmakerdeluxe.tavlurio", cat: "phone" },
+      { name: "GlacierFort: Prolog", pkg: "com.appsmakerdeluxe.glacierfortprologue", cat: "phone" },
+      { name: "Noelstoria", pkg: "com.appsmakerdeluxe.noelstoria", cat: "phone" }
+    ];
+
+    let appMetrics = APPS.map((a) => ({ ...a, totalDownloads: null, activeInstalls: null, avgRating: null, crashRate: null, status: "pending" }));
+    let currentFilter = "all";
+
+    const fmt = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "–");
+
+    function setProgress(done, total, label) {
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressPct").textContent = pct + " %";
+      document.getElementById("progressStatus").textContent = label;
+    }
+
+    function updateKpis() {
+      const downloads = appMetrics.reduce((s, a) => s + (a.totalDownloads || 0), 0);
+      const active = appMetrics.reduce((s, a) => s + (a.activeInstalls || 0), 0);
+      const ratings = appMetrics.map((a) => a.avgRating).filter((r) => typeof r === "number");
+      const crashes = appMetrics.map((a) => a.crashRate).filter((c) => typeof c === "number");
+
+      document.getElementById("kpiDownloads").textContent = appMetrics.some((a) => typeof a.totalDownloads === "number") ? fmt(downloads) : "–";
+      document.getElementById("kpiActive").textContent = appMetrics.some((a) => typeof a.activeInstalls === "number") ? fmt(active) : "–";
+      document.getElementById("kpiRating").textContent = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(2) + " ★" : "–";
+      document.getElementById("kpiCrash").textContent = crashes.length ? ((crashes.reduce((a, b) => a + b, 0) / crashes.length) * 100).toFixed(2) + " %" : "–";
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+
+      const filtered = appMetrics
+        .filter((a) => currentFilter === "all" || a.cat === currentFilter)
+        .filter((a) => !q || a.name.toLowerCase().includes(q) || a.pkg.toLowerCase().includes(q))
+        .sort((a, b) => {
+          if (sort === "downloads") return (b.totalDownloads ?? -1) - (a.totalDownloads ?? -1);
+          if (sort === "active") return (b.activeInstalls ?? -1) - (a.activeInstalls ?? -1);
+          if (sort === "rating") return (b.avgRating ?? -1) - (a.avgRating ?? -1);
+          return a.name.localeCompare(b.name, "de");
+        });
+
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = filtered
+        .map((a) => `
+          <article class="app-card">
+            <div class="app-head">
+              <div>
+                <h2 class="app-name">${a.name}</h2>
+                <div class="app-pkg">${a.pkg}</div>
+              </div>
+              <span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">
+                ${a.cat === "wearos" ? "Wear OS" : "Android"}
+              </span>
+            </div>
+            <div class="metrics-row">
+              <div class="metric-box">
+                <div class="metric-k">Downloads</div>
+                <div class="metric-v">${fmt(a.totalDownloads)}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-k">Aktive Installs</div>
+                <div class="metric-v">${fmt(a.activeInstalls)}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-k">Bewertung</div>
+                <div class="metric-v">${typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–"}</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-k">Crash-Rate</div>
+                <div class="metric-v">${typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–"}</div>
+              </div>
+            </div>
+            <div class="app-foot">
+              <span>${a.status === "ok" ? "Live" : a.status === "demo" ? "Demo" : a.status === "missing_creds" ? "Warte auf API-Key" : "Lade…"}</span>
+              <a href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play Store ↗</a>
+            </div>
+          </article>
+        `)
+        .join("");
+    }
+
+    async function loadLiveMetrics() {
+      const notice = document.getElementById("setupNotice");
+      notice.classList.remove("visible");
+      appMetrics = APPS.map((a) => ({ ...a, totalDownloads: null, activeInstalls: null, avgRating: null, crashRate: null, status: "pending" }));
+      renderGrid();
+      updateKpis();
+
+      let missingCreds = false;
+      for (let i = 0; i < APPS.length; i++) {
+        const app = APPS[i];
+        setProgress(i, APPS.length, `Lade App ${i + 1} von ${APPS.length}: ${app.name}…`);
+        try {
+          const res = await fetch(`${WORKER_URL}/metrics?package=${encodeURIComponent(app.pkg)}`);
+          const data = await res.json();
+          if (data.error === "MISSING_CREDENTIALS") {
+            missingCreds = true;
+            appMetrics[i].status = "missing_creds";
+          } else {
+            appMetrics[i] = {
+              ...app,
+              totalDownloads: data.totalDownloads ?? null,
+              activeInstalls: data.activeInstalls ?? null,
+              avgRating: data.avgRating ?? null,
+              crashRate: data.crashRate ?? null,
+              status: "ok",
+            };
+          }
+        } catch {
+          appMetrics[i].status = "error";
+        }
+        updateKpis();
+        renderGrid();
+      }
+
+      if (missingCreds) {
+        notice.classList.add("visible");
+        setProgress(APPS.length, APPS.length, "Abruf abgeschlossen – API-Secrets im Worker fehlen noch.");
+      } else {
+        setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps frisch geladen.`);
+      }
+    }
+
+    async function loadDemoPreview() {
+      document.getElementById("setupNotice").classList.remove("visible");
+      for (let i = 0; i < APPS.length; i++) {
+        setProgress(i, APPS.length, `Simuliere Daten ${i + 1} von ${APPS.length}: ${APPS[i].name}…`);
+        await new Promise((r) => setTimeout(r, 25));
+        const seed = (i + 1) * 137;
+        appMetrics[i] = {
+          ...APPS[i],
+          totalDownloads: (seed % 4800) + 120,
+          activeInstalls: (seed % 1900) + 45,
+          avgRating: Number((4.1 + ((seed % 9) * 0.1)).toFixed(1)),
+          crashRate: Number((((seed % 15) * 0.0008)).toFixed(4)),
+          status: "demo",
+        };
+        updateKpis();
+        renderGrid();
+      }
+      setProgress(APPS.length, APPS.length, `Demo-Vorschau geladen (${APPS.length} Apps).`);
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", loadLiveMetrics);
+    document.getElementById("demoBtn").addEventListener("click", loadDemoPreview);
+    document.getElementById("searchInput").addEventListener("input", renderGrid);
+    document.getElementById("sortSelect").addEventListener("change", renderGrid);
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    loadLiveMetrics();
+  </script>
+</body>
+</html>
