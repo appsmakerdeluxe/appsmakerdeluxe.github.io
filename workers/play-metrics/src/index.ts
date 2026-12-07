@@ -276,23 +276,25 @@ async function fetchInstallStatsFromGcs(
   };
 }
 
-async function fetchVitals(
+async function queryVitalMetric(
   token: string,
-  packageName: string
-): Promise<{ crashRate: number | null; anrRate: number | null }> {
-  const end = new Date();
-  const start = new Date(end.getTime() - 7 * 86400 * 1000);
+  packageName: string,
+  metricSet: "crashRateMetricSet" | "anrRateMetricSet",
+  metricName: "crashRate" | "anrRate"
+): Promise<number | null> {
+  const end = new Date(Date.now() - 2 * 86400 * 1000);
+  const start = new Date(end.getTime() - 14 * 86400 * 1000);
   const body = JSON.stringify({
     timelineSpec: {
       aggregationPeriod: "DAILY",
       startTime: { year: start.getUTCFullYear(), month: start.getUTCMonth() + 1, day: start.getUTCDate() },
       endTime: { year: end.getUTCFullYear(), month: end.getUTCMonth() + 1, day: end.getUTCDate() },
     },
-    metrics: ["crashRate"],
+    metrics: [metricName],
   });
 
-  const crashRes = await fetch(
-    `https://playdeveloperreporting.googleapis.com/v1beta1/apps/${encodeURIComponent(packageName)}/crashRateMetricSet:query`,
+  const res = await fetch(
+    `https://playdeveloperreporting.googleapis.com/v1beta1/apps/${encodeURIComponent(packageName)}/${metricSet}:query`,
     {
       method: "POST",
       headers: {
@@ -302,18 +304,25 @@ async function fetchVitals(
       body,
     }
   );
-
-  let crashRate: number | null = null;
-  if (crashRes.ok) {
-    const data = (await crashRes.json()) as { rows?: Array<{ metrics?: Array<{ decimalValue?: { value?: string } }> }> };
-    const rows = data.rows || [];
-    if (rows.length > 0) {
-      const val = rows[rows.length - 1]?.metrics?.[0]?.decimalValue?.value;
-      if (val !== undefined) crashRate = Number(val);
-    }
+  if (!res.ok) return null;
+  const data = (await res.json()) as { rows?: Array<{ metrics?: Array<{ decimalValue?: { value?: string } }> }> };
+  const rows = data.rows || [];
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const val = rows[i]?.metrics?.[0]?.decimalValue?.value;
+    if (val !== undefined) return Number(val);
   }
+  return null;
+}
 
-  return { crashRate, anrRate: null };
+async function fetchVitals(
+  token: string,
+  packageName: string
+): Promise<{ crashRate: number | null; anrRate: number | null }> {
+  const [crashRate, anrRate] = await Promise.all([
+    queryVitalMetric(token, packageName, "crashRateMetricSet", "crashRate"),
+    queryVitalMetric(token, packageName, "anrRateMetricSet", "anrRate"),
+  ]);
+  return { crashRate, anrRate };
 }
 
 async function fetchReviewsSummary(
