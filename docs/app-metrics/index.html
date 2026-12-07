@@ -469,6 +469,10 @@
       { id: "reviewCount", label: "Reviews", defaultOn: false, sortable: true },
       { id: "crashRate", label: "Crash-Rate", defaultOn: true, sortable: true },
       { id: "anrRate", label: "ANR-Rate", defaultOn: false, sortable: true },
+      { id: "admobEarnings", label: "AdMob Einnahmen", defaultOn: true, sortable: true },
+      { id: "admobImpressions", label: "AdMob Impr.", defaultOn: false, sortable: true },
+      { id: "admobClicks", label: "AdMob Klicks", defaultOn: false, sortable: true },
+      { id: "admobEcpm", label: "AdMob eCPM", defaultOn: false, sortable: true },
       { id: "pkg", label: "Paketname", defaultOn: false, sortable: true },
       { id: "note", label: "Eigene Notiz", defaultOn: false, sortable: false },
       { id: "link", label: "Store", defaultOn: true, sortable: false }
@@ -667,6 +671,10 @@
             const cls = typeof a.anrRate === "number" ? (a.anrRate > 0.0047 ? "vital-bad" : "vital-ok") : "";
             return `<td class="${cls}">${consoleLink(a.pkg, typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–")}</td>`;
           }
+          if (c.id === "admobEarnings") return `<td>${typeof a.admobEarnings === "number" ? a.admobEarnings.toFixed(2) + " €" : "–"}</td>`;
+          if (c.id === "admobImpressions") return `<td>${fmt(a.admobImpressions)}</td>`;
+          if (c.id === "admobClicks") return `<td>${fmt(a.admobClicks)}</td>`;
+          if (c.id === "admobEcpm") return `<td>${typeof a.admobEcpm === "number" ? a.admobEcpm.toFixed(2) + " €" : "–"}</td>`;
           if (c.id === "pkg") return `<td style="color:var(--muted);font-size:0.8rem">${a.pkg}</td>`;
           if (c.id === "note") return `<td><input class="note-input" data-pkg="${a.pkg}" value="${(notesMap[a.pkg] || "").replace(/"/g, "&quot;")}" placeholder="Notiz…" /></td>`;
           if (c.id === "link") return `<td><a class="store-link" href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play ↗</a></td>`;
@@ -790,7 +798,11 @@
               avgRating: data.avgRating ?? null,
               reviewCount: data.reviewCount ?? null,
               crashRate: data.crashRate ?? null,
-              anrRate: data.anrRate ?? null
+              anrRate: data.anrRate ?? null,
+              admobEarnings: data.admobEarnings ?? null,
+              admobImpressions: data.admobImpressions ?? null,
+              admobClicks: data.admobClicks ?? null,
+              admobEcpm: data.admobEcpm ?? null
             };
           } catch {}
           completed++;

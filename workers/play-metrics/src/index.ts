@@ -1,6 +1,10 @@
 export interface Env {
   GOOGLE_SERVICE_ACCOUNT_JSON?: string;
   PLAY_GCS_BUCKET?: string;
+  ADMOB_PUBLISHER_ID?: string;
+  ADMOB_CLIENT_ID?: string;
+  ADMOB_CLIENT_SECRET?: string;
+  ADMOB_REFRESH_TOKEN?: string;
 }
 
 interface ServiceAccountKey {
@@ -457,10 +461,93 @@ export default {
       try {
         const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
         const token = await getGoogleAccessToken(sa);
-        const [installs, vitals, reviews] = await Promise.all([
+let cachedAdMobToken: { token: string; expiresAt: number } | null = null;
+let cachedAdMobReport: { expiresAt: number; byApp: Record<string, { earnings: number; impressions: number; clicks: number; ecpm: number }> } | null = null;
+
+async function getAdMobAccessToken(env: Env): Promise<string | null> {
+  if (!env.ADMOB_CLIENT_ID || !env.ADMOB_CLIENT_SECRET || !env.ADMOB_REFRESH_TOKEN) return null;
+  if (cachedAdMobToken && cachedAdMobToken.expiresAt > Date.now()) return cachedAdMobToken.token;
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: env.ADMOB_CLIENT_ID,
+      client_secret: env.ADMOB_CLIENT_SECRET,
+      refresh_token: env.ADMOB_REFRESH_TOKEN,
+      grant_type: "refresh_token",
+    }),
+  });
+  if (!res.ok) return null;
+  const data = (await res.json()) as { access_token?: string };
+  if (!data.access_token) return null;
+  cachedAdMobToken = { token: data.access_token, expiresAt: Date.now() + 50 * 60 * 1000 };
+  return data.access_token;
+}
+
+async function fetchAdMobForPackage(
+  env: Env,
+  packageName: string
+): Promise<{ admobEarnings: number | null; admobImpressions: number | null; admobClicks: number | null; admobEcpm: number | null }> {
+  const empty = { admobEarnings: null, admobImpressions: null, admobClicks: null, admobEcpm: null };
+  if (!env.ADMOB_PUBLISHER_ID || !env.ADMOB_REFRESH_TOKEN) return empty;
+  if (cachedAdMobReport && cachedAdMobReport.expiresAt > Date.now()) {
+    const hit = cachedAdMobReport.byApp[packageName];
+    return hit ? { admobEarnings: hit.earnings, admobImpressions: hit.impressions, admobClicks: hit.clicks, admobEcpm: hit.ecpm } : empty;
+  }
+  const token = await getAdMobAccessToken(env);
+  if (!token) return empty;
+  const end = new Date();
+  const start = new Date(end.getTime() - 30 * 86400 * 1000);
+  const res = await fetch(`https://admob.googleapis.com/v1/accounts/${encodeURIComponent(env.ADMOB_PUBLISHER_ID)}/networkReport:generate`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      reportSpec: {
+        dateRange: {
+          startDate: { year: start.getUTCFullYear(), month: start.getUTCMonth() + 1, day: start.getUTCDate() },
+          endDate: { year: end.getUTCFullYear(), month: end.getUTCMonth() + 1, day: end.getUTCDate() },
+        },
+        dimensions: ["APP"],
+        metrics: ["ESTIMATED_EARNINGS", "IMPRESSIONS", "CLICKS", "IMPRESSION_RPM"],
+      },
+    }),
+  });
+  if (!res.ok) return empty;
+  const rows = (await res.json()) as Array<{
+    row?: {
+      dimensionValues?: { APP?: { displayLabel?: string } };
+      metricValues?: {
+        ESTIMATED_EARNINGS?: { microsValue?: string };
+        IMPRESSIONS?: { integerValue?: string };
+        CLICKS?: { integerValue?: string };
+        IMPRESSION_RPM?: { microsValue?: string };
+      };
+    };
+  }>;
+  const byApp: Record<string, { earnings: number; impressions: number; clicks: number; ecpm: number }> = {};
+  for (const item of rows) {
+    const label = item.row?.dimensionValues?.APP?.displayLabel?.toLowerCase() || "";
+    const mv = item.row?.metricValues;
+    if (!label || !mv) continue;
+    byApp[label] = {
+      earnings: Number(mv.ESTIMATED_EARNINGS?.microsValue || 0) / 1_000_000,
+      impressions: Number(mv.IMPRESSIONS?.integerValue || 0),
+      clicks: Number(mv.CLICKS?.integerValue || 0),
+      ecpm: Number(mv.IMPRESSION_RPM?.microsValue || 0) / 1_000_000,
+    };
+  }
+  cachedAdMobReport = { expiresAt: Date.now() + 15 * 60 * 1000, byApp };
+  const pkgShort = packageName.split(".").pop()?.toLowerCase() || "";
+  const matchedKey = Object.keys(byApp).find((k) => k.includes(pkgShort));
+  const hit = matchedKey ? byApp[matchedKey] : undefined;
+  return hit ? { admobEarnings: hit.earnings, admobImpressions: hit.impressions, admobClicks: hit.clicks, admobEcpm: hit.ecpm } : empty;
+}
+
+        const [installs, vitals, reviews, admob] = await Promise.all([
           fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET, pkg),
           fetchVitals(token, pkg),
           fetchReviewsSummary(token, pkg),
+          fetchAdMobForPackage(env, pkg),
         ]);
 
         const payload = {
@@ -479,6 +566,10 @@ export default {
           anrRate: vitals.anrRate,
           avgRating: reviews.avgRating,
           reviewCount: reviews.reviewCount,
+          admobEarnings: admob.admobEarnings,
+          admobImpressions: admob.admobImpressions,
+          admobClicks: admob.admobClicks,
+          admobEcpm: admob.admobEcpm,
           fetchedAt: new Date().toISOString(),
         };
         const bodyStr = JSON.stringify(payload);
