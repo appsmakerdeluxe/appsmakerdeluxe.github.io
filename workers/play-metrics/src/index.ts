@@ -16,15 +16,37 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:3000",
 ]);
 
+const ALLOWED_EMAIL = "appsmakerdeluxe@gmail.com";
+const OAUTH_CLIENT_ID = "696196275424-2ic2k0gj73fihss647si3n344lp1eun6.apps.googleusercontent.com";
+
 function corsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get("Origin") || "";
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://appsmakerdeluxe.github.io";
   return {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Cache-Control": "no-store",
   };
+}
+
+async function verifyGoogleUser(request: Request): Promise<boolean> {
+  const auth = request.headers.get("Authorization") || "";
+  if (!auth.startsWith("Bearer ")) return false;
+  const idToken = auth.slice(7).trim();
+  if (!idToken) return false;
+  try {
+    const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+    if (!res.ok) return false;
+    const info = (await res.json()) as { aud?: string; email?: string; email_verified?: string | boolean };
+    return (
+      info.aud === OAUTH_CLIENT_ID &&
+      info.email === ALLOWED_EMAIL &&
+      (info.email_verified === true || info.email_verified === "true")
+    );
+  } catch {
+    return false;
+  }
 }
 
 function jsonResponse(data: unknown, request: Request, status = 200): Response {
@@ -317,6 +339,11 @@ export default {
     }
 
     if (url.pathname === "/metrics") {
+      const authorized = await verifyGoogleUser(request);
+      if (!authorized) {
+        return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
+      }
+
       const pkg = url.searchParams.get("package")?.trim();
       if (!pkg) {
         return jsonResponse({ error: "Missing ?package= parameter" }, request, 400);
