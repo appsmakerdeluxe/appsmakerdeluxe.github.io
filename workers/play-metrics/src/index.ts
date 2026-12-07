@@ -388,7 +388,21 @@ export default {
     }
 
     const url = new URL(request.url);
-    if (url.pathname === "/health") {
+    let pathname = url.pathname;
+    let aiPathAuthorized = false;
+    if (pathname.startsWith("/ai/")) {
+      const rest = pathname.slice(4);
+      const slashIdx = rest.indexOf("/");
+      if (slashIdx > 0) {
+        const tokenPart = rest.slice(0, slashIdx);
+        if (env.AI_API_KEY && tokenPart === env.AI_API_KEY) {
+          aiPathAuthorized = true;
+          pathname = rest.slice(slashIdx);
+        }
+      }
+    }
+
+    if (pathname === "/health") {
       return jsonResponse(
         {
           ok: true,
@@ -398,8 +412,8 @@ export default {
       );
     }
 
-    if (url.pathname === "/summary") {
-      const authorized = await isAuthorizedRequest(request, env);
+    if (pathname === "/summary") {
+      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
