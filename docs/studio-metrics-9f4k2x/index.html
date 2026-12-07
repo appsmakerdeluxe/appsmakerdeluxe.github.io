@@ -312,7 +312,6 @@
       </div>
       <div class="actions">
         <button id="refreshBtn" class="btn-primary" type="button">↻ Frisch laden</button>
-        <button id="demoBtn" type="button">✨ Demo-Daten</button>
         <button id="toggleColsBtn" type="button">⚙ Spalten anpassen</button>
       </div>
     </header>
@@ -621,29 +620,7 @@
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
     }
 
-    async function loadDemoPreview() {
-      for (let i = 0; i < APPS.length; i++) {
-        setProgress(i, APPS.length, `Simuliere Daten ${i + 1} von ${APPS.length}: ${APPS[i].name}…`);
-        await new Promise((r) => setTimeout(r, 20));
-        const seed = (i + 1) * 173;
-        appMetrics[i] = {
-          ...APPS[i],
-          totalDownloads: (seed % 5200) + 140,
-          activeInstalls: (seed % 2100) + 55,
-          dailyInstalls: (seed % 45) + 2,
-          avgRating: Number((4.0 + ((seed % 10) * 0.1)).toFixed(1)),
-          reviewCount: (seed % 80) + 3,
-          crashRate: Number(((seed % 14) * 0.0007).toFixed(4)),
-          anrRate: Number(((seed % 8) * 0.0003).toFixed(4))
-        };
-        updateKpis();
-        renderTable();
-      }
-      setProgress(APPS.length, APPS.length, `Demo-Daten geladen (${APPS.length} Apps).`);
-    }
-
     document.getElementById("refreshBtn").addEventListener("click", loadLiveMetrics);
-    document.getElementById("demoBtn").addEventListener("click", loadDemoPreview);
     document.getElementById("toggleColsBtn").addEventListener("click", () => {
       document.getElementById("colEditor").classList.toggle("open");
     });
