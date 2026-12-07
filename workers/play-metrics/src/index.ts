@@ -348,6 +348,36 @@ export default {
       );
     }
 
+    if (url.pathname === "/apps") {
+      const authorized = await verifyGoogleUser(request);
+      if (!authorized) {
+        return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
+      }
+      if (!env.GOOGLE_SERVICE_ACCOUNT_JSON || !env.PLAY_GCS_BUCKET) {
+        return jsonResponse({ error: "MISSING_CREDENTIALS", packages: [] }, request);
+      }
+      try {
+        const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
+        const token = await getGoogleAccessToken(sa);
+        const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(env.PLAY_GCS_BUCKET)}/o?prefix=${encodeURIComponent("stats/installs/installs_")}&maxResults=1000`;
+        const listRes = await fetch(listUrl, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!listRes.ok) {
+          return jsonResponse({ packages: [] }, request);
+        }
+        const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
+        const pkgSet = new Set<string>();
+        for (const item of listData.items || []) {
+          const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_\d{6}_overview\.csv$/);
+          if (m && m[1]) pkgSet.add(m[1]);
+        }
+        return jsonResponse({ packages: Array.from(pkgSet).sort() }, request);
+      } catch (err) {
+        return jsonResponse({ error: err instanceof Error ? err.message : "Unknown error", packages: [] }, request, 500);
+      }
+    }
+
     if (url.pathname === "/metrics") {
       const authorized = await verifyGoogleUser(request);
       if (!authorized) {

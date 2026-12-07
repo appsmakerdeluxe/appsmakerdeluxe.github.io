@@ -684,6 +684,44 @@
 
     async function loadLiveMetrics() {
       if (!googleIdToken) return;
+      setProgress(0, APPS.length, "Suche nach neuen Apps in der Play Console…");
+      try {
+        const appsRes = await fetch(`${WORKER_URL}/apps`, {
+          headers: { Authorization: `Bearer ${googleIdToken}` }
+        });
+        if (appsRes.status === 401 || appsRes.status === 403) {
+          lockDashboard("Sitzung abgelaufen oder nicht berechtigt. Bitte erneut anmelden.");
+          return;
+        }
+        const appsData = await appsRes.json();
+        if (Array.isArray(appsData.packages)) {
+          for (const pkg of appsData.packages) {
+            if (!APPS.some((a) => a.pkg === pkg)) {
+              const short = pkg.split(".").pop() || pkg;
+              const pretty = short.charAt(0).toUpperCase() + short.slice(1);
+              APPS.push({ name: pretty, pkg, cat: "phone" });
+              appMetrics.push({
+                name: pretty,
+                pkg,
+                cat: "phone",
+                totalDownloads: null,
+                activeInstalls: null,
+                dailyInstalls: null,
+                dailyUninstalls: null,
+                dailyUpgrades: null,
+                installEvents: null,
+                uninstallEvents: null,
+                updateEvents: null,
+                avgRating: null,
+                reviewCount: null,
+                crashRate: null,
+                anrRate: null
+              });
+            }
+          }
+        }
+      } catch {}
+
       for (let i = 0; i < APPS.length; i++) {
         const app = APPS[i];
         setProgress(i, APPS.length, `Lade App ${i + 1} von ${APPS.length}: ${app.name}…`);
