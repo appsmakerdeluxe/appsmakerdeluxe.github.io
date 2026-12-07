@@ -5,6 +5,7 @@ export interface Env {
   ADMOB_CLIENT_ID?: string;
   ADMOB_CLIENT_SECRET?: string;
   ADMOB_REFRESH_TOKEN?: string;
+  AI_API_KEY?: string;
 }
 
 interface ServiceAccountKey {
@@ -372,6 +373,14 @@ async function fetchReviewsSummary(
   };
 }
 
+async function isAuthorizedRequest(request: Request, env: Env): Promise<boolean> {
+  const apiKey = request.headers.get("X-Api-Key")?.trim();
+  if (apiKey && env.AI_API_KEY && apiKey === env.AI_API_KEY) {
+    return true;
+  }
+  return verifyGoogleUser(request);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === "OPTIONS") {
@@ -387,6 +396,69 @@ export default {
         },
         request
       );
+    }
+
+    if (url.pathname === "/summary") {
+      const authorized = await isAuthorizedRequest(request, env);
+      if (!authorized) {
+        return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
+      }
+      if (!env.GOOGLE_SERVICE_ACCOUNT_JSON || !env.PLAY_GCS_BUCKET) {
+        return jsonResponse({ error: "MISSING_CREDENTIALS" }, request, 503);
+      }
+      try {
+        const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
+        const token = await getGoogleAccessToken(sa);
+        const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(env.PLAY_GCS_BUCKET)}/o?prefix=${encodeURIComponent("stats/installs/installs_")}&maxResults=1000`;
+        const listRes = await fetch(listUrl, { headers: { Authorization: `Bearer ${token}` } });
+        const listData = listRes.ok ? ((await listRes.json()) as { items?: Array<{ name: string }> }) : { items: [] };
+        const pkgSet = new Set<string>();
+        for (const item of listData.items || []) {
+          const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_\d{6}_overview\.csv$/);
+          if (m && m[1]) pkgSet.add(m[1]);
+        }
+        const packages = Array.from(pkgSet).sort();
+        const results = await Promise.all(
+          packages.map(async (pkg) => {
+            const [installs, vitals, reviews, admob] = await Promise.all([
+              fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET!, pkg),
+              fetchVitals(token, pkg),
+              fetchReviewsSummary(token, pkg),
+              fetchAdMobForPackage(env, pkg),
+            ]);
+            return {
+              packageName: pkg,
+              totalDownloads: installs.totalDownloads,
+              activeInstalls: installs.activeInstalls,
+              dailyInstalls: installs.dailyInstalls,
+              avgRating: reviews.avgRating,
+              reviewCount: reviews.reviewCount,
+              crashRate: vitals.crashRate,
+              anrRate: vitals.anrRate,
+              admobEarnings: admob.admobEarnings,
+            };
+          })
+        );
+        results.sort((a, b) => (b.totalDownloads ?? -1) - (a.totalDownloads ?? -1));
+        const totalDownloads = results.reduce((s, r) => s + (r.totalDownloads || 0), 0);
+        const activeInstalls = results.reduce((s, r) => s + (r.activeInstalls || 0), 0);
+        const totalAdMobEarnings = Number(results.reduce((s, r) => s + (r.admobEarnings || 0), 0).toFixed(2));
+        return jsonResponse(
+          {
+            generatedAt: new Date().toISOString(),
+            totals: {
+              appCount: results.length,
+              totalDownloads,
+              activeInstalls,
+              totalAdMobEarnings,
+            },
+            apps: results,
+          },
+          request
+        );
+      } catch (err) {
+        return jsonResponse({ error: err instanceof Error ? err.message : "Unknown error" }, request, 500);
+      }
     }
 
     if (url.pathname === "/apps") {
