@@ -471,8 +471,8 @@ export default {
       }
     }
 
-    if (url.pathname === "/apps") {
-      const authorized = await verifyGoogleUser(request);
+    if (pathname === "/apps") {
+      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
@@ -501,8 +501,8 @@ export default {
       }
     }
 
-    if (url.pathname === "/metrics") {
-      const authorized = await verifyGoogleUser(request);
+    if (pathname === "/metrics") {
+      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
