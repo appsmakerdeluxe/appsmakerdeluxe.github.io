@@ -234,7 +234,8 @@ async function fetchInstallStatsFromGcs(
   let totalDownloads = parseNum(lastRow, totalIdx);
   if (totalDownloads === null || totalDownloads === 0) {
     let sumAllMonths = 0;
-    for (const fileObj of overviewFiles) {
+    const recentFiles = overviewFiles.slice(-12);
+    for (const fileObj of recentFiles) {
       const fRes = await fetch(
         `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(fileObj)}?alt=media`,
         { headers: { Authorization: `Bearer ${token}` } }
@@ -482,18 +483,21 @@ export default {
       try {
         const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
         const token = await getGoogleAccessToken(sa);
-        const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(env.PLAY_GCS_BUCKET)}/o?prefix=${encodeURIComponent("stats/installs/installs_")}&maxResults=1000`;
-        const listRes = await fetch(listUrl, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!listRes.ok) {
-          return jsonResponse({ packages: [] }, request);
-        }
-        const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
         const pkgSet = new Set<string>();
-        for (const item of listData.items || []) {
-          const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_\d{6}_overview\.csv$/);
-          if (m && m[1]) pkgSet.add(m[1]);
+        let pageToken = "";
+        for (let page = 0; page < 10; page++) {
+          const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(env.PLAY_GCS_BUCKET)}/o?prefix=${encodeURIComponent("stats/installs/installs_")}&maxResults=1000&fields=nextPageToken,items(name)${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+          const listRes = await fetch(listUrl, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (!listRes.ok) break;
+          const listData = (await listRes.json()) as { nextPageToken?: string; items?: Array<{ name: string }> };
+          for (const item of listData.items || []) {
+            const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_\d{6}_overview\.csv$/);
+            if (m && m[1]) pkgSet.add(m[1]);
+          }
+          if (!listData.nextPageToken) break;
+          pageToken = listData.nextPageToken;
         }
         return jsonResponse({ packages: Array.from(pkgSet).sort() }, request);
       } catch (err) {
