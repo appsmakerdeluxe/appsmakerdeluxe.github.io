@@ -757,6 +757,8 @@
 
     async function loadLiveMetrics(fresh = false) {
       if (!googleIdToken) return;
+      const progressCard = document.querySelector(".progress-card");
+      if (progressCard) progressCard.style.display = "block";
       setProgress(0, APPS.length, "Suche nach neuen Apps in der Play Console…");
       try {
         const appsRes = await fetch(`${WORKER_URL}/apps`, {
@@ -863,6 +865,9 @@
         localStorage.setItem(PREV_SNAPSHOT_KEY, JSON.stringify(snap));
       } catch {}
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
+      setTimeout(() => {
+        if (progressCard) progressCard.style.display = "none";
+      }, 400);
     }
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadLiveMetrics(true));
