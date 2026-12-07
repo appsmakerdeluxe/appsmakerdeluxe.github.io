@@ -328,7 +328,7 @@
       .search-input { max-width: none; width: 100%; min-height: 44px; }
       .filter-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .chip { min-height: 40px; text-align: center; padding: 8px 6px; }
-      .table-wrap { max-height: none; touch-action: pan-x pan-y pinch-zoom; }
+      .table-wrap { max-height: none; }
       table { min-width: 0; font-size: 0.78rem; }
       thead th, tbody td { padding: 8px 8px; }
     }
@@ -390,11 +390,6 @@
         <button class="chip active" data-filter="all" type="button">Alle</button>
         <button class="chip" data-filter="phone" type="button">Android</button>
         <button class="chip" data-filter="wearos" type="button">Wear OS</button>
-      </div>
-      <div class="filter-group" aria-label="Tabellen-Zoom">
-        <button id="zoomOutBtn" class="chip" type="button" title="Herauszoomen">🔍 −</button>
-        <button id="zoomResetBtn" class="chip" type="button" title="Zoom zurücksetzen">100 %</button>
-        <button id="zoomInBtn" class="chip" type="button" title="Hineinzoomen">🔍 +</button>
       </div>
     </section>
 
@@ -822,31 +817,6 @@
       await Promise.all(Array.from({ length: Math.min(CONCURRENCY, APPS.length) }, () => worker()));
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
     }
-
-    let tableZoom = 1;
-    function applyZoom(z) {
-      tableZoom = Math.min(1.5, Math.max(0.55, Number(z) || 1));
-      const tbl = document.querySelector("table");
-      if (tbl) tbl.style.zoom = String(tableZoom);
-      const resetBtn = document.getElementById("zoomResetBtn");
-      if (resetBtn) resetBtn.textContent = Math.round(tableZoom * 100) + " %";
-    }
-
-    document.getElementById("zoomOutBtn").addEventListener("click", () => {
-      applyZoom(tableZoom - 0.15);
-      localStorage.setItem("amd_table_zoom_v1", String(tableZoom));
-    });
-    document.getElementById("zoomInBtn").addEventListener("click", () => {
-      applyZoom(tableZoom + 0.15);
-      localStorage.setItem("amd_table_zoom_v1", String(tableZoom));
-    });
-    document.getElementById("zoomResetBtn").addEventListener("click", () => {
-      applyZoom(1);
-      localStorage.setItem("amd_table_zoom_v1", "1");
-    });
-
-    const savedZoom = localStorage.getItem("amd_table_zoom_v1");
-    if (savedZoom) applyZoom(Number(savedZoom));
 
     document.getElementById("refreshBtn").addEventListener("click", () => loadLiveMetrics(true));
     document.getElementById("toggleColsBtn").addEventListener("click", () => {
