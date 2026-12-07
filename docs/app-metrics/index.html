@@ -759,6 +759,18 @@
       if (!googleIdToken) return;
       const progressCard = document.querySelector(".progress-card");
       if (progressCard) progressCard.style.display = "block";
+      setProgress(0, APPS.length, "Lade letzten Vergleichsstand…");
+      try {
+        const snapRes = await fetch(`${WORKER_URL}/snapshot`, {
+          headers: { Authorization: `Bearer ${googleIdToken}` }
+        });
+        if (snapRes.ok) {
+          const snapData = await snapRes.json();
+          if (snapData && snapData.snapshot && Object.keys(snapData.snapshot).length > 0) {
+            prevSnapshot = snapData.snapshot;
+          }
+        }
+      } catch {}
       setProgress(0, APPS.length, "Suche nach neuen Apps in der Play Console…");
       try {
         const appsRes = await fetch(`${WORKER_URL}/apps`, {
@@ -862,7 +874,16 @@
             admobEarnings: m.admobEarnings
           };
         }
-        localStorage.setItem(PREV_SNAPSHOT_KEY, JSON.stringify(snap));
+        const snapStr = JSON.stringify(snap);
+        localStorage.setItem(PREV_SNAPSHOT_KEY, snapStr);
+        fetch(`${WORKER_URL}/snapshot`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${googleIdToken}`,
+            "Content-Type": "application/json"
+          },
+          body: snapStr
+        }).catch(() => {});
       } catch {}
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
       setTimeout(() => {

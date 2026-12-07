@@ -6,5 +6,11 @@
   "workers_dev": true,
   "observability": {
     "enabled": true
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "METRICS_KV",
+      "id": "f34c140b32f34d15bde1c88b3ec1de7b"
+    }
+  ]
 }

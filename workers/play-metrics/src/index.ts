@@ -6,6 +6,7 @@ export interface Env {
   ADMOB_CLIENT_SECRET?: string;
   ADMOB_REFRESH_TOKEN?: string;
   AI_API_KEY?: string;
+  METRICS_KV?: KVNamespace;
 }
 
 interface ServiceAccountKey {
@@ -29,7 +30,7 @@ function corsHeaders(request: Request): Record<string, string> {
   const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://appsmakerdeluxe.github.io";
   return {
     "Access-Control-Allow-Origin": allowOrigin,
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Cache-Control": "no-store",
   };
@@ -411,6 +412,27 @@ export default {
         },
         request
       );
+    }
+
+    if (pathname === "/snapshot") {
+      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      if (!authorized) {
+        return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
+      }
+      if (!env.METRICS_KV) {
+        return jsonResponse({ snapshot: {} }, request);
+      }
+      if (request.method === "POST") {
+        try {
+          const body = await request.text();
+          await env.METRICS_KV.put("latest_snapshot", body);
+          return jsonResponse({ ok: true }, request);
+        } catch {
+          return jsonResponse({ ok: false }, request, 400);
+        }
+      }
+      const raw = await env.METRICS_KV.get("latest_snapshot");
+      return jsonResponse({ snapshot: raw ? JSON.parse(raw) : {} }, request);
     }
 
     if (pathname === "/summary") {
