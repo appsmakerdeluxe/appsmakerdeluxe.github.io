@@ -373,18 +373,22 @@
       <div class="kpi-card kpi-blue">
         <div class="kpi-label">Gesamt-Downloads</div>
         <div id="kpiDownloads" class="kpi-value">–</div>
+        <div id="kpiDownloadsDelta" class="metric-delta"></div>
       </div>
       <div class="kpi-card kpi-green">
         <div class="kpi-label">Aktive Installationen</div>
         <div id="kpiActive" class="kpi-value">–</div>
+        <div id="kpiActiveDelta" class="metric-delta"></div>
       </div>
       <div class="kpi-card kpi-purple">
         <div class="kpi-label">Ø Bewertung</div>
         <div id="kpiRating" class="kpi-value">–</div>
+        <div id="kpiRatingDelta" class="metric-delta"></div>
       </div>
       <div class="kpi-card kpi-amber">
         <div class="kpi-label">Ø Crash-Rate</div>
         <div id="kpiCrash" class="kpi-value">–</div>
+        <div id="kpiCrashDelta" class="metric-delta"></div>
       </div>
     </section>
 
@@ -555,16 +559,57 @@
       document.getElementById("progressStatus").textContent = label;
     }
 
+    function setKpiDelta(elId, curr, prev, { isPct = false, isFloat = false, invert = false } = {}) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (typeof curr !== "number" || typeof prev !== "number") {
+        el.textContent = "";
+        el.className = "metric-delta";
+        return;
+      }
+      const diff = curr - prev;
+      const fmtVal = (v) =>
+        isPct ? (v * 100).toFixed(2) + " %" : isFloat ? v.toFixed(2) : Math.round(v).toLocaleString("de-DE");
+      if (Math.abs(diff) < 1e-6) {
+        el.className = "metric-delta delta-flat";
+        el.textContent = `→ 0 (${fmtVal(prev)})`;
+        return;
+      }
+      const isGood = invert ? diff < 0 : diff > 0;
+      el.className = `metric-delta ${isGood ? "delta-up" : "delta-down"}`;
+      el.textContent = `${diff > 0 ? "↑" : "↓"} ${diff > 0 ? "+" : ""}${fmtVal(diff)} (${fmtVal(prev)})`;
+    }
+
     function updateKpis() {
       const downloads = appMetrics.reduce((s, a) => s + (a.totalDownloads || 0), 0);
       const active = appMetrics.reduce((s, a) => s + (a.activeInstalls || 0), 0);
       const ratings = appMetrics.map((a) => a.avgRating).filter((r) => typeof r === "number");
       const crashes = appMetrics.map((a) => a.crashRate).filter((c) => typeof c === "number");
 
-      document.getElementById("kpiDownloads").textContent = appMetrics.some((a) => typeof a.totalDownloads === "number") ? fmt(downloads) : "–";
-      document.getElementById("kpiActive").textContent = appMetrics.some((a) => typeof a.activeInstalls === "number") ? fmt(active) : "–";
-      document.getElementById("kpiRating").textContent = ratings.length ? (ratings.reduce((a, b) => a + b, 0) / ratings.length).toFixed(2) + " ★" : "–";
-      document.getElementById("kpiCrash").textContent = crashes.length ? ((crashes.reduce((a, b) => a + b, 0) / crashes.length) * 100).toFixed(2) + " %" : "–";
+      const hasDl = appMetrics.some((a) => typeof a.totalDownloads === "number");
+      const hasAct = appMetrics.some((a) => typeof a.activeInstalls === "number");
+      const avgR = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
+      const avgC = crashes.length ? crashes.reduce((a, b) => a + b, 0) / crashes.length : null;
+
+      document.getElementById("kpiDownloads").textContent = hasDl ? fmt(downloads) : "–";
+      document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "–";
+      document.getElementById("kpiRating").textContent = avgR !== null ? avgR.toFixed(2) + " ★" : "–";
+      document.getElementById("kpiCrash").textContent = avgC !== null ? (avgC * 100).toFixed(2) + " %" : "–";
+
+      const prevVals = Object.values(prevSnapshot || {});
+      if (prevVals.length > 0) {
+        const prevDl = prevVals.reduce((s, v) => s + (typeof v.totalDownloads === "number" ? v.totalDownloads : 0), 0);
+        const prevAct = prevVals.reduce((s, v) => s + (typeof v.activeInstalls === "number" ? v.activeInstalls : 0), 0);
+        const prevRList = prevVals.map((v) => v.avgRating).filter((r) => typeof r === "number");
+        const prevCList = prevVals.map((v) => v.crashRate).filter((c) => typeof c === "number");
+        const prevR = prevRList.length ? prevRList.reduce((a, b) => a + b, 0) / prevRList.length : null;
+        const prevC = prevCList.length ? prevCList.reduce((a, b) => a + b, 0) / prevCList.length : null;
+
+        setKpiDelta("kpiDownloadsDelta", hasDl ? downloads : null, prevDl);
+        setKpiDelta("kpiActiveDelta", hasAct ? active : null, prevAct);
+        setKpiDelta("kpiRatingDelta", avgR, prevR, { isFloat: true });
+        setKpiDelta("kpiCrashDelta", avgC, prevC, { isPct: true, invert: true });
+      }
     }
 
     function renderColEditor() {
