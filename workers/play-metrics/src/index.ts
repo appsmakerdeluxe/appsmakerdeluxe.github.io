@@ -418,8 +418,11 @@ export default {
           if (m && m[1]) pkgSet.add(m[1]);
         }
         const packages = Array.from(pkgSet).sort();
+        const offset = Math.max(0, Number(url.searchParams.get("offset") || "0") || 0);
+        const limit = Math.min(15, Math.max(1, Number(url.searchParams.get("limit") || "15") || 15));
+        const slice = packages.slice(offset, offset + limit);
         const results = await Promise.all(
-          packages.map(async (pkg) => {
+          slice.map(async (pkg) => {
             const installs = await fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET!, pkg);
             return {
               packageName: pkg,
@@ -435,7 +438,12 @@ export default {
         return jsonResponse(
           {
             generatedAt: new Date().toISOString(),
-            totals: {
+            totalApps: packages.length,
+            offset,
+            limit,
+            hasMore: offset + limit < packages.length,
+            nextOffset: offset + limit < packages.length ? offset + limit : null,
+            totalsInBatch: {
               appCount: results.length,
               totalDownloads,
               activeInstalls,
