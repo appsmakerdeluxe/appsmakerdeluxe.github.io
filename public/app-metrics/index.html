@@ -275,6 +275,10 @@
     .vital-bad { color: #f87171; font-weight: 700; }
     .vital-ok { color: #4ade80; }
     .spark-svg { display: block; width: 84px; height: 24px; }
+    .metric-delta { display: block; font-size: 0.72rem; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+    .delta-up { color: #4ade80; }
+    .delta-down { color: #f87171; }
+    .delta-flat { color: #38bdf8; }
     .note-input {
       width: 100%;
       min-width: 140px;
@@ -415,6 +419,11 @@
     const TOKEN_STORAGE_KEY = "amd_studio_id_token_v1";
     const FILTER_STORAGE_KEY = "amd_studio_metrics_filters_v2";
     const NOTES_STORAGE_KEY = "amd_studio_metrics_notes_v1";
+    const PREV_SNAPSHOT_KEY = "amd_prev_metrics_v1";
+    let prevSnapshot = {};
+    try {
+      prevSnapshot = JSON.parse(localStorage.getItem(PREV_SNAPSHOT_KEY) || "{}") || {};
+    } catch {}
 
     const APPS = [
       { name: "Daymigo", pkg: "de.appsmakerdeluxe.daymigo", cat: "phone" },
@@ -629,6 +638,23 @@
           : "https://play.google.com/console/";
       const consoleLink = (pkg, val) => `<a class="metric-link" href="${getConsoleUrl(pkg)}" target="_blank" rel="noreferrer" title="In Google Play Console öffnen">${val}</a>`;
 
+      const renderDelta = (pkg, field, curr, { isPct = false, isFloat = false, invert = false } = {}) => {
+        if (typeof curr !== "number") return "";
+        const prev = prevSnapshot?.[pkg]?.[field];
+        if (typeof prev !== "number") return "";
+        const diff = curr - prev;
+        const fmtVal = (v) =>
+          isPct ? (v * 100).toFixed(2) + " %" : isFloat ? v.toFixed(2) : Math.round(v).toLocaleString("de-DE");
+        if (Math.abs(diff) < 1e-6) {
+          return `<span class="metric-delta delta-flat">→ 0 (${fmtVal(prev)})</span>`;
+        }
+        const isGood = invert ? diff < 0 : diff > 0;
+        const cls = isGood ? "delta-up" : "delta-down";
+        const arrow = diff > 0 ? "↑" : "↓";
+        const sign = diff > 0 ? "+" : "";
+        return `<span class="metric-delta ${cls}">${arrow} ${sign}${fmtVal(diff)} (${fmtVal(prev)})</span>`;
+      };
+
       const renderSparkline = (arr) => {
         if (!Array.isArray(arr) || arr.length < 2) return "–";
         const max = Math.max(...arr, 1);
@@ -651,29 +677,29 @@
           if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
           if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
-          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(a.pkg, fmt(a.totalDownloads))}</td>`;
+          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(a.pkg, fmt(a.totalDownloads))}${renderDelta(a.pkg, "totalDownloads", a.totalDownloads)}</td>`;
           if (c.id === "trend14d") return `<td>${renderSparkline(a.trend14d)}</td>`;
-          if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmt(a.activeInstalls))}</td>`;
-          if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyInstalls))}</td>`;
-          if (c.id === "dailyUninstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyUninstalls))}</td>`;
-          if (c.id === "dailyUpgrades") return `<td>${consoleLink(a.pkg, fmt(a.dailyUpgrades))}</td>`;
-          if (c.id === "installEvents") return `<td>${consoleLink(a.pkg, fmt(a.installEvents))}</td>`;
-          if (c.id === "uninstallEvents") return `<td>${consoleLink(a.pkg, fmt(a.uninstallEvents))}</td>`;
-          if (c.id === "updateEvents") return `<td>${consoleLink(a.pkg, fmt(a.updateEvents))}</td>`;
+          if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmt(a.activeInstalls))}${renderDelta(a.pkg, "activeInstalls", a.activeInstalls)}</td>`;
+          if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyInstalls))}${renderDelta(a.pkg, "dailyInstalls", a.dailyInstalls)}</td>`;
+          if (c.id === "dailyUninstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyUninstalls))}${renderDelta(a.pkg, "dailyUninstalls", a.dailyUninstalls, { invert: true })}</td>`;
+          if (c.id === "dailyUpgrades") return `<td>${consoleLink(a.pkg, fmt(a.dailyUpgrades))}${renderDelta(a.pkg, "dailyUpgrades", a.dailyUpgrades)}</td>`;
+          if (c.id === "installEvents") return `<td>${consoleLink(a.pkg, fmt(a.installEvents))}${renderDelta(a.pkg, "installEvents", a.installEvents)}</td>`;
+          if (c.id === "uninstallEvents") return `<td>${consoleLink(a.pkg, fmt(a.uninstallEvents))}${renderDelta(a.pkg, "uninstallEvents", a.uninstallEvents, { invert: true })}</td>`;
+          if (c.id === "updateEvents") return `<td>${consoleLink(a.pkg, fmt(a.updateEvents))}${renderDelta(a.pkg, "updateEvents", a.updateEvents)}</td>`;
           if (c.id === "avgRating") {
             const cls = typeof a.avgRating === "number" ? (a.avgRating >= 4.5 ? "rating-good" : a.avgRating < 4.0 ? "rating-warn" : "rating-pill") : "rating-pill";
-            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}</td>`;
+            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}${renderDelta(a.pkg, "avgRating", a.avgRating, { isFloat: true })}</td>`;
           }
-          if (c.id === "reviewCount") return `<td>${consoleLink(a.pkg, fmt(a.reviewCount))}</td>`;
+          if (c.id === "reviewCount") return `<td>${consoleLink(a.pkg, fmt(a.reviewCount))}${renderDelta(a.pkg, "reviewCount", a.reviewCount)}</td>`;
           if (c.id === "crashRate") {
             const cls = typeof a.crashRate === "number" ? (a.crashRate > 0.0109 ? "vital-bad" : "vital-ok") : "";
-            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–")}</td>`;
+            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–")}${renderDelta(a.pkg, "crashRate", a.crashRate, { isPct: true, invert: true })}</td>`;
           }
           if (c.id === "anrRate") {
             const cls = typeof a.anrRate === "number" ? (a.anrRate > 0.0047 ? "vital-bad" : "vital-ok") : "";
-            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–")}</td>`;
+            return `<td class="${cls}">${consoleLink(a.pkg, typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–")}${renderDelta(a.pkg, "anrRate", a.anrRate, { isPct: true, invert: true })}</td>`;
           }
-          if (c.id === "admobEarnings") return `<td>${typeof a.admobEarnings === "number" ? a.admobEarnings.toFixed(2) + " €" : "–"}</td>`;
+          if (c.id === "admobEarnings") return `<td>${typeof a.admobEarnings === "number" ? a.admobEarnings.toFixed(2) + " €" : "–"}${renderDelta(a.pkg, "admobEarnings", a.admobEarnings, { isFloat: true })}</td>`;
           if (c.id === "admobImpressions") return `<td>${fmt(a.admobImpressions)}</td>`;
           if (c.id === "admobClicks") return `<td>${fmt(a.admobClicks)}</td>`;
           if (c.id === "admobEcpm") return `<td>${typeof a.admobEcpm === "number" ? a.admobEcpm.toFixed(2) + " €" : "–"}</td>`;
@@ -815,6 +841,27 @@
       }
 
       await Promise.all(Array.from({ length: Math.min(CONCURRENCY, APPS.length) }, () => worker()));
+      try {
+        const snap = {};
+        for (const m of appMetrics) {
+          snap[m.pkg] = {
+            totalDownloads: m.totalDownloads,
+            activeInstalls: m.activeInstalls,
+            dailyInstalls: m.dailyInstalls,
+            dailyUninstalls: m.dailyUninstalls,
+            dailyUpgrades: m.dailyUpgrades,
+            installEvents: m.installEvents,
+            uninstallEvents: m.uninstallEvents,
+            updateEvents: m.updateEvents,
+            avgRating: m.avgRating,
+            reviewCount: m.reviewCount,
+            crashRate: m.crashRate,
+            anrRate: m.anrRate,
+            admobEarnings: m.admobEarnings
+          };
+        }
+        localStorage.setItem(PREV_SNAPSHOT_KEY, JSON.stringify(snap));
+      } catch {}
       setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
     }
 
