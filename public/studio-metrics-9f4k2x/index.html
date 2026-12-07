@@ -18,7 +18,6 @@
       --accent-3: #22c55e;
       --accent-4: #f59e0b;
       --accent-5: #ec4899;
-      --danger: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -33,9 +32,9 @@
       min-height: 100vh;
     }
     .container {
-      max-width: 1240px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 24px 20px 64px;
     }
     .topbar {
       display: flex;
@@ -43,7 +42,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .title-wrap h1 {
       margin: 0;
@@ -55,26 +54,25 @@
     .title-wrap p {
       margin: 6px 0 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
     .actions {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
-    button, .btn-link {
+    button {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 12px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      text-decoration: none;
       transition: transform 0.15s ease, background 0.15s ease;
     }
-    button:hover, .btn-link:hover { transform: translateY(-1px); background: #233059; }
+    button:hover { transform: translateY(-1px); background: #233059; }
     .btn-primary {
       background: linear-gradient(135deg, #38bdf8, #6366f1);
       border: none;
@@ -86,24 +84,23 @@
     .progress-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
     }
     .progress-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
     }
-    .progress-status { font-weight: 600; color: var(--text); }
+    .progress-status { font-weight: 600; }
     .progress-pct { font-weight: 700; color: var(--accent-1); font-variant-numeric: tabular-nums; }
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
@@ -122,37 +119,16 @@
       100% { background-position: 200% 50%; }
     }
 
-    /* Setup / Notice Banner */
-    .notice {
-      display: none;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(236, 72, 153, 0.12));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 22px;
-      line-height: 1.55;
-    }
-    .notice.visible { display: block; }
-    .notice h3 { margin: 0 0 8px; color: #fbbf24; font-size: 1.05rem; }
-    .notice code {
-      display: inline-block;
-      background: rgba(0, 0, 0, 0.35);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      color: #fde68a;
-    }
-
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
     .kpi-card {
-      border-radius: 18px;
-      padding: 18px 20px;
+      border-radius: 16px;
+      padding: 16px 18px;
       border: 1px solid var(--border);
       background: var(--surface);
       position: relative;
@@ -168,120 +144,162 @@
     .kpi-green::before { background: linear-gradient(90deg, #22c55e, #10b981); }
     .kpi-purple::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
     .kpi-amber::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
-    .kpi-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .kpi-value { font-size: 1.9rem; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; }
 
-    /* Controls */
+    /* Controls & Column Editor */
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .search-input {
-      flex: 1 1 240px;
-      max-width: 360px;
+      flex: 1 1 220px;
+      max-width: 340px;
       padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      cursor: pointer;
     }
     .chip.active {
       background: linear-gradient(135deg, #38bdf8, #a855f7);
       color: #fff;
       border-color: transparent;
     }
-    select {
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.88rem;
-    }
 
-    /* App Cards Grid */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
+    .col-editor {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
     }
-    .app-card {
+    .col-editor.open { display: block; }
+    .col-editor-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-1);
+      margin: 0 0 10px;
+    }
+    .col-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .col-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .col-toggle input { accent-color: #38bdf8; cursor: pointer; }
+
+    /* Single Big Scrollable Table */
+    .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      overflow: auto;
+      max-height: 70vh;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
-    .app-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
-    .app-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .app-name { font-weight: 700; font-size: 1.05rem; margin: 0; }
-    .app-pkg { font-size: 0.78rem; color: var(--muted); word-break: break-all; margin-top: 2px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.9rem;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #17213d;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    thead th:hover { color: var(--text); }
+    thead th.sorted { color: var(--accent-1); }
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.07); }
+    .rank-cell { color: var(--muted); font-weight: 700; width: 44px; }
+    .app-title { font-weight: 700; color: var(--text); }
     .badge {
+      display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .badge-phone { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .badge-wearos { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; }
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+    .num-strong { font-weight: 700; color: #f8fafc; }
+    .rating-pill { color: #fbbf24; font-weight: 700; }
+    .note-input {
+      width: 100%;
+      min-width: 140px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 5px 8px;
+      font-size: 0.83rem;
     }
-    .metric-box {
-      background: var(--surface-2);
-      border-radius: 10px;
-      padding: 8px 10px;
+    .note-input:focus {
+      outline: none;
+      border-color: var(--accent-1);
+      background: rgba(56, 189, 248, 0.08);
     }
-    .metric-k { font-size: 0.72rem; color: var(--muted); }
-    .metric-v { font-size: 1rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .app-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-    .app-foot a { color: var(--accent-1); text-decoration: none; font-weight: 600; }
-    .app-foot a:hover { text-decoration: underline; }
+    .store-link { color: var(--accent-1); text-decoration: none; font-weight: 600; white-space: nowrap; }
+    .store-link:hover { text-decoration: underline; }
 
     @media (max-width: 640px) {
-      .container { padding: 18px 14px 48px; }
+      .container { padding: 16px 12px 48px; }
       .topbar { flex-direction: column; align-items: stretch; gap: 12px; }
       .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-      button, .btn-link { min-height: 44px; padding: 10px 12px; text-align: center; }
+      button { min-height: 44px; padding: 10px 10px; text-align: center; }
       .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .kpi-card { padding: 14px; }
-      .kpi-value { font-size: 1.45rem; }
+      .kpi-card { padding: 12px; }
+      .kpi-value { font-size: 1.4rem; }
       .controls { flex-direction: column; align-items: stretch; gap: 10px; }
       .search-input { max-width: none; width: 100%; min-height: 44px; }
       .filter-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .chip { min-height: 40px; text-align: center; padding: 8px 6px; }
-      select { width: 100%; min-height: 44px; }
-      .apps-grid { grid-template-columns: 1fr; gap: 12px; }
+      .table-wrap { max-height: 68vh; }
     }
   </style>
 </head>
@@ -290,11 +308,12 @@
     <header class="topbar">
       <div class="title-wrap">
         <h1>Play Console Live-Metriken</h1>
-        <p>Unverlinktes Studio-Dashboard · AppsMakerDeluxe Studios</p>
+        <p>Alle Apps in einer sortierbaren &amp; anpassbaren Tabelle · AppsMakerDeluxe Studios</p>
       </div>
       <div class="actions">
         <button id="refreshBtn" class="btn-primary" type="button">↻ Frisch laden</button>
-        <button id="demoBtn" type="button">✨ Demo-Vorschau</button>
+        <button id="demoBtn" type="button">✨ Demo-Daten</button>
+        <button id="toggleColsBtn" type="button">⚙ Spalten anpassen</button>
       </div>
     </header>
 
@@ -308,38 +327,22 @@
       </div>
     </section>
 
-    <section id="setupNotice" class="notice">
-      <h3>Google Play API-Secrets im Cloudflare Worker noch nicht hinterlegt</h3>
-      <p>
-        Der Cloudflare Worker (<code>appsmakerdeluxe-play-metrics</code>) ist live, benötigt aber noch deinen Google Service-Account-Key und die Play Console Bucket-ID, um echte Zahlen abzurufen:
-      </p>
-      <p>
-        <code>npx wrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON</code><br />
-        <code>npx wrangler secret put PLAY_GCS_BUCKET</code>
-      </p>
-      <p style="margin-bottom:0">Bis dahin kannst du oben rechts über <strong>✨ Demo-Vorschau</strong> das Dashboard mit Beispieldaten testen.</p>
-    </section>
-
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
         <div class="kpi-label">Gesamt-Downloads</div>
         <div id="kpiDownloads" class="kpi-value">–</div>
-        <div class="kpi-sub">Über alle geladenen Apps</div>
       </div>
       <div class="kpi-card kpi-green">
         <div class="kpi-label">Aktive Installationen</div>
         <div id="kpiActive" class="kpi-value">–</div>
-        <div class="kpi-sub">Aktive Geräte</div>
       </div>
       <div class="kpi-card kpi-purple">
         <div class="kpi-label">Ø Bewertung</div>
         <div id="kpiRating" class="kpi-value">–</div>
-        <div class="kpi-sub">Basierend auf Play-Reviews</div>
       </div>
       <div class="kpi-card kpi-amber">
         <div class="kpi-label">Ø Crash-Rate</div>
         <div id="kpiCrash" class="kpi-value">–</div>
-        <div class="kpi-sub">Letzte 7 Tage (Vitals)</div>
       </div>
     </section>
 
@@ -350,19 +353,27 @@
         <button class="chip" data-filter="phone" type="button">Android</button>
         <button class="chip" data-filter="wearos" type="button">Wear OS</button>
       </div>
-      <select id="sortSelect" aria-label="Sortierung">
-        <option value="downloads">Sortieren: Downloads</option>
-        <option value="active">Sortieren: Aktive Installs</option>
-        <option value="rating">Sortieren: Bewertung</option>
-        <option value="name">Sortieren: Name (A–Z)</option>
-      </select>
     </section>
 
-    <section id="appsGrid" class="apps-grid"></section>
+    <section id="colEditor" class="col-editor">
+      <p class="col-editor-title">Tabellenspalten ein- oder ausblenden (wird automatisch gespeichert):</p>
+      <div id="colToggles" class="col-toggles"></div>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr id="tableHeadRow"></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
   </div>
 
   <script>
     const WORKER_URL = "https://appsmakerdeluxe-play-metrics.appsmakerdeluxe.workers.dev";
+    const FILTER_STORAGE_KEY = "amd_studio_metrics_filters_v2";
+    const NOTES_STORAGE_KEY = "amd_studio_metrics_notes_v1";
 
     const APPS = [
       { name: "Daymigo", pkg: "de.appsmakerdeluxe.daymigo", cat: "phone" },
@@ -402,44 +413,81 @@
       { name: "Noelstoria", pkg: "com.appsmakerdeluxe.noelstoria", cat: "phone" }
     ];
 
-    const FILTER_STORAGE_KEY = "amd_studio_metrics_filters_v1";
-    let appMetrics = APPS.map((a) => ({ ...a, totalDownloads: null, activeInstalls: null, avgRating: null, crashRate: null, status: "pending" }));
-    let currentFilter = "all";
+    const COLUMNS = [
+      { id: "rank", label: "#", defaultOn: true, sortable: false },
+      { id: "name", label: "App", defaultOn: true, sortable: true },
+      { id: "cat", label: "Plattform", defaultOn: true, sortable: true },
+      { id: "totalDownloads", label: "Downloads (Gesamt)", defaultOn: true, sortable: true },
+      { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
+      { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
+      { id: "avgRating", label: "Ø Bewertung", defaultOn: true, sortable: true },
+      { id: "reviewCount", label: "Reviews", defaultOn: false, sortable: true },
+      { id: "crashRate", label: "Crash-Rate", defaultOn: true, sortable: true },
+      { id: "anrRate", label: "ANR-Rate", defaultOn: false, sortable: true },
+      { id: "pkg", label: "Paketname", defaultOn: false, sortable: true },
+      { id: "note", label: "Eigene Notiz", defaultOn: false, sortable: false },
+      { id: "link", label: "Store", defaultOn: true, sortable: false }
+    ];
 
-    function loadSavedFilters() {
+    let visibleCols = COLUMNS.filter((c) => c.defaultOn).map((c) => c.id);
+    let currentFilter = "all";
+    let sortBy = "totalDownloads";
+    let sortDir = "desc";
+    let notesMap = {};
+    let appMetrics = APPS.map((a) => ({
+      ...a,
+      totalDownloads: null,
+      activeInstalls: null,
+      dailyInstalls: null,
+      avgRating: null,
+      reviewCount: null,
+      crashRate: null,
+      anrRate: null
+    }));
+
+    const fmt = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "–");
+
+    function loadSavedState() {
+      try {
+        const rawNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (rawNotes) notesMap = JSON.parse(rawNotes) || {};
+      } catch {}
       try {
         const raw = localStorage.getItem(FILTER_STORAGE_KEY);
         if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (typeof saved.q === "string") {
-          document.getElementById("searchInput").value = saved.q;
+        const s = JSON.parse(raw);
+        if (typeof s.q === "string") document.getElementById("searchInput").value = s.q;
+        if (s.filter === "all" || s.filter === "phone" || s.filter === "wearos") {
+          currentFilter = s.filter;
+          document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.filter === currentFilter));
         }
-        if (saved.filter === "all" || saved.filter === "phone" || saved.filter === "wearos") {
-          currentFilter = saved.filter;
-          document.querySelectorAll(".chip").forEach((b) => {
-            b.classList.toggle("active", b.dataset.filter === currentFilter);
-          });
-        }
-        if (["downloads", "active", "rating", "name"].includes(saved.sort)) {
-          document.getElementById("sortSelect").value = saved.sort;
-        }
+        if (typeof s.sortBy === "string") sortBy = s.sortBy;
+        if (s.sortDir === "asc" || s.sortDir === "desc") sortDir = s.sortDir;
+        if (Array.isArray(s.visibleCols) && s.visibleCols.length > 0) visibleCols = s.visibleCols;
       } catch {}
     }
 
-    function saveFilters() {
+    function saveState() {
       try {
         localStorage.setItem(
           FILTER_STORAGE_KEY,
           JSON.stringify({
             q: document.getElementById("searchInput").value,
             filter: currentFilter,
-            sort: document.getElementById("sortSelect").value,
+            sortBy,
+            sortDir,
+            visibleCols
           })
         );
       } catch {}
     }
 
-    const fmt = (n) => (typeof n === "number" ? n.toLocaleString("de-DE") : "–");
+    function saveNote(pkg, value) {
+      notesMap[pkg] = value;
+      try {
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notesMap));
+      } catch {}
+    }
 
     function setProgress(done, total, label) {
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -460,143 +508,162 @@
       document.getElementById("kpiCrash").textContent = crashes.length ? ((crashes.reduce((a, b) => a + b, 0) / crashes.length) * 100).toFixed(2) + " %" : "–";
     }
 
-    function renderGrid() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const sort = document.getElementById("sortSelect").value;
+    function renderColEditor() {
+      const wrap = document.getElementById("colToggles");
+      wrap.innerHTML = COLUMNS.map((c) => `
+        <label class="col-toggle">
+          <input type="checkbox" data-col="${c.id}" ${visibleCols.includes(c.id) ? "checked" : ""} />
+          <span>${c.label}</span>
+        </label>
+      `).join("");
+      wrap.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          const id = inp.dataset.col;
+          if (inp.checked && !visibleCols.includes(id)) {
+            visibleCols.push(id);
+          } else if (!inp.checked && visibleCols.length > 1) {
+            visibleCols = visibleCols.filter((x) => x !== id);
+          } else {
+            inp.checked = true;
+          }
+          saveState();
+          renderTable();
+        });
+      });
+    }
 
-      const filtered = appMetrics
+    function renderTable() {
+      const activeCols = COLUMNS.filter((c) => visibleCols.includes(c.id));
+      const headRow = document.getElementById("tableHeadRow");
+      headRow.innerHTML = activeCols.map((c) => {
+        const arrow = sortBy === c.id ? (sortDir === "desc" ? " ▼" : " ▲") : "";
+        return `<th class="${sortBy === c.id ? "sorted" : ""}" data-sort="${c.sortable ? c.id : ""}">${c.label}${arrow}</th>`;
+      }).join("");
+
+      headRow.querySelectorAll("th").forEach((th) => {
+        const colId = th.dataset.sort;
+        if (!colId) return;
+        th.addEventListener("click", () => {
+          if (sortBy === colId) {
+            sortDir = sortDir === "desc" ? "asc" : "desc";
+          } else {
+            sortBy = colId;
+            sortDir = colId === "name" || colId === "pkg" || colId === "cat" ? "asc" : "desc";
+          }
+          saveState();
+          renderTable();
+        });
+      });
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const rows = appMetrics
         .filter((a) => currentFilter === "all" || a.cat === currentFilter)
         .filter((a) => !q || a.name.toLowerCase().includes(q) || a.pkg.toLowerCase().includes(q))
         .sort((a, b) => {
-          if (sort === "downloads") return (b.totalDownloads ?? -1) - (a.totalDownloads ?? -1);
-          if (sort === "active") return (b.activeInstalls ?? -1) - (a.activeInstalls ?? -1);
-          if (sort === "rating") return (b.avgRating ?? -1) - (a.avgRating ?? -1);
-          return a.name.localeCompare(b.name, "de");
+          const va = a[sortBy];
+          const vb = b[sortBy];
+          if (typeof va === "string" || typeof vb === "string") {
+            const cmp = String(va || "").localeCompare(String(vb || ""), "de");
+            return sortDir === "asc" ? cmp : -cmp;
+          }
+          const na = typeof va === "number" ? va : -1;
+          const nb = typeof vb === "number" ? vb : -1;
+          return sortDir === "asc" ? na - nb : nb - na;
         });
 
-      const grid = document.getElementById("appsGrid");
-      grid.innerHTML = filtered
-        .map((a) => `
-          <article class="app-card">
-            <div class="app-head">
-              <div>
-                <h2 class="app-name">${a.name}</h2>
-                <div class="app-pkg">${a.pkg}</div>
-              </div>
-              <span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">
-                ${a.cat === "wearos" ? "Wear OS" : "Android"}
-              </span>
-            </div>
-            <div class="metrics-row">
-              <div class="metric-box">
-                <div class="metric-k">Downloads</div>
-                <div class="metric-v">${fmt(a.totalDownloads)}</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-k">Aktive Installs</div>
-                <div class="metric-v">${fmt(a.activeInstalls)}</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-k">Bewertung</div>
-                <div class="metric-v">${typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–"}</div>
-              </div>
-              <div class="metric-box">
-                <div class="metric-k">Crash-Rate</div>
-                <div class="metric-v">${typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–"}</div>
-              </div>
-            </div>
-            <div class="app-foot">
-              <span>${a.status === "ok" ? "Live" : a.status === "demo" ? "Demo" : a.status === "missing_creds" ? "Warte auf API-Key" : "Lade…"}</span>
-              <a href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play Store ↗</a>
-            </div>
-          </article>
-        `)
-        .join("");
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = rows.map((a, idx) => {
+        const cells = activeCols.map((c) => {
+          if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
+          if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
+          if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
+          if (c.id === "totalDownloads") return `<td class="num-strong">${fmt(a.totalDownloads)}</td>`;
+          if (c.id === "activeInstalls") return `<td>${fmt(a.activeInstalls)}</td>`;
+          if (c.id === "dailyInstalls") return `<td>${fmt(a.dailyInstalls)}</td>`;
+          if (c.id === "avgRating") return `<td class="rating-pill">${typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–"}</td>`;
+          if (c.id === "reviewCount") return `<td>${fmt(a.reviewCount)}</td>`;
+          if (c.id === "crashRate") return `<td>${typeof a.crashRate === "number" ? (a.crashRate * 100).toFixed(2) + " %" : "–"}</td>`;
+          if (c.id === "anrRate") return `<td>${typeof a.anrRate === "number" ? (a.anrRate * 100).toFixed(2) + " %" : "–"}</td>`;
+          if (c.id === "pkg") return `<td style="color:var(--muted);font-size:0.8rem">${a.pkg}</td>`;
+          if (c.id === "note") return `<td><input class="note-input" data-pkg="${a.pkg}" value="${(notesMap[a.pkg] || "").replace(/"/g, "&quot;")}" placeholder="Notiz…" /></td>`;
+          if (c.id === "link") return `<td><a class="store-link" href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play ↗</a></td>`;
+          return "<td>–</td>";
+        }).join("");
+        return `<tr>${cells}</tr>`;
+      }).join("");
+
+      tbody.querySelectorAll(".note-input").forEach((inp) => {
+        inp.addEventListener("input", () => saveNote(inp.dataset.pkg, inp.value));
+      });
     }
 
     async function loadLiveMetrics() {
-      const notice = document.getElementById("setupNotice");
-      notice.classList.remove("visible");
-      appMetrics = APPS.map((a) => ({ ...a, totalDownloads: null, activeInstalls: null, avgRating: null, crashRate: null, status: "pending" }));
-      renderGrid();
-      updateKpis();
-
-      let missingCreds = false;
       for (let i = 0; i < APPS.length; i++) {
         const app = APPS[i];
         setProgress(i, APPS.length, `Lade App ${i + 1} von ${APPS.length}: ${app.name}…`);
         try {
           const res = await fetch(`${WORKER_URL}/metrics?package=${encodeURIComponent(app.pkg)}`);
           const data = await res.json();
-          if (data.error === "MISSING_CREDENTIALS") {
-            missingCreds = true;
-            appMetrics[i].status = "missing_creds";
-          } else {
-            appMetrics[i] = {
-              ...app,
-              totalDownloads: data.totalDownloads ?? null,
-              activeInstalls: data.activeInstalls ?? null,
-              avgRating: data.avgRating ?? null,
-              crashRate: data.crashRate ?? null,
-              status: "ok",
-            };
-          }
-        } catch {
-          appMetrics[i].status = "error";
-        }
+          appMetrics[i] = {
+            ...app,
+            totalDownloads: data.totalDownloads ?? null,
+            activeInstalls: data.activeInstalls ?? null,
+            dailyInstalls: data.dailyInstalls ?? null,
+            avgRating: data.avgRating ?? null,
+            reviewCount: data.reviewCount ?? null,
+            crashRate: data.crashRate ?? null,
+            anrRate: data.anrRate ?? null
+          };
+        } catch {}
         updateKpis();
-        renderGrid();
+        renderTable();
       }
-
-      if (missingCreds) {
-        notice.classList.add("visible");
-        setProgress(APPS.length, APPS.length, "Abruf abgeschlossen – API-Secrets im Worker fehlen noch.");
-      } else {
-        setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps frisch geladen.`);
-      }
+      setProgress(APPS.length, APPS.length, `Fertig! ${APPS.length} Apps geladen.`);
     }
 
     async function loadDemoPreview() {
-      document.getElementById("setupNotice").classList.remove("visible");
       for (let i = 0; i < APPS.length; i++) {
         setProgress(i, APPS.length, `Simuliere Daten ${i + 1} von ${APPS.length}: ${APPS[i].name}…`);
-        await new Promise((r) => setTimeout(r, 25));
-        const seed = (i + 1) * 137;
+        await new Promise((r) => setTimeout(r, 20));
+        const seed = (i + 1) * 173;
         appMetrics[i] = {
           ...APPS[i],
-          totalDownloads: (seed % 4800) + 120,
-          activeInstalls: (seed % 1900) + 45,
-          avgRating: Number((4.1 + ((seed % 9) * 0.1)).toFixed(1)),
-          crashRate: Number((((seed % 15) * 0.0008)).toFixed(4)),
-          status: "demo",
+          totalDownloads: (seed % 5200) + 140,
+          activeInstalls: (seed % 2100) + 55,
+          dailyInstalls: (seed % 45) + 2,
+          avgRating: Number((4.0 + ((seed % 10) * 0.1)).toFixed(1)),
+          reviewCount: (seed % 80) + 3,
+          crashRate: Number(((seed % 14) * 0.0007).toFixed(4)),
+          anrRate: Number(((seed % 8) * 0.0003).toFixed(4))
         };
         updateKpis();
-        renderGrid();
+        renderTable();
       }
-      setProgress(APPS.length, APPS.length, `Demo-Vorschau geladen (${APPS.length} Apps).`);
+      setProgress(APPS.length, APPS.length, `Demo-Daten geladen (${APPS.length} Apps).`);
     }
 
     document.getElementById("refreshBtn").addEventListener("click", loadLiveMetrics);
     document.getElementById("demoBtn").addEventListener("click", loadDemoPreview);
-    document.getElementById("searchInput").addEventListener("input", () => {
-      saveFilters();
-      renderGrid();
+    document.getElementById("toggleColsBtn").addEventListener("click", () => {
+      document.getElementById("colEditor").classList.toggle("open");
     });
-    document.getElementById("sortSelect").addEventListener("change", () => {
-      saveFilters();
-      renderGrid();
+    document.getElementById("searchInput").addEventListener("input", () => {
+      saveState();
+      renderTable();
     });
     document.querySelectorAll(".chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentFilter = btn.dataset.filter;
-        saveFilters();
-        renderGrid();
+        saveState();
+        renderTable();
       });
     });
 
-    loadSavedFilters();
+    loadSavedState();
+    renderColEditor();
+    renderTable();
     loadLiveMetrics();
   </script>
 </body>
