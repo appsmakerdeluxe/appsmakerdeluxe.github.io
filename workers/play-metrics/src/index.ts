@@ -414,6 +414,137 @@ export default {
       );
     }
 
+    if (pathname === "/play-check") {
+      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      if (!authorized) {
+        return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
+      }
+      if (!env.METRICS_KV) {
+        return jsonResponse({ report: null }, request);
+      }
+
+      if (request.method === "GET") {
+        const raw = await env.METRICS_KV.get("play_check_latest");
+        return jsonResponse({ report: raw ? JSON.parse(raw) : null }, request);
+      }
+
+      if (request.method === "POST") {
+        const prevRaw = await env.METRICS_KV.get("play_check_latest");
+        const prevReport = prevRaw ? (JSON.parse(prevRaw) as Record<string, unknown>) : null;
+        const checkedAt = new Date().toISOString();
+        const sources: Array<{ name: string; status: "aktuell" | "nicht aktuell" | "nicht geprüft"; detail: string }> = [];
+        const itemsMap = new Map<string, {
+          id: string;
+          scope: "Konto" | string;
+          priority: "hoch" | "mittel" | "info";
+          title: string;
+          version: string;
+          deadline: string;
+          source: string;
+          url: string;
+        }>();
+
+        // 1. Play Vitals (Reporting API)
+        if (env.GOOGLE_SERVICE_ACCOUNT_JSON && env.PLAY_GCS_BUCKET) {
+          try {
+            const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
+            const token = await getGoogleAccessToken(sa);
+            const samplePkgs = [
+              "de.appsmakerdeluxe.chiliwise",
+              "de.appsmakerdeluxe.shiftano",
+              "de.appsmakerdeluxe.batterynivo",
+              "de.appsmakerdeluxe.daymigo",
+              "de.appsmakerdeluxe.everago",
+              "com.appsmakerdeluxe.herbalunio",
+              "com.appsmakerdeluxe.brewvori",
+              "com.appsmakerdeluxe.noelstoria",
+            ];
+            const vitalsResults = await Promise.all(
+              samplePkgs.map(async (pkg) => ({ pkg, ...(await fetchVitals(token, pkg)) }))
+            );
+            for (const v of vitalsResults) {
+              if (typeof v.crashRate === "number" && v.crashRate > 0.0109) {
+                const key = `crash:${v.pkg}`;
+                itemsMap.set(key, {
+                  id: key,
+                  scope: v.pkg,
+                  priority: "hoch",
+                  title: `Erhöhte Crash-Rate (${(v.crashRate * 100).toFixed(2)} %)`,
+                  version: "Aktuelle Produktion",
+                  deadline: "Sofort prüfen",
+                  source: "Play Vitals",
+                  url: "https://play.google.com/console/",
+                });
+              }
+              if (typeof v.anrRate === "number" && v.anrRate > 0.0047) {
+                const key = `anr:${v.pkg}`;
+                itemsMap.set(key, {
+                  id: key,
+                  scope: v.pkg,
+                  priority: "hoch",
+                  title: `Erhöhte ANR-Rate (${(v.anrRate * 100).toFixed(2)} %)`,
+                  version: "Aktuelle Produktion",
+                  deadline: "Sofort prüfen",
+                  source: "Play Vitals",
+                  url: "https://play.google.com/console/",
+                });
+              }
+            }
+            sources.push({
+              name: "Play Vitals (Reporting API)",
+              status: "aktuell",
+              detail: `${samplePkgs.length} aktive Apps geprüft`,
+            });
+          } catch {
+            sources.push({
+              name: "Play Vitals (Reporting API)",
+              status: "nicht aktuell",
+              detail: "Abruf fehlgeschlagen – bisherige Daten beibehalten",
+            });
+          }
+        } else {
+          sources.push({
+            name: "Play Vitals (Reporting API)",
+            status: "nicht geprüft",
+            detail: "Service-Account-Secret fehlt",
+          });
+        }
+
+        // 2. Google Play Mails (Gmail API - nur lesend, falls konfiguriert)
+        sources.push({
+          name: "Google Play Mails (Gmail API)",
+          status: "nicht geprüft",
+          detail: "Kein Gmail OAuth-Secret im Worker hinterlegt",
+        });
+
+        // 3. Play Console Posteingang / Richtlinien-Warnungen
+        sources.push({
+          name: "Play Console Benachrichtigungen",
+          status: "nicht geprüft",
+          detail: "Keine offizielle lesende REST-API von Google verfügbar",
+        });
+
+        const hasError = sources.some((s) => s.status === "nicht aktuell");
+        if (hasError && prevReport) {
+          const merged = {
+            ...prevReport,
+            lastAttemptAt: checkedAt,
+            sources,
+          };
+          await env.METRICS_KV.put("play_check_latest", JSON.stringify(merged));
+          return jsonResponse({ report: merged, partialError: true }, request);
+        }
+
+        const report = {
+          checkedAt,
+          sources,
+          items: Array.from(itemsMap.values()),
+        };
+        await env.METRICS_KV.put("play_check_latest", JSON.stringify(report));
+        return jsonResponse({ report }, request);
+      }
+    }
+
     if (pathname === "/snapshot") {
       const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
       if (!authorized) {
