@@ -432,24 +432,14 @@ export default {
         const prevRaw = await env.METRICS_KV.get("play_check_latest");
         const prevReport = prevRaw ? (JSON.parse(prevRaw) as Record<string, unknown>) : null;
         const checkedAt = new Date().toISOString();
-        const sources: Array<{ name: string; status: "aktuell" | "nicht aktuell" | "nicht geprüft"; detail: string }> = [];
-        const itemsMap = new Map<string, {
-          id: string;
-          scope: "Konto" | string;
-          priority: "hoch" | "mittel" | "info";
-          title: string;
-          version: string;
-          deadline: string;
-          source: string;
-          url: string;
-        }>();
+        let reqBody: { packages?: string[]; reset?: boolean } = {};
+        try {
+          reqBody = (await request.json()) as { packages?: string[]; reset?: boolean };
+        } catch {}
 
-        // 1. Play Vitals (Reporting API)
-        if (env.GOOGLE_SERVICE_ACCOUNT_JSON && env.PLAY_GCS_BUCKET) {
-          try {
-            const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
-            const token = await getGoogleAccessToken(sa);
-            const samplePkgs = [
+        const targetPkgs = Array.isArray(reqBody.packages) && reqBody.packages.length > 0
+          ? reqBody.packages.slice(0, 15)
+          : [
               "de.appsmakerdeluxe.chiliwise",
               "de.appsmakerdeluxe.shiftano",
               "de.appsmakerdeluxe.batterynivo",
@@ -459,8 +449,33 @@ export default {
               "com.appsmakerdeluxe.brewvori",
               "com.appsmakerdeluxe.noelstoria",
             ];
+
+        const existingItems = !reqBody.reset && prevReport && Array.isArray(prevReport.items)
+          ? (prevReport.items as Array<{
+              id: string;
+              scope: string;
+              priority: "hoch" | "mittel" | "info";
+              title: string;
+              version: string;
+              deadline: string;
+              source: string;
+              url: string;
+            }>)
+          : [];
+
+        const itemsMap = new Map(existingItems.map((it) => [it.id, it]));
+        const sources: Array<{ name: string; status: "aktuell" | "nicht aktuell" | "nicht geprüft"; detail: string }> = [];
+        const prevCheckedCount = !reqBody.reset && prevReport && typeof prevReport.checkedAppsCount === "number"
+          ? prevReport.checkedAppsCount
+          : 0;
+        let checkedAppsCount = prevCheckedCount;
+
+        if (env.GOOGLE_SERVICE_ACCOUNT_JSON && env.PLAY_GCS_BUCKET) {
+          try {
+            const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
+            const token = await getGoogleAccessToken(sa);
             const vitalsResults = await Promise.all(
-              samplePkgs.map(async (pkg) => ({ pkg, ...(await fetchVitals(token, pkg)) }))
+              targetPkgs.map(async (pkg) => ({ pkg, ...(await fetchVitals(token, pkg)) }))
             );
             for (const v of vitalsResults) {
               if (typeof v.crashRate === "number" && v.crashRate > 0.0109) {
@@ -490,10 +505,11 @@ export default {
                 });
               }
             }
+            checkedAppsCount = prevCheckedCount + targetPkgs.length;
             sources.push({
               name: "Play Vitals (Reporting API)",
               status: "aktuell",
-              detail: `${samplePkgs.length} aktive Apps geprüft`,
+              detail: `${checkedAppsCount} Apps geprüft`,
             });
           } catch {
             sources.push({
@@ -510,20 +526,6 @@ export default {
           });
         }
 
-        // 2. Google Play Mails (Gmail API - nur lesend, falls konfiguriert)
-        sources.push({
-          name: "Google Play Mails (Gmail API)",
-          status: "nicht geprüft",
-          detail: "Kein Gmail OAuth-Secret im Worker hinterlegt",
-        });
-
-        // 3. Play Console Posteingang / Richtlinien-Warnungen
-        sources.push({
-          name: "Play Console Benachrichtigungen",
-          status: "nicht geprüft",
-          detail: "Keine offizielle lesende REST-API von Google verfügbar",
-        });
-
         const hasError = sources.some((s) => s.status === "nicht aktuell");
         if (hasError && prevReport) {
           const merged = {
@@ -537,6 +539,7 @@ export default {
 
         const report = {
           checkedAt,
+          checkedAppsCount,
           sources,
           items: Array.from(itemsMap.values()),
         };

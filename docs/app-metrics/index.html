@@ -1104,14 +1104,26 @@
       btn.disabled = true;
       btn.textContent = "Prüfe…";
       try {
-        const res = await fetch(`${WORKER_URL}/play-check`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${googleIdToken}` }
-        });
-        if (res.ok) {
-          const data = await res.json();
-          renderPlayCheck(data.report || lastPlayCheckReport);
+        const allPkgs = APPS.map((a) => a.pkg);
+        const batchSize = 15;
+        let latest = lastPlayCheckReport;
+        for (let i = 0; i < allPkgs.length; i += batchSize) {
+          const batch = allPkgs.slice(i, i + batchSize);
+          btn.textContent = `Prüfe (${Math.min(i + batchSize, allPkgs.length)}/${allPkgs.length})…`;
+          const res = await fetch(`${WORKER_URL}/play-check`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${googleIdToken}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ packages: batch, reset: i === 0 })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            latest = data.report || latest;
+          }
         }
+        renderPlayCheck(latest);
       } catch {}
       btn.disabled = false;
       btn.textContent = "↻ Jetzt neu abrufen";
