@@ -272,3 +272,18 @@ test("publishes a host-wide sitemap and crawlable robots policy", async () => {
   assert.match(robots, /^User-agent: \*\s+Allow: \/\s+Sitemap: https:\/\/appsmakerdeluxe\.github\.io\/sitemap\.xml\s*$/);
 });
 
+
+test("links every catalog card to the app dialog and keeps its store CTA", async () => {
+  const { appHighlights, detailCopy } = await import("../app/app-details.ts");
+  const { SUPPORTED_LANGUAGES, translations } = await import("../app/i18n/translations.ts");
+  assert.deepEqual(Object.keys(appHighlights).sort(), Object.keys(translations.de.apps).sort());
+  for (const [de, en] of Object.values(appHighlights)) {
+    assert.ok(de.split("|").length > 1 && en.split("|").length > 1);
+  }
+  for (const { code } of SUPPORTED_LANGUAGES) assert.equal(detailCopy[code].length, 3);
+  const html = await (await render()).text();
+  assert.equal((html.match(/data-app="/g) ?? []).length, 35);
+  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 36);
+  assert.match(html, /<dialog[^>]+aria-labelledby="app-detail-title"/);
+  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 35);
+});

@@ -3,6 +3,7 @@
 "use client";
 
 import React from "react";
+import { appHighlights, detailCopy } from "./app-details";
 import ContactForm from "./ContactForm";
 import LanguageSelector from "./components/LanguageSelector";
 import SeasonalDecor from "./components/SeasonalDecor";
@@ -290,6 +291,23 @@ const catalogCopy: Record<string, readonly [string, string, string]> = {
 
 function PortfolioView() {
   const { t, isRtl, language } = useLanguage();
+  const [detailKey, setDetailKey] = React.useState<string | null>(null);
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
+
+  const detailsMeta = APPS_META.find((meta) => meta.key === detailKey);
+  const detailsApp = detailsMeta && t.apps[detailsMeta.key];
+  const labels = detailCopy[language] ?? detailCopy.en;
+
+  React.useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (detailsMeta && !dialog.open) dialog.showModal();
+    else if (!detailsMeta && dialog.open) dialog.close();
+  }, [detailsMeta]);
+
+  function openDetails(key: string) { setDetailKey(key); }
+  function closeDetails() { setDetailKey(null); }
+
   const [query, setQuery] = React.useState("");
   const [filter, setFilter] = React.useState<"all" | "phone" | "wearos">("all");
   const [heroIndex, setHeroIndex] = React.useState(0);
@@ -543,6 +561,10 @@ function PortfolioView() {
               <p>{spotlight.description}</p>
               <a href={spotlightMeta.url} target="_blank" rel="noreferrer" aria-label={`${spotlight.name} ${t.work.openPlayStoreAria}`}>{t.work.playStoreButton}</a>
             </div>
+            <button type="button" className="app-open-details" onClick={() => openDetails(spotlightMeta.key)}
+              aria-label={`${spotlight.name}: ${labels[0]}`} aria-haspopup="dialog">
+              {labels[0]} <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
+            </button>
           </article>
         )}
         <div className={`app-grid ${showSpotlight ? "has-mobile-spotlight" : ""}`}>
@@ -556,47 +578,14 @@ function PortfolioView() {
                 key={meta.key}
                 data-app={meta.key}
               >
-                {meta.url ? (
-                  <a
-                    href={meta.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="app-image-wrap"
-                    aria-label={`${app.name} ${t.work.openPlayStoreAria}`}
-                  >
-                    <picture>
-                      {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
-                    <img
-                      src={meta.image}
-                      alt={`${t.work.screenshotAltPrefix} ${app.name}`}
-                      loading={index > 1 ? "lazy" : "eager"}
-                    />
-                    </picture>
-                    <span className="app-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {meta.category === "wearos" && (
-                      <span className="platform-pill">Wear OS</span>
-                    )}
-                  </a>
-                ) : (
-                  <div className="app-image-wrap">
-                    <picture>
-                      {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
-                    <img
-                      src={meta.image}
-                      alt={`${t.work.screenshotAltPrefix} ${app.name}`}
-                      loading={index > 1 ? "lazy" : "eager"}
-                    />
-                    </picture>
-                    <span className="app-index">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {meta.category === "wearos" && (
-                      <span className="platform-pill">Wear OS</span>
-                    )}
-                  </div>
-                )}
+                <div className="app-image-wrap">
+                  <picture>
+                    {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
+                    <img src={meta.image} alt="" loading={index > 1 ? "lazy" : "eager"} />
+                  </picture>
+                  <span className="app-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  {meta.category === "wearos" && <span className="platform-pill">Wear OS</span>}
+                </div>
                 <div className="app-info">
                   <div className="app-tag">{app.tag}</div>
                   <h3>{app.name}</h3>
@@ -616,12 +605,62 @@ function PortfolioView() {
                   ) : (
                     <span className="app-availability">{app.availability}</span>
                   )}
+                  <button type="button" className="app-open-details" onClick={() => openDetails(meta.key)}
+                    aria-label={`${app.name}: ${labels[0]}`} aria-haspopup="dialog">
+                    {labels[0]} <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
+                  </button>
                 </div>
               </article>
             );
           })}
         </div>
       </section>
+
+      <dialog ref={dialogRef} className="app-detail-dialog" aria-labelledby="app-detail-title"
+        onCancel={(event) => { event.preventDefault(); closeDetails(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) closeDetails(); }}>
+        {detailsMeta && detailsApp && (
+          <div className="app-detail-shell">
+            <div className="app-detail-bar">
+              <span>{detailsMeta.category === "wearos" ? "Wear OS" : "Android"}</span>
+              <button type="button" className="app-detail-close" aria-label={labels[1]} onClick={closeDetails} autoFocus>
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <div className="app-detail-scroll" key={detailsMeta.key}>
+              <div className="app-detail-content">
+                <div className="app-detail-copy">
+                  <div className="app-detail-heading">
+                    {mobileAppIcons.has(detailsMeta.key) && <img className="app-detail-icon"
+                      src={`/app-icons/${detailsMeta.key}.webp`} width={64} height={64} alt="" />}
+                    <div>
+                      <p className="app-detail-tag">{detailsApp.tag}</p>
+                      <h2 id="app-detail-title">{detailsApp.name}</h2>
+                    </div>
+                  </div>
+                  <p className="app-detail-lead">{detailsApp.description}</p>
+                  <h3>{labels[2]}</h3>
+                  <ul lang={language === "de" ? "de" : "en"} dir="ltr">
+                    {appHighlights[detailsMeta.key][language === "de" ? 0 : 1].split("|").map((highlight) =>
+                      <li key={highlight}><span aria-hidden="true">✓</span>{highlight}</li>
+                    )}
+                  </ul>
+                </div>
+                <figure className={`app-detail-visual ${detailsMeta.tone}`}>
+                  <div className="app-image-wrap">
+                    <img src={detailsMeta.image} alt={`${t.work.screenshotAltPrefix} ${detailsApp.name}`} />
+                  </div>
+                </figure>
+              </div>
+            </div>
+            <div className="app-detail-footer">
+              {detailsMeta.url && <a className="app-detail-play" href={detailsMeta.url} target="_blank" rel="noreferrer">
+                {t.work.playStoreButton} <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
+              </a>}
+            </div>
+          </div>
+        )}
+      </dialog>
 
       <section className="section youtube-section" id="videos">
         <div className="section-head reveal">
