@@ -272,8 +272,25 @@ const otherHeroApps = APPS_META.filter(
 
 export const HERO_APPS = [initialBackApp, initialMainApp, ...otherHeroApps];
 
+const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "paginotetrial", "pdfpouch", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
+const catalogCopy: Record<string, readonly [string, string, string]> = {
+  de: ["Apps suchen", "Keine passenden Apps gefunden.", "Im Fokus"],
+  en: ["Search apps", "No matching apps found.", "Featured"],
+  fr: ["Rechercher des apps", "Aucune app trouvée.", "À découvrir"],
+  es: ["Buscar apps", "No hay apps que coincidan.", "Destacada"],
+  it: ["Cerca app", "Nessuna app trovata.", "In evidenza"],
+  pt: ["Pesquisar apps", "Nenhum app encontrado.", "Em destaque"],
+  ar: ["البحث عن تطبيقات", "لم يتم العثور على تطبيقات.", "تطبيق مميز"],
+  fa: ["جستجوی برنامه‌ها", "برنامه‌ای پیدا نشد.", "برگزیده"],
+  ja: ["アプリを検索", "該当するアプリはありません。", "注目のアプリ"],
+  zh: ["搜索应用", "未找到匹配的应用。", "精选"],
+  ru: ["Поиск приложений", "Ничего не найдено.", "Рекомендуем"],
+  tr: ["Uygulama ara", "Eşleşen uygulama bulunamadı.", "Öne çıkan"],
+};
+
 function PortfolioView() {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, language } = useLanguage();
+  const [query, setQuery] = React.useState("");
   const [filter, setFilter] = React.useState<"all" | "phone" | "wearos">("all");
   const [heroIndex, setHeroIndex] = React.useState(0);
   const [isFading, setIsFading] = React.useState(false);
@@ -303,9 +320,19 @@ function PortfolioView() {
   const backAppName = t.apps[backApp.key]?.name ?? backApp.key;
   const mainAppName = t.apps[mainApp.key]?.name ?? mainApp.key;
 
-  const visibleApps = APPS_META.filter(
-    (app) => filter === "all" || app.category === filter
-  );
+  const normalizeSearch = (value: string) => value.normalize("NFKD")
+    .replace(/\p{Mark}/gu, "").toLowerCase();
+  const search = normalizeSearch(query.trim());
+  const copy = catalogCopy[language] ?? catalogCopy.en;
+  const spotlightMeta = APPS_META.find((app) => app.key === "chiliwise")!;
+  const spotlight = t.apps.chiliwise;
+  const showSpotlight = filter === "all" && !search;
+
+  const visibleApps = APPS_META.filter((meta) => {
+    if (filter !== "all" && meta.category !== filter) return false;
+    const app = t.apps[meta.key];
+    return !search || normalizeSearch(`${app.name} ${app.tag} ${app.description}`).includes(search);
+  });
   const appListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -464,11 +491,17 @@ function PortfolioView() {
           </div>
           <div>
             <p>{t.work.subtitle}</p>
-            <div className="category-filters" role="tablist" aria-label="Kategorien">
+          </div>
+        </div>
+        <div className="catalog-controls">
+          <div className="catalog-search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2"/><path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+            <input id="catalog-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy[0]} aria-label={copy[0]} />
+          </div>
+          <div className="category-filters" role="group" aria-label={t.work.filterAll}>
               <button
                 type="button"
-                role="tab"
-                aria-selected={filter === "all"}
+                aria-pressed={filter === "all"}
                 className={`filter-pill ${filter === "all" ? "active" : ""}`}
                 onClick={() => setFilter("all")}
               >
@@ -477,8 +510,7 @@ function PortfolioView() {
               </button>
               <button
                 type="button"
-                role="tab"
-                aria-selected={filter === "phone"}
+                aria-pressed={filter === "phone"}
                 className={`filter-pill ${filter === "phone" ? "active" : ""}`}
                 onClick={() => setFilter("phone")}
               >
@@ -489,20 +521,31 @@ function PortfolioView() {
               </button>
               <button
                 type="button"
-                role="tab"
-                aria-selected={filter === "wearos"}
+                aria-pressed={filter === "wearos"}
                 className={`filter-pill ${filter === "wearos" ? "active" : ""}`}
                 onClick={() => setFilter("wearos")}
               >
-                {t.work.filterWear}
+                <span className="desktop-filter-name">{t.work.filterWear}</span><span className="mobile-filter-name">Wear OS</span>
                 <span className="pill-count">
                   {APPS_META.filter((a) => a.category === "wearos").length}
                 </span>
               </button>
             </div>
-          </div>
         </div>
-        <div className="app-grid">
+        <div className="visually-hidden" role="status">{visibleApps.length} {t.work.filterAll}</div>
+        {!visibleApps.length && <p className="catalog-empty">{copy[1]}</p>}
+        {showSpotlight && (
+          <article className="mobile-spotlight">
+            <img src={mobileAppIcons.has("chiliwise") ? "/app-icons/chiliwise.webp" : spotlightMeta.image} alt="" width={64} height={64} />
+            <div>
+              <div className="spotlight-label">{copy[2]}</div>
+              <h3>{spotlight.name}</h3>
+              <p>{spotlight.description}</p>
+              <a href={spotlightMeta.url} target="_blank" rel="noreferrer" aria-label={`${spotlight.name} ${t.work.openPlayStoreAria}`}>{t.work.playStoreButton}</a>
+            </div>
+          </article>
+        )}
+        <div className={`app-grid ${showSpotlight ? "has-mobile-spotlight" : ""}`}>
           {visibleApps.map((meta, index) => {
             const app = t.apps[meta.key];
             return (
@@ -511,6 +554,7 @@ function PortfolioView() {
                   meta.tone
                 }`}
                 key={meta.key}
+                data-app={meta.key}
               >
                 {meta.url ? (
                   <a
@@ -520,11 +564,14 @@ function PortfolioView() {
                     className="app-image-wrap"
                     aria-label={`${app.name} ${t.work.openPlayStoreAria}`}
                   >
+                    <picture>
+                      {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
                     <img
                       src={meta.image}
                       alt={`${t.work.screenshotAltPrefix} ${app.name}`}
                       loading={index > 1 ? "lazy" : "eager"}
                     />
+                    </picture>
                     <span className="app-index">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -534,11 +581,14 @@ function PortfolioView() {
                   </a>
                 ) : (
                   <div className="app-image-wrap">
+                    <picture>
+                      {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
                     <img
                       src={meta.image}
                       alt={`${t.work.screenshotAltPrefix} ${app.name}`}
                       loading={index > 1 ? "lazy" : "eager"}
                     />
+                    </picture>
                     <span className="app-index">
                       {String(index + 1).padStart(2, "0")}
                     </span>
