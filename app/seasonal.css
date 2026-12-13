@@ -91,40 +91,34 @@ html[data-season] {
 [data-season="christmas"] .season-trim {
   height: 28px;
   background:
-    radial-gradient(circle at 14px 12px, #eac57c 1px, #b88e49 2px, #c28b4726 4px, transparent 7px),
-    radial-gradient(circle at 40px 7px, #f69492 1px, #bb5558 2px, transparent 3.2px),
-    radial-gradient(circle at 67px 13px, #d2e8d5 1px, #72af88 2px, #69aa8426 4px, transparent 7px);
+    radial-gradient(circle at 14px 12px, #d7bc82 1px, #a28243 2px, transparent 3.2px),
+    radial-gradient(circle at 40px 7px, #dc969e 1px, #a65c67 2px, transparent 3.2px),
+    radial-gradient(circle at 67px 13px, #a9c8b3 1px, #648d73 2px, transparent 3.2px);
   background-size: 82px 28px;
 }
 
-/* Red bulbs blink as a group, with no red halo outside the bulb. */
+/* A travelling mask lights identical-size bulb cores in place. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::before,
-  [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-repeat: repeat-x;
-    background-size: 82px 28px;
-    animation: christmas-light-blink 3.2s steps(1, end) infinite;
-  }
-
-  [data-season="christmas"] .season-trim::before {
-    background-image:
-      radial-gradient(circle at 14px 12px, #fff4d1 2px, #ffdb8bc9 3.5px, #ffc36b86 6.5px, transparent 14px),
-      radial-gradient(circle at 67px 13px, #efffea 2px, #b8f5c5c2 3.5px, #8ee9a982 6.5px, transparent 14px);
-  }
-
-  [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
-    background-image:
-      radial-gradient(circle at 40px 7px, #fff1ee 1.8px, #ff6a78 2.8px, #ff3d55 4.5px, transparent 5.2px);
-    animation-delay: -1.6s;
+  @supports (mask-image: linear-gradient(#000, transparent)) {
+    [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 14px 12px, #fff 2px, #fff0c8 3.5px, #ffd483 4.5px, transparent 5.2px),
+        radial-gradient(circle at 40px 7px, #fff 2px, #ffe2e6 3.5px, #ff96ab 4.5px, transparent 5.2px),
+        radial-gradient(circle at 67px 13px, #fff 2px, #e1f9e9 3.5px, #a0e8b8 4.5px, transparent 5.2px);
+      background-size: 82px 28px;
+      mask: linear-gradient(90deg, transparent 0 8%, #000 26% 40%, transparent 60%)
+        0 0 / 246px 100% repeat-x;
+      animation: christmas-light-chase 4.2s linear infinite;
+    }
   }
 }
 
-@keyframes christmas-light-blink {
-  0%, 100% { opacity: 0; }
-  50% { opacity: 1; }
+@keyframes christmas-light-chase {
+  from { mask-position: 0 0; }
+  to { mask-position: 246px 0; }
 }
 
 .season-particles {
