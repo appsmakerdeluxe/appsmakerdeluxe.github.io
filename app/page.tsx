@@ -18,6 +18,23 @@ const INSTAGRAM_FOLLOW_LABEL = {
   pt: "Seguir no Instagram", ru: "Подписаться в Instagram", tr: "Instagram’da takip et",
 };
 
+function jumpToContact(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (
+    event.defaultPrevented || event.button !== 0 ||
+    event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+  ) return;
+
+  const contact = document.getElementById("kontakt");
+  if (!contact) return;
+
+  event.preventDefault();
+  if (window.location.hash !== "#kontakt") {
+    window.history.pushState(null, "", "#kontakt");
+  }
+  contact.focus({ preventScroll: true });
+  contact.scrollIntoView({ behavior: "instant", block: "start" });
+}
+
 function InstagramIcon({ size }: { size: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0">
@@ -404,7 +421,7 @@ function PortfolioView() {
           <a href="#arbeiten">{t.nav.apps}</a>
           <a href="#videos">{t.nav.videos}</a>
           <a href="#studio">{t.nav.studio}</a>
-          <a href="#kontakt">{t.nav.contact}</a>
+          <a href="#kontakt" onClick={jumpToContact}>{t.nav.contact}</a>
         </nav>
         <div className="header-right-group">
           <a
@@ -875,7 +892,7 @@ function PortfolioView() {
         </div>
       </section>
 
-      <section className="section contact" id="kontakt">
+      <section className="section contact" id="kontakt" tabIndex={-1}>
         <div className="contact-intro">
           <div className="eyebrow">
             <span /> {t.contact.eyebrow}

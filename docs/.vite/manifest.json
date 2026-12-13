@@ -1,8 +1,8 @@
 {
-  "../../workspace/scratch/4b83f49969bb/studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "assets/layout-segment-context-D29ka8rf.js",
+  "../studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-zWMYJm1p.js",
     "name": "layout-segment-context",
-    "src": "../../workspace/scratch/4b83f49969bb/studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js",
+    "src": "../studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
@@ -22,7 +22,7 @@
     "name": "rolldown-runtime"
   },
   "app/page.tsx": {
-    "file": "assets/page-CD1qlV9c.js",
+    "file": "assets/page-ub1-TPxc.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -32,7 +32,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "assets/index-B5rqiGvu.js",
+    "file": "assets/index-C9mD0ORF.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -41,8 +41,8 @@
       "_framework-CXnKph_e.js"
     ],
     "dynamicImports": [
-      "../../workspace/scratch/4b83f49969bb/studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js",
       "virtual:vinext-app-browser-entry",
+      "../studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js",
       "app/page.tsx"
     ]
   }
