@@ -10,6 +10,23 @@ import SeasonalDecor from "./components/SeasonalDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AppsMakerDeluxeStudios";
+const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/appsmakerdeluxestudios/";
+const INSTAGRAM_FOLLOW_LABEL = {
+  de: "Auf Instagram folgen", en: "Follow on Instagram", fr: "Suivre sur Instagram",
+  es: "Seguir en Instagram", ar: "تابعنا على إنستغرام", fa: "ما را در اینستاگرام دنبال کنید",
+  ja: "Instagramでフォロー", zh: "在 Instagram 上关注", it: "Seguici su Instagram",
+  pt: "Seguir no Instagram", ru: "Подписаться в Instagram", tr: "Instagram’da takip et",
+};
+
+function InstagramIcon({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="shrink-0">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 
 const APPS_META = [
@@ -794,18 +811,30 @@ function PortfolioView() {
               </div>
             </div>
 
-            <div className="channel-actions">
+            <div className="channel-actions grid grid-cols-1 gap-2.5 min-[681px]:grid-cols-2">
               <a
                 href={YOUTUBE_CHANNEL_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="button youtube-primary-btn"
+                style={{ paddingInline: 9, gap: 7, textAlign: "center" }}
                 aria-label={`${t.youtube.subscribeButton}: ${t.youtube.channelTitle}`}
               >
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
                 <span>{t.youtube.subscribeButton}</span>
+                <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
+              </a>
+              <a
+                href={INSTAGRAM_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button ghost hover:bg-white/10"
+                style={{ paddingInline: 9, gap: 7, textAlign: "center", minHeight: 52 }}
+              >
+                <InstagramIcon size={20} />
+                <span>{INSTAGRAM_FOLLOW_LABEL[language]}</span>
                 <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
               </a>
             </div>
@@ -890,7 +919,7 @@ function PortfolioView() {
           </a>
           <p>{t.footer.tagline}</p>
         </div>
-        <div className="footer-links">
+        <div className="footer-links flex-wrap">
           <a href="#arbeiten">{t.nav.apps}</a>
           <a href="#videos">{t.nav.videos}</a>
           <a href="#studio">{t.nav.studio}</a>
@@ -906,6 +935,16 @@ function PortfolioView() {
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
             </svg>
             <span>{t.footer.youtube}</span>
+            <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
+          </a>
+          <a
+            href={INSTAGRAM_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-[7px] font-semibold text-[#f4a8d8] hover:text-[#ffd1ed]"
+          >
+            <InstagramIcon size={15} />
+            <span>Instagram</span>
             <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
           </a>
           <a href="#top">{t.footer.backToTop}</a>
