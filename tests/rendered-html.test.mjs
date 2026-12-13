@@ -103,6 +103,9 @@ test("renders the finished German portfolio with real app links", async () => {
     assert.ok(pageIds.has(target), `internal link target #${target} exists`);
   }
   assert.match(html, /https:\/\/www\.youtube\.com\/@AppsMakerDeluxeStudios/);
+  const header = html.match(/<header\b[^>]*class="site-header"[^>]*>([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header);
+  assert.match(header, /header-youtube-btn[\s\S]*href="https:\/\/www\.instagram\.com\/appsmakerdeluxestudios\/"[^>]*class="header-instagram-btn"[^>]*aria-label="Auf Instagram folgen"/);
   assert.match(html, /@AppsMakerDeluxeStudios/);
   assert.doesNotMatch(html, /https:\/\/appsmakerdeluxe-studios\.itch\.io/);
   assert.doesNotMatch(html, /itch\.io/i);
