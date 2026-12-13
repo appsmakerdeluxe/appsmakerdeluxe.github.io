@@ -97,7 +97,7 @@ html[data-season] {
   background-size: 82px 28px;
 }
 
-/* Alternate two sets of lit bulbs over the always-visible unlit string. */
+/* Red bulbs blink as a group, with no red halo outside the bulb. */
 @media (prefers-reduced-motion: no-preference) {
   [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::before,
   [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
@@ -105,22 +105,19 @@ html[data-season] {
     position: absolute;
     inset: 0;
     background-repeat: repeat-x;
-    background-size: 164px 28px;
+    background-size: 82px 28px;
     animation: christmas-light-blink 3.2s steps(1, end) infinite;
   }
 
   [data-season="christmas"] .season-trim::before {
     background-image:
       radial-gradient(circle at 14px 12px, #fff4d1 2px, #ffdb8bc9 3.5px, #ffc36b86 6.5px, transparent 14px),
-      radial-gradient(circle at 67px 13px, #efffea 2px, #b8f5c5c2 3.5px, #8ee9a982 6.5px, transparent 14px),
-      radial-gradient(circle at 122px 7px, #fff2f0 1px, #ff8587 2px, transparent 3.2px);
+      radial-gradient(circle at 67px 13px, #efffea 2px, #b8f5c5c2 3.5px, #8ee9a982 6.5px, transparent 14px);
   }
 
   [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
     background-image:
-      radial-gradient(circle at 40px 7px, #fff2f0 1px, #ff8587 2px, transparent 3.2px),
-      radial-gradient(circle at 96px 12px, #fff4d1 2px, #ffdb8bc9 3.5px, #ffc36b86 6.5px, transparent 14px),
-      radial-gradient(circle at 149px 13px, #efffea 2px, #b8f5c5c2 3.5px, #8ee9a982 6.5px, transparent 14px);
+      radial-gradient(circle at 40px 7px, #fff1ee 1.8px, #ff6a78 2.8px, #ff3d55 4.5px, transparent 5.2px);
     animation-delay: -1.6s;
   }
 }
