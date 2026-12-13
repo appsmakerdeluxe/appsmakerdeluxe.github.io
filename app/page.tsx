@@ -18,21 +18,22 @@ const INSTAGRAM_FOLLOW_LABEL = {
   pt: "Seguir no Instagram", ru: "Подписаться в Instagram", tr: "Instagram’da takip et",
 };
 
-function jumpToContact(event: React.MouseEvent<HTMLAnchorElement>) {
+function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   if (
     event.defaultPrevented || event.button !== 0 ||
     event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
   ) return;
 
-  const contact = document.getElementById("kontakt");
-  if (!contact) return;
+  const hash = event.currentTarget.hash;
+  const section = document.getElementById(hash.slice(1));
+  if (!section) return;
 
   event.preventDefault();
-  if (window.location.hash !== "#kontakt") {
-    window.history.pushState(null, "", "#kontakt");
+  if (window.location.hash !== hash) {
+    window.history.pushState(null, "", hash);
   }
-  contact.focus({ preventScroll: true });
-  contact.scrollIntoView({ behavior: "instant", block: "start" });
+  section.focus({ preventScroll: true });
+  section.scrollIntoView({ behavior: "instant", block: "start" });
 }
 
 function InstagramIcon({ size }: { size: number }) {
@@ -418,10 +419,10 @@ function PortfolioView() {
           />
         </a>
         <nav className="desktop-nav" aria-label="Seitennavigation">
-          <a href="#arbeiten">{t.nav.apps}</a>
-          <a href="#videos">{t.nav.videos}</a>
-          <a href="#studio">{t.nav.studio}</a>
-          <a href="#kontakt" onClick={jumpToContact}>{t.nav.contact}</a>
+          <a href="#arbeiten" onClick={jumpToSection}>{t.nav.apps}</a>
+          <a href="#videos" onClick={jumpToSection}>{t.nav.videos}</a>
+          <a href="#studio" onClick={jumpToSection}>{t.nav.studio}</a>
+          <a href="#kontakt" onClick={jumpToSection}>{t.nav.contact}</a>
         </nav>
         <div className="header-right-group">
           <a
@@ -447,7 +448,7 @@ function PortfolioView() {
             <InstagramIcon size={20} />
           </a>
           <LanguageSelector />
-          <a className="header-cta" href="#arbeiten">
+          <a className="header-cta" href="#arbeiten" onClick={jumpToSection}>
             {t.nav.discoverCta} <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -536,7 +537,7 @@ function PortfolioView() {
         </div>
       </section>
 
-      <section className="section work" id="arbeiten">
+      <section className="section work" id="arbeiten" tabIndex={-1}>
         <div className="section-head reveal">
           <div>
             <div className="eyebrow">
@@ -688,7 +689,7 @@ function PortfolioView() {
         )}
       </dialog>
 
-      <section className="section youtube-section" id="videos">
+      <section className="section youtube-section" id="videos" tabIndex={-1}>
         <div className="section-head reveal">
           <div>
             <div className="eyebrow">
@@ -851,7 +852,7 @@ function PortfolioView() {
         </div>
       </section>
 
-      <section className="statement" id="studio">
+      <section className="statement" id="studio" tabIndex={-1}>
         <div className="statement-grid">
           <div className="statement-brand-col">
             <div className="eyebrow">

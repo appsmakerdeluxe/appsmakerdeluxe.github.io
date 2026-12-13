@@ -1,6 +1,6 @@
 {
   "../studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "assets/layout-segment-context-zWMYJm1p.js",
+    "file": "assets/layout-segment-context-nExvwIuA.js",
     "name": "layout-segment-context",
     "src": "../studio-mobile/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -22,7 +22,7 @@
     "name": "rolldown-runtime"
   },
   "app/page.tsx": {
-    "file": "assets/page-ub1-TPxc.js",
+    "file": "assets/page-DBVhRYxc.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -32,7 +32,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "assets/index-C9mD0ORF.js",
+    "file": "assets/index-BpcAoM-o.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
