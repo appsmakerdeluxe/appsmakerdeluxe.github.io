@@ -97,7 +97,7 @@ html[data-season] {
   background-size: 82px 28px;
 }
 
-/* Let the pale halos breathe; only the red bulb itself brightens. */
+/* Alternate two sets of lit bulbs over the always-visible unlit string. */
 @media (prefers-reduced-motion: no-preference) {
   [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::before,
   [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
@@ -106,7 +106,7 @@ html[data-season] {
     inset: 0;
     background-repeat: repeat-x;
     background-size: 164px 28px;
-    animation: christmas-light-glow 4.8s ease-in-out infinite;
+    animation: christmas-light-blink 3.2s steps(1, end) infinite;
   }
 
   [data-season="christmas"] .season-trim::before {
@@ -121,12 +121,12 @@ html[data-season] {
       radial-gradient(circle at 40px 7px, #fff2f0 1px, #ff8587 2px, transparent 3.2px),
       radial-gradient(circle at 96px 12px, #fff4d1 2px, #ffdb8bc9 3.5px, #ffc36b86 6.5px, transparent 14px),
       radial-gradient(circle at 149px 13px, #efffea 2px, #b8f5c5c2 3.5px, #8ee9a982 6.5px, transparent 14px);
-    animation-delay: -2.4s;
+    animation-delay: -1.6s;
   }
 }
 
-@keyframes christmas-light-glow {
-  0%, 100% { opacity: .08; }
+@keyframes christmas-light-blink {
+  0%, 100% { opacity: 0; }
   50% { opacity: 1; }
 }
 
