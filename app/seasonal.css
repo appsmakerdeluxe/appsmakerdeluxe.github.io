@@ -96,6 +96,40 @@ html[data-season] {
   background-size: 82px 23px;
 }
 
+
+/* Keep the original colored bulbs visible; fade only their halos. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::before,
+  [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat-x;
+    background-size: 164px 23px;
+    animation: christmas-light-glow 5.6s ease-in-out infinite;
+  }
+
+  [data-season="christmas"] .season-trim::before {
+    background-image:
+      radial-gradient(circle at 14px 12px, #ffd78eb0 1px, #ffc2654a 5px, transparent 12px),
+      radial-gradient(circle at 67px 13px, #c0ffd2a0 1px, #8ee9a947 5px, transparent 11px),
+      radial-gradient(circle at 122px 7px, #ffaeaaa0 1px, #fd747347 5px, transparent 10px);
+  }
+
+  [data-season="christmas"] .hero:has(.season-toggle[aria-pressed="true"]) .season-trim::after {
+    background-image:
+      radial-gradient(circle at 40px 7px, #ffaeaaa0 1px, #fd747347 5px, transparent 10px),
+      radial-gradient(circle at 96px 12px, #ffd78eb0 1px, #ffc2654a 5px, transparent 12px),
+      radial-gradient(circle at 149px 13px, #c0ffd2a0 1px, #8ee9a947 5px, transparent 11px);
+    animation-delay: -2.8s;
+  }
+}
+
+@keyframes christmas-light-glow {
+  0%, 100% { opacity: .14; }
+  50% { opacity: .78; }
+}
+
 .season-particles {
   position: absolute;
   inset: 0;
