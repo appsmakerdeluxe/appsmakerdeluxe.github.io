@@ -283,7 +283,9 @@ test("links every catalog card to the app dialog and keeps its store CTA", async
   for (const { code } of SUPPORTED_LANGUAGES) assert.equal(detailCopy[code].length, 3);
   const html = await (await render()).text();
   assert.equal((html.match(/data-app="/g) ?? []).length, 35);
-  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 36);
+  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 35);
+  assert.equal((html.match(/data-app="chiliwise"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /class="mobile-spotlight"|has-mobile-spotlight/);
   assert.match(html, /<dialog[^>]+aria-labelledby="app-detail-title"/);
   assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 35);
 });

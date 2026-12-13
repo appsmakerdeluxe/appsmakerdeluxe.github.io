@@ -291,19 +291,19 @@ const otherHeroApps = APPS_META.filter(
 export const HERO_APPS = [initialBackApp, initialMainApp, ...otherHeroApps];
 
 const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "paginotetrial", "pdfpouch", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
-const catalogCopy: Record<string, readonly [string, string, string]> = {
-  de: ["Apps suchen", "Keine passenden Apps gefunden.", "Im Fokus"],
-  en: ["Search apps", "No matching apps found.", "Featured"],
-  fr: ["Rechercher des apps", "Aucune app trouvée.", "À découvrir"],
-  es: ["Buscar apps", "No hay apps que coincidan.", "Destacada"],
-  it: ["Cerca app", "Nessuna app trovata.", "In evidenza"],
-  pt: ["Pesquisar apps", "Nenhum app encontrado.", "Em destaque"],
-  ar: ["البحث عن تطبيقات", "لم يتم العثور على تطبيقات.", "تطبيق مميز"],
-  fa: ["جستجوی برنامه‌ها", "برنامه‌ای پیدا نشد.", "برگزیده"],
-  ja: ["アプリを検索", "該当するアプリはありません。", "注目のアプリ"],
-  zh: ["搜索应用", "未找到匹配的应用。", "精选"],
-  ru: ["Поиск приложений", "Ничего не найдено.", "Рекомендуем"],
-  tr: ["Uygulama ara", "Eşleşen uygulama bulunamadı.", "Öne çıkan"],
+const catalogCopy: Record<string, readonly [string, string]> = {
+  de: ["Apps suchen", "Keine passenden Apps gefunden."],
+  en: ["Search apps", "No matching apps found."],
+  fr: ["Rechercher des apps", "Aucune app trouvée."],
+  es: ["Buscar apps", "No hay apps que coincidan."],
+  it: ["Cerca app", "Nessuna app trovata."],
+  pt: ["Pesquisar apps", "Nenhum app encontrado."],
+  ar: ["البحث عن تطبيقات", "لم يتم العثور على تطبيقات."],
+  fa: ["جستجوی برنامه‌ها", "برنامه‌ای پیدا نشد."],
+  ja: ["アプリを検索", "該当するアプリはありません。"],
+  zh: ["搜索应用", "未找到匹配的应用。"],
+  ru: ["Поиск приложений", "Ничего не найдено."],
+  tr: ["Uygulama ara", "Eşleşen uygulama bulunamadı."],
 };
 
 function PortfolioView() {
@@ -359,9 +359,6 @@ function PortfolioView() {
     .replace(/\p{Mark}/gu, "").toLowerCase();
   const search = normalizeSearch(query.trim());
   const copy = catalogCopy[language] ?? catalogCopy.en;
-  const spotlightMeta = APPS_META.find((app) => app.key === "chiliwise")!;
-  const spotlight = t.apps.chiliwise;
-  const showSpotlight = filter === "all" && !search;
 
   const visibleApps = APPS_META.filter((meta) => {
     if (filter !== "all" && meta.category !== filter) return false;
@@ -569,22 +566,7 @@ function PortfolioView() {
         </div>
         <div className="visually-hidden" role="status">{visibleApps.length} {t.work.filterAll}</div>
         {!visibleApps.length && <p className="catalog-empty">{copy[1]}</p>}
-        {showSpotlight && (
-          <article className="mobile-spotlight">
-            <img src={mobileAppIcons.has("chiliwise") ? "/app-icons/chiliwise.webp" : spotlightMeta.image} alt="" width={64} height={64} />
-            <div>
-              <div className="spotlight-label">{copy[2]}</div>
-              <h3>{spotlight.name}</h3>
-              <p>{spotlight.description}</p>
-              <a href={spotlightMeta.url} target="_blank" rel="noreferrer" aria-label={`${spotlight.name} ${t.work.openPlayStoreAria}`}>{t.work.playStoreButton}</a>
-            </div>
-            <button type="button" className="app-open-details" onClick={() => openDetails(spotlightMeta.key)}
-              aria-label={`${spotlight.name}: ${labels[0]}`} aria-haspopup="dialog">
-              {labels[0]} <span aria-hidden="true">{isRtl ? "←" : "→"}</span>
-            </button>
-          </article>
-        )}
-        <div className={`app-grid ${showSpotlight ? "has-mobile-spotlight" : ""}`}>
+        <div className="app-grid">
           {visibleApps.map((meta, index) => {
             const app = t.apps[meta.key];
             return (
