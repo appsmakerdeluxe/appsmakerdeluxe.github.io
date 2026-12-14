@@ -66,16 +66,16 @@ function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   if (!section) return;
 
   event.preventDefault();
-  const isAnimatedJump = event.currentTarget.closest(".hero-actions, .site-header .brand") !== null;
-  // An animated jump should not start browser fragment navigation.
-  if (!isAnimatedJump && window.location.hash !== hash) {
-    window.history.pushState(null, "", hash);
+  cancelHeroScroll();
+  const isSkipLink = event.currentTarget.classList.contains("skip-link");
+  if (isSkipLink || event.detail === 0) section.focus({ preventScroll: true });
+
+  // Prevent native fragment navigation from moving the page again after the jump.
+  if (!isSkipLink && (hash === "#top" || event.currentTarget.closest(".hero-actions"))) {
+    animateHeroScroll(section);
+  } else {
+    section.scrollIntoView({ behavior: "instant", block: "start" });
   }
-  if (!isAnimatedJump || event.detail === 0) {
-    section.focus({ preventScroll: true });
-  }
-  if (isAnimatedJump) animateHeroScroll(section);
-  else section.scrollIntoView({ behavior: "instant", block: "start" });
 }
 
 function InstagramIcon({ size }: { size: number }) {
@@ -443,7 +443,7 @@ function PortfolioView() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appListSchema) }}
       />
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={jumpToSection}>
         {t.nav.skipLink}
       </a>
       <header className="site-header" aria-label="Hauptnavigation">
@@ -497,14 +497,14 @@ function PortfolioView() {
         </div>
       </header>
 
-      <section className="hero" id="top">
+      <section className="hero" id="top" tabIndex={-1}>
         <SeasonalDecor />
         <div className="hero-glow glow-one" aria-hidden="true" />
         <div className="hero-glow glow-two" aria-hidden="true" />
         <div className="eyebrow">
           <span /> {t.hero.eyebrow}
         </div>
-        <div className="hero-grid" id="main-content">
+        <div className="hero-grid" id="main-content" tabIndex={-1}>
           <div className="hero-copy">
             <h1>
               {t.hero.titleLine1}
@@ -959,7 +959,7 @@ function PortfolioView() {
         <div className="footer-brand-col">
           <a
             className="brand footer-brand"
-            href="#top"
+            href="#top" onClick={jumpToSection}
             aria-label="AppsMakerDeluxe Studios – Startseite"
           >
             <img
@@ -973,10 +973,10 @@ function PortfolioView() {
           <p>{t.footer.tagline}</p>
         </div>
         <div className="footer-links flex-wrap">
-          <a href="#arbeiten">{t.nav.apps}</a>
-          <a href="#videos">{t.nav.videos}</a>
-          <a href="#studio">{t.nav.studio}</a>
-          <a href="#kontakt">{t.nav.contact}</a>
+          <a href="#arbeiten" onClick={jumpToSection}>{t.nav.apps}</a>
+          <a href="#videos" onClick={jumpToSection}>{t.nav.videos}</a>
+          <a href="#studio" onClick={jumpToSection}>{t.nav.studio}</a>
+          <a href="#kontakt" onClick={jumpToSection}>{t.nav.contact}</a>
           <a
             href={YOUTUBE_CHANNEL_URL}
             target="_blank"
@@ -1000,7 +1000,7 @@ function PortfolioView() {
             <span>Instagram</span>
             <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
           </a>
-          <a href="#top">{t.footer.backToTop}</a>
+          <a href="#top" onClick={jumpToSection}>{t.footer.backToTop}</a>
         </div>
         <small>
           © {new Date().getFullYear()} {t.footer.copyright}
