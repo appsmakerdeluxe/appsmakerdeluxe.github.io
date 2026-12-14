@@ -18,6 +18,43 @@ const INSTAGRAM_FOLLOW_LABEL = {
   pt: "Seguir no Instagram", ru: "Подписаться в Instagram", tr: "Instagram’da takip et",
 };
 
+let cancelHeroScroll = () => {};
+
+function animateHeroScroll(section: HTMLElement) {
+  cancelHeroScroll();
+  const root = document.scrollingElement ?? document.documentElement;
+  const start = window.scrollY;
+  const target = Math.max(0, Math.min(root.scrollHeight - root.clientHeight, start + section.getBoundingClientRect().top));
+  const distance = target - start;
+  if (Math.abs(distance) < 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    section.scrollIntoView({ behavior: "instant", block: "start" });
+    return;
+  }
+
+  const duration = Math.min(440, Math.max(280, Math.abs(distance) / 8));
+  const inputs = ["pointerdown", "touchstart", "touchmove", "wheel", "keydown", "pagehide"];
+  const started = performance.now();
+  let frame = 0;
+  let active = true;
+  const stop = () => {
+    active = false;
+    window.cancelAnimationFrame(frame);
+    for (const input of inputs) window.removeEventListener(input, stop, true);
+    if (cancelHeroScroll === stop) cancelHeroScroll = () => {};
+  };
+  const step = (now: number) => {
+    if (!active) return;
+    const t = Math.max(0, Math.min(1, (now - started) / duration));
+    const eased = 1 - (1 - t) ** 3;
+    window.scrollTo({ top: start + distance * eased, behavior: "instant" });
+    if (t < 1) frame = window.requestAnimationFrame(step);
+    else stop();
+  };
+  cancelHeroScroll = stop;
+  for (const input of inputs) window.addEventListener(input, stop, { capture: true, passive: true });
+  frame = window.requestAnimationFrame(step);
+}
+
 function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   if (
     event.defaultPrevented || event.button !== 0 ||
@@ -37,7 +74,8 @@ function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   if (!isHeroLink || event.detail === 0) {
     section.focus({ preventScroll: true });
   }
-  section.scrollIntoView({ behavior: "instant", block: "start" });
+  if (isHeroLink) animateHeroScroll(section);
+  else section.scrollIntoView({ behavior: "instant", block: "start" });
 }
 
 function InstagramIcon({ size }: { size: number }) {
