@@ -66,15 +66,15 @@ function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   if (!section) return;
 
   event.preventDefault();
-  const isHeroLink = event.currentTarget.closest(".hero-actions") !== null;
-  // A touch on the hero should scroll once, not start fragment navigation.
-  if (!isHeroLink && window.location.hash !== hash) {
+  const isAnimatedJump = event.currentTarget.closest(".hero-actions, .site-header .brand") !== null;
+  // An animated jump should not start browser fragment navigation.
+  if (!isAnimatedJump && window.location.hash !== hash) {
     window.history.pushState(null, "", hash);
   }
-  if (!isHeroLink || event.detail === 0) {
+  if (!isAnimatedJump || event.detail === 0) {
     section.focus({ preventScroll: true });
   }
-  if (isHeroLink) animateHeroScroll(section);
+  if (isAnimatedJump) animateHeroScroll(section);
   else section.scrollIntoView({ behavior: "instant", block: "start" });
 }
 
@@ -450,6 +450,7 @@ function PortfolioView() {
         <a
           className="brand"
           href="#top"
+          onClick={jumpToSection}
           aria-label="AppsMakerDeluxe Studios – Startseite"
         >
           <img
