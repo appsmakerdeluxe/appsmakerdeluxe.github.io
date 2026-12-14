@@ -29,10 +29,14 @@ function jumpToSection(event: React.MouseEvent<HTMLAnchorElement>) {
   if (!section) return;
 
   event.preventDefault();
-  if (window.location.hash !== hash) {
+  const isHeroLink = event.currentTarget.closest(".hero-actions") !== null;
+  // A touch on the hero should scroll once, not start fragment navigation.
+  if (!isHeroLink && window.location.hash !== hash) {
     window.history.pushState(null, "", hash);
   }
-  section.focus({ preventScroll: true });
+  if (!isHeroLink || event.detail === 0) {
+    section.focus({ preventScroll: true });
+  }
   section.scrollIntoView({ behavior: "instant", block: "start" });
 }
 
@@ -470,10 +474,10 @@ function PortfolioView() {
             </h1>
             <p className="hero-lead">{t.hero.lead}</p>
             <div className="hero-actions">
-              <a className="button primary" href="#arbeiten">
+              <a className="button primary" href="#arbeiten" onClick={jumpToSection}>
                 {t.hero.exploreApps} <span aria-hidden="true">↓</span>
               </a>
-              <a className="button ghost" href="#kontakt">
+              <a className="button ghost" href="#kontakt" onClick={jumpToSection}>
                 {t.hero.contactUs} <span aria-hidden="true">↓</span>
               </a>
             </div>
