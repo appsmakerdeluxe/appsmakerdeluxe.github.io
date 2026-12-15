@@ -18,6 +18,14 @@ const INSTAGRAM_FOLLOW_LABEL = {
   pt: "Seguir no Instagram", ru: "Подписаться в Instagram", tr: "Instagram’da takip et",
 };
 
+const TIKTOK_PROFILE_URL = "https://www.tiktok.com/@appsmakerdeluxe";
+const TIKTOK_FOLLOW_LABEL = {
+  de: "App-Clips auf TikTok", en: "App clips on TikTok", fr: "Clips d’apps sur TikTok",
+  es: "Clips de apps en TikTok", ar: "مقاطع التطبيقات على تيك توك", fa: "ویدیوهای برنامه‌ها در تیک‌تاک",
+  ja: "TikTokでアプリ動画を見る", zh: "在 TikTok 上观看应用短片", it: "Clip delle app su TikTok",
+  pt: "Clipes de apps no TikTok", ru: "Ролики о приложениях в TikTok", tr: "TikTok’ta uygulama videoları",
+};
+
 let cancelHeroScroll = () => {};
 
 function animateHeroScroll(section: HTMLElement) {
@@ -88,6 +96,14 @@ function InstagramIcon({ size }: { size: number }) {
   );
 }
 
+
+function TikTokIcon({ size }: { size: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" className="shrink-0">
+      <path d="M16.5 2h-3.3v13.6a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .9.1V9.6a6.1 6.1 0 1 0 5.2 6V8.4a7.6 7.6 0 0 0 4.5 1.5V6.6A4.6 4.6 0 0 1 16.5 2Z" />
+    </svg>
+  );
+}
 
 const APPS_META = [
   {
@@ -490,6 +506,16 @@ function PortfolioView() {
           >
             <InstagramIcon size={20} />
           </a>
+          <a
+            href={TIKTOK_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="header-tiktok-btn"
+            aria-label={TIKTOK_FOLLOW_LABEL[language]}
+            title={TIKTOK_FOLLOW_LABEL[language]}
+          >
+            <TikTokIcon size={20} />
+          </a>
           <LanguageSelector />
           <a className="header-cta" href="#arbeiten" onClick={jumpToSection}>
             {t.nav.discoverCta} <span aria-hidden="true">↓</span>
@@ -890,6 +916,17 @@ function PortfolioView() {
                 <span>{INSTAGRAM_FOLLOW_LABEL[language]}</span>
                 <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
               </a>
+              <a
+                href={TIKTOK_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button ghost hover:bg-white/10 min-[681px]:col-span-2"
+                style={{ paddingInline: 9, gap: 7, textAlign: "center", minHeight: 52 }}
+              >
+                <TikTokIcon size={20} />
+                <span>{TIKTOK_FOLLOW_LABEL[language]}</span>
+                <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
+              </a>
             </div>
           </div>
         </div>
@@ -998,6 +1035,16 @@ function PortfolioView() {
           >
             <InstagramIcon size={15} />
             <span>Instagram</span>
+            <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
+          </a>
+          <a
+            href={TIKTOK_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-[7px] font-semibold text-[#a2f6ec] hover:text-[#d1fff9]"
+          >
+            <TikTokIcon size={15} />
+            <span>TikTok</span>
             <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
           </a>
           <a href="#top" onClick={jumpToSection}>{t.footer.backToTop}</a>

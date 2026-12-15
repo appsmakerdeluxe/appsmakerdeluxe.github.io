@@ -31,7 +31,9 @@ button, input, textarea, select { font: inherit; }
 .header-right-group { display: flex; align-items: center; gap: 14px; }
 .header-cta { border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; padding: 12px 18px; font-size: 13px; transition: .25s; }
 .header-cta:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 180, 255, .25); }
-.header-youtube-btn, .header-instagram-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .15); color: #ff334b; transition: all .25s ease; backdrop-filter: blur(12px); outline: none; flex: 0 0 40px; }
+.header-youtube-btn, .header-instagram-btn, .header-tiktok-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .15); color: #ff334b; transition: all .25s ease; backdrop-filter: blur(12px); outline: none; flex: 0 0 40px; }
+.header-tiktok-btn { color: #a2f6ec; }
+.header-tiktok-btn:hover, .header-tiktok-btn:focus-visible { border-color: #69e6d9; background: rgba(105, 230, 217, .14); color: #fff; transform: translateY(-2px); box-shadow: 0 0 20px rgba(105, 230, 217, .22); }
 .header-instagram-btn { color: #ff83bf; }
 .header-instagram-btn:hover, .header-instagram-btn:focus-visible { border-color: #ff83bf; background: rgba(235, 70, 141, .18); color: #fff; transform: translateY(-2px); box-shadow: 0 0 20px rgba(235, 70, 141, .3); }
 .header-youtube-btn:hover, .header-youtube-btn:focus-visible { border-color: #ff0033; background: rgba(255, 0, 51, .15); color: #ffffff; transform: translateY(-2px); box-shadow: 0 0 20px rgba(255, 0, 51, .35); }

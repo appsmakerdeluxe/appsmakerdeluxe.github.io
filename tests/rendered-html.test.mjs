@@ -110,6 +110,11 @@ test("renders the finished German portfolio with real app links", async () => {
     assert.match(html, new RegExp(`<section[^>]*id="${id}"[^>]*tabindex="-1"`, "i"));
   }
   assert.match(header, /header-youtube-btn[\s\S]*href="https:\/\/www\.instagram\.com\/appsmakerdeluxestudios\/"[^>]*class="header-instagram-btn"[^>]*aria-label="Auf Instagram folgen"/);
+  const tiktok = "https://www.tiktok.com/@appsmakerdeluxe";
+  assert.match(header, /header-instagram-btn[\s\S]*class="header-tiktok-btn"[^>]*aria-label="App-Clips auf TikTok"/);
+  assert.equal((html.match(/href="https:\/\/www\.tiktok\.com\/@appsmakerdeluxe"/g) ?? []).length, 3);
+  assert.ok(header.includes(`href="${tiktok}"`));
+  assert.ok(html.includes(">App-Clips auf TikTok</span>"));
   assert.match(html, /@AppsMakerDeluxeStudios/);
   assert.doesNotMatch(html, /https:\/\/appsmakerdeluxe-studios\.itch\.io/);
   assert.doesNotMatch(html, /itch\.io/i);
