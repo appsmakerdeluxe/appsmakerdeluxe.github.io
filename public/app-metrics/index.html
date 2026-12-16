@@ -403,6 +403,7 @@
     <nav class="tabs" role="tablist">
       <button id="tabMetricsBtn" class="tab-btn active" type="button" role="tab" aria-selected="true">📊 Metriken</button>
       <button id="tabPlayCheckBtn" class="tab-btn" type="button" role="tab" aria-selected="false">🛡️ Play-Check</button>
+      <button id="tabReviewsBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="reviewsSection">⭐ Rezensionen</button>
     </nav>
 
     <div id="metricsSection">
@@ -490,6 +491,20 @@
           <tbody id="playCheckBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <section id="reviewsSection" role="tabpanel" aria-labelledby="tabReviewsBtn" hidden>
+      <div class="playcheck-bar">
+        <div><h2 style="margin:0 0 6px">Google-Play-Rezensionen</h2><p id="reviewsStatus" role="status" style="margin:0;color:var(--muted)">Noch kein Bericht geladen.</p></div>
+        <button id="reviewsRefresh" class="btn-primary" type="button">↻ Rezensionen abrufen</button>
+      </div>
+      <div id="reviewsOverview" class="playcheck-bar" style="gap:12px;flex-wrap:wrap" hidden></div>
+      <details style="margin:10px 0 14px"><summary>Welche Daten werden gezählt?</summary><p>Nur Rezensionen mit Text, nicht reine Sterne. Die Themen werden anhand von Stichwörtern in deutschen und englischen Texten erkannt. Eine Rezension kann mehrere Themen enthalten.</p></details>
+      <div class="playcheck-bar" style="gap:12px;flex-wrap:wrap">
+        <label>App suchen <input id="reviewsFilter" class="search-input" type="search" placeholder="Name oder Paketname"></label>
+        <label><input id="reviewsIssues" type="checkbox"> Nur Apps mit 1–2 Sternen</label>
+      </div>
+      <div id="reviewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px"></div>
     </section>
   </div>
 
@@ -859,6 +874,7 @@
     }
 
     function lockDashboard(msg) {
+      resetReviewView();
       googleIdToken = "";
       sessionStorage.removeItem(TOKEN_STORAGE_KEY);
       document.getElementById("dashboardContent").style.display = "none";
@@ -1083,20 +1099,118 @@
       } catch {}
     }
 
-    document.getElementById("tabMetricsBtn").addEventListener("click", () => {
-      document.getElementById("tabMetricsBtn").classList.add("active");
-      document.getElementById("tabPlayCheckBtn").classList.remove("active");
-      document.getElementById("metricsSection").style.display = "block";
-      document.getElementById("playCheckSection").style.display = "none";
-    });
 
-    document.getElementById("tabPlayCheckBtn").addEventListener("click", () => {
-      document.getElementById("tabPlayCheckBtn").classList.add("active");
-      document.getElementById("tabMetricsBtn").classList.remove("active");
-      document.getElementById("metricsSection").style.display = "none";
-      document.getElementById("playCheckSection").style.display = "block";
-      loadSavedPlayCheckOnly();
+    const rev = Object.fromEntries(["Section","Status","Overview","Refresh","Filter","Issues","List"].map(x=>[x,document.getElementById("reviews"+x)]));
+    const reviewTabs = {metrics:[document.getElementById("tabMetricsBtn"),document.getElementById("metricsSection")],play:[document.getElementById("tabPlayCheckBtn"),document.getElementById("playCheckSection")],reviews:[document.getElementById("tabReviewsBtn"),rev.Section]};
+    let summaries=null, revSeq=0, revBusy=false;
+    const revNum = new Intl.NumberFormat("de-DE",{maximumFractionDigits:1});
+    const revDate = new Intl.DateTimeFormat("de-DE",{dateStyle:"medium",timeZone:"Europe/Berlin"});
+    const reportDate = value=>value && Number.isFinite(Date.parse(value)) ? revDate.format(new Date(value)) : "";
+    const countStar = (app,n)=>Number(app.stars?.[n] || 0);
+    const low = a=>countStar(a,1)+countStar(a,2);
+    function reviewText(parent,tag,value) {const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;}
+    function showThemes(parent,themes) {
+      for (const [kind,label] of [["praise","Lob"],["issue","Kritik"]]) {
+        const top=themes.filter(t=>t.kind===kind).slice(0,3);
+        if(top.length) reviewText(parent,"p",label+": "+top.map(t=>t.label+" ("+revNum.format(t.count)+")").join(" · "));
+      }
+    }
+    function renderReviews(){
+      rev.List.replaceChildren();rev.Overview.replaceChildren();rev.Overview.hidden=!summaries;
+      if(!summaries) return;
+      const all=summaries.apps;
+      const withData=all.filter(a=>Number.isInteger(a.count));
+      const total=withData.reduce((sum,a)=>sum+a.count,0);
+      const points=withData.reduce((sum,a)=>sum+[1,2,3,4,5].reduce((z,n)=>z+n*countStar(a,n),0),0);
+      const lows=withData.reduce((sum,a)=>sum+low(a),0);
+      const groups=new Map();
+      for(const a of withData)for(const t of a.themes??[]){const k=t.kind+":"+t.label;const old=groups.get(k);groups.set(k,{...t,count:(old?.count??0)+t.count});}
+      reviewText(rev.Overview,"strong",revNum.format(total)+" Textrezensionen · "+(total?"Ø "+revNum.format(points/total)+" / 5 · ":"")+revNum.format(lows)+" mit 1–2 Sternen");
+      showThemes(rev.Overview,[...groups.values()].sort((a,b)=>b.count-a.count));
+      const q=rev.Filter.value.trim().toLocaleLowerCase("de");
+      const apps=all.filter(a=>(!q||(a.name+" "+a.packageName).toLocaleLowerCase("de").includes(q))&&(!rev.Issues.checked||low(a)>0))
+        .sort((a,b)=>low(b)-low(a)||(b.count??-1)-(a.count??-1)||a.name.localeCompare(b.name,"de"));
+      if(!apps.length){reviewText(rev.List,"p","Keine Apps passen zum Filter.");return;}
+      for(const a of apps){
+        const card=document.createElement("article");
+        card.style.cssText="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;min-width:0;overflow-wrap:anywhere";
+        reviewText(card,"h3",a.name).style.margin="0 0 8px";
+        if(a.count==null) reviewText(card,"p","Keine Daten verfügbar.");
+        else{
+          if(a.count){
+            reviewText(card,"strong",revNum.format(a.count)+" Textrezensionen · Ø "+revNum.format(a.average)+" / 5");
+            reviewText(card,"p",[5,4,3,2,1].map(n=>n+"★ "+revNum.format(countStar(a,n))).join(" · "));
+            showThemes(card,a.themes??[]);
+          }else reviewText(card,"p","Keine Textrezensionen im erfassten Zeitraum.");
+          const dates=[reportDate(a.from),reportDate(a.to)].filter(Boolean);
+          const source=a.scope==="archive"?"Play-Archiv":"Jüngste Rezensionen";
+          reviewText(card,"p",source+(dates.length?" · "+[...new Set(dates)].join(" bis "):"")+(a.status==="partial"?" · unvollständig":""));
+        }
+        const link=reviewText(card,"a","Im Play Store ansehen");
+        link.href="https://play.google.com/store/apps/details?id="+encodeURIComponent(a.packageName);link.target="_blank";link.rel="noopener noreferrer";
+        rev.List.append(card);
+      }
+    }
+    async function loadReviewSummaries(){
+      const token=googleIdToken;
+      if(!token||revBusy)return;
+      const seq=++revSeq;revBusy=true;rev.Refresh.disabled=true;
+      const out=[];
+      try{
+        for(let i=0;i<APPS.length;i+=8){
+          if(seq!==revSeq||token!==googleIdToken)return;
+          rev.Status.textContent="Lade Apps "+(i+1)+"–"+Math.min(i+8,APPS.length)+" von "+APPS.length+" …";
+          const batch=APPS.slice(i,i+8), url=new URL("/reviews-summary",WORKER_URL);
+          url.searchParams.set("packages",batch.map(a=>a.pkg).join(","));
+          let data=null;
+          try{
+            const res=await fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+            if(res.ok) data=await res.json();
+          }catch{}
+          const byPkg=new Map((Array.isArray(data?.apps)?data.apps:[]).map(a=>[a.packageName,a]));
+          for(const a of batch){
+            const entry=byPkg.get(a.pkg);const stale=summaries?.apps.find(x=>x.packageName===a.pkg&&x.count!=null);
+            const row=entry?.count!=null?entry:stale?{...stale,status:"partial"}:entry;
+            out.push({...row,name:a.name,packageName:a.pkg,count:row?.count??null});
+          }
+        }
+        if(seq!==revSeq||token!==googleIdToken)return;
+        if(!out.some(x=>x.count!=null)){
+          rev.Status.textContent="Rezensionsdaten derzeit nicht verfügbar. Bitte später erneut versuchen.";
+          return;
+        }
+        summaries={apps:out};
+        const checked=out.filter(x=>x.count!=null);
+        const archived=checked.filter(x=>x.historyComplete&&x.status==="ok").length;
+        rev.Status.textContent=checked.length+" von "+APPS.length+" Apps mit Daten · "+archived+" mit vollständig geladenem Play-Archiv"+(out.some(x=>x.status==="partial"||x.count==null)?" · Teilweise unvollständig":"");
+        rev.Refresh.textContent="↻ Aktualisieren";
+        renderReviews();
+      }finally{if(seq===revSeq){revBusy=false;rev.Refresh.disabled=false;}}
+    }
+    function reviewSelectTab(key){
+      Object.entries(reviewTabs).forEach(([name,[tab,panel]])=>{
+        const current=name===key;tab.classList.toggle("active",current);tab.setAttribute("aria-selected",String(current));tab.tabIndex=current?0:-1;panel.hidden=!current;panel.style.display=current?"block":"none";
+      });
+      if(key==="play") loadSavedPlayCheckOnly();
+    }
+    function resetReviewView(){
+      revSeq++;revBusy=false;summaries=null;rev.Status.textContent="Noch kein Bericht geladen.";
+      rev.Refresh.disabled=false;rev.Refresh.textContent="↻ Rezensionen abrufen";rev.Filter.value="";rev.Issues.checked=false;
+      renderReviews();reviewSelectTab("metrics");
+    }
+    const revKeys=Object.keys(reviewTabs);
+    revKeys.forEach((key,i)=>{
+      const tab=reviewTabs[key][0];tab.tabIndex=i? -1:0;
+      tab.addEventListener("click",()=>reviewSelectTab(key));
+      tab.addEventListener("keydown",event=>{
+        const n=event.key==="Home"?0:event.key==="End"?2:event.key==="ArrowLeft"?(i+2)%3:event.key==="ArrowRight"?(i+1)%3:-1;
+        if(n<0)return;event.preventDefault();reviewSelectTab(revKeys[n]);reviewTabs[revKeys[n]][0].focus();
+      });
     });
+    rev.Refresh.addEventListener("click",()=>void loadReviewSummaries());
+    rev.Filter.addEventListener("input",renderReviews);
+    rev.Issues.addEventListener("change",renderReviews);
+
 
     document.getElementById("playCheckFetchBtn").addEventListener("click", async () => {
       if (!googleIdToken) return;
@@ -1169,3 +1283,4 @@
   </script>
 </body>
 </html>
+
