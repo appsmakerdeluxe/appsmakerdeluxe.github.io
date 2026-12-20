@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.3, maximum-scale=5.0, user-scalable=yes" />
   <meta name="robots" content="noindex, nofollow" />
   <title>AppsMakerDeluxe Studio · Play Console Metriken</title>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script id="googleIdentityClient" src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #0b1020;
@@ -513,6 +513,7 @@
     const OAUTH_CLIENT_ID = "696196275424-2ic2k0gj73fihss647si3n344lp1eun6.apps.googleusercontent.com";
     const ALLOWED_EMAIL = "appsmakerdeluxe@gmail.com";
     const TOKEN_STORAGE_KEY = "amd_studio_id_token_v1";
+    const AUTO_SIGN_IN_PAUSED_KEY = "amd_studio_auto_sign_in_paused_v1";
     const FILTER_STORAGE_KEY = "amd_studio_metrics_filters_v2";
     const NOTES_STORAGE_KEY = "amd_studio_metrics_notes_v1";
     const PREV_SNAPSHOT_KEY = "amd_prev_metrics_v1";
@@ -882,13 +883,34 @@
       document.getElementById("authError").textContent = msg || "";
     }
 
+    // Checks used only for the UI. The Worker still verifies every credential server-side.
+    function hasCurrentStudioCredential(token) {
+      const payload = token ? decodeJwtPayload(token) : null;
+      return Boolean(payload && payload.email === ALLOWED_EMAIL && (payload.email_verified === true || payload.email_verified === "true") &&
+        Number.isFinite(payload.exp) && payload.exp * 1000 > Date.now());
+    }
+
+    function autoSignInPaused() {
+      try { return localStorage.getItem(AUTO_SIGN_IN_PAUSED_KEY) === "1"; }
+      catch { return false; }
+    }
+
+    function setAutoSignInPaused(paused) {
+      try {
+        if (paused) localStorage.setItem(AUTO_SIGN_IN_PAUSED_KEY, "1");
+        else localStorage.removeItem(AUTO_SIGN_IN_PAUSED_KEY);
+      } catch {}
+    }
+
     function handleCredentialResponse(response) {
-      const payload = decodeJwtPayload(response.credential);
-      if (!payload || payload.email !== ALLOWED_EMAIL || !payload.email_verified) {
-        lockDashboard(`Zugriff verweigert: Nur ${ALLOWED_EMAIL} ist berechtigt.`);
+      const token = response?.credential;
+      if (autoSignInPaused() && response?.select_by === "auto") return;
+      if (!hasCurrentStudioCredential(token)) {
+        lockDashboard(`Zugriff verweigert oder Sitzung abgelaufen. Bitte mit ${ALLOWED_EMAIL} anmelden.`);
         return;
       }
-      unlockDashboard(response.credential);
+      setAutoSignInPaused(false);
+      if (googleIdToken !== token) unlockDashboard(token);
     }
 
     async function loadLiveMetrics(fresh = false) {
@@ -1258,28 +1280,43 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      if (window.google?.accounts?.id) {
-        window.google.accounts.id.disableAutoSelect();
-      }
+      setAutoSignInPaused(true);
+      const identity = window.google?.accounts?.id;
+      identity?.cancel();
+      identity?.disableAutoSelect();
       lockDashboard("");
     });
 
-    window.addEventListener("load", () => {
-      if (window.google?.accounts?.id) {
-        window.google.accounts.id.initialize({
-          client_id: OAUTH_CLIENT_ID,
-          callback: handleCredentialResponse
-        });
-        window.google.accounts.id.renderButton(
-          document.getElementById("googleBtnWrap"),
-          { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill" }
-        );
+    // Restore the tab's existing session immediately, even if the Google script is slow.
+    if (googleIdToken) {
+      if (hasCurrentStudioCredential(googleIdToken)) unlockDashboard(googleIdToken);
+      else {
+        googleIdToken = "";
+        sessionStorage.removeItem(TOKEN_STORAGE_KEY);
       }
-      const existing = googleIdToken ? decodeJwtPayload(googleIdToken) : null;
-      if (existing && existing.email === ALLOWED_EMAIL && existing.exp * 1000 > Date.now()) {
-        unlockDashboard(googleIdToken);
-      }
-    });
+    }
+
+    function initGoogleSignIn() {
+      const identity = window.google?.accounts?.id;
+      if (!identity) return;
+      const tryAuto = !autoSignInPaused();
+      identity.initialize({
+        client_id: OAUTH_CLIENT_ID,
+        callback: handleCredentialResponse,
+        login_hint: ALLOWED_EMAIL,
+        auto_select: tryAuto
+      });
+      identity.renderButton(
+        document.getElementById("googleBtnWrap"),
+        { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill" }
+      );
+      // One Tap lets Google reuse an eligible existing session. The manual
+      // button remains available when Google or the browser requires a click.
+      if (!googleIdToken && tryAuto) identity.prompt();
+    }
+
+    if (window.google?.accounts?.id) initGoogleSignIn();
+    else document.getElementById("googleIdentityClient").addEventListener("load", initGoogleSignIn, { once: true });
   </script>
 </body>
 </html>
