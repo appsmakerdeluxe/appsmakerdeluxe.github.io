@@ -20,7 +20,8 @@ test("renders the finished German portfolio with real app links", async () => {
   const html = await response.text();
   assert.match(html, /<html lang="de">/i);
   assert.match(html, /<title>AppsMakerDeluxe Studios \| Android-Produkte<\/title>/i);
-  assert.match(html, /<link rel="canonical" href="https:\/\/appsmakerdeluxe\.github\.io\/"\s*\/>/i);
+  assert.match(html, /<link rel="canonical" href="https:\/\/appsmakerdeluxe\.com\/"\s*\/>/i);
+  assert.match(html, /<link rel="icon" href="https:\/\/appsmakerdeluxe\.com\/favicon\.png"\s*\/>/i);
   assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+noindex/i);
   assert.match(html, /application\/ld\+json/);
   const schemas = [...html.matchAll(/<script\b(?=[^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/gi)]
