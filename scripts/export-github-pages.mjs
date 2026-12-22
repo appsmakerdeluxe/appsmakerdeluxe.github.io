@@ -6,7 +6,7 @@ const workerUrl = new URL("../dist/server/index.js", import.meta.url);
 
 const { default: worker } = await import(`${workerUrl.href}?static=${Date.now()}`);
 const response = await worker.fetch(
-  new Request("https://appsmakerdeluxe.github.io/", {
+  new Request("https://appsmakerdeluxe.com/", {
     headers: { accept: "text/html" },
   }),
   {
