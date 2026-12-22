@@ -130,7 +130,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       shiftano: {
         name: "Shiftano",
         tag: "Dienstplan & Schichten",
-        description: "Moderner Schichtplaner mit flexiblen Schichtmustern, lokaler Arbeitszeiterfassung, Stundenauswertung und privatem On-Device Dienstplan-Scan.",
+        description: "Moderner Schichtplaner mit flexiblen Schichtmustern, lokaler Arbeitszeiterfassung, Stundenauswertung und privatem On-Device Dienstplan-Scan. Optionaler Einmalkauf (verfügbar je nach Google-Play-Land): Zuschlagsschätzung, A4-PDF-Stundenzettel und werbefrei.",
       },
       batterynivo: {
         name: "BatteryNivo",
@@ -421,7 +421,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       shiftano: {
         name: "Shiftano",
         tag: "Shift Planner & Roster",
-        description: "Modern shift planner featuring custom rotation patterns, local work time tracking, hour statistics, and private on-device roster scanning.",
+        description: "Modern shift planner featuring custom rotation patterns, local work time tracking, hour statistics, and private on-device roster scanning. Optional one-time purchase (availability depends on Google Play country): bonus estimates, A4 PDF timesheets, and ad-free mode.",
       },
       batterynivo: {
         name: "BatteryNivo",
