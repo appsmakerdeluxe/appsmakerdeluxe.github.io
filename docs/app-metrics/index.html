@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.3, maximum-scale=5.0, user-scalable=yes" />
   <meta name="robots" content="noindex, nofollow" />
   <title>AppsMakerDeluxe Studio · Play Console Metriken</title>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script id="googleIdentityClient" src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg: #0b1020;
@@ -495,7 +495,7 @@
 
     <section id="reviewsSection" role="tabpanel" aria-labelledby="tabReviewsBtn" hidden>
       <div class="playcheck-bar">
-        <div><h2 style="margin:0 0 6px">Google-Play-Rezensionen</h2><p id="reviewsStatus" role="status" style="margin:0;color:var(--muted)">Noch kein Bericht geladen.</p></div>
+        <div><h2 style="margin:0 0 6px">Google-Play-Rezensionen</h2><p id="reviewsStatus" role="status" style="margin:0;color:var(--muted)">Noch kein Bericht geladen.</p><p id="reviewsUpdated" style="margin:4px 0 0;color:var(--muted)" hidden>Zuletzt aktualisiert: <time id="reviewsUpdatedTime"></time> Uhr (Berlin)</p></div>
         <button id="reviewsRefresh" class="btn-primary" type="button">↻ Rezensionen abrufen</button>
       </div>
       <div id="reviewsOverview" class="playcheck-bar" style="gap:12px;flex-wrap:wrap" hidden></div>
@@ -513,6 +513,7 @@
     const OAUTH_CLIENT_ID = "696196275424-2ic2k0gj73fihss647si3n344lp1eun6.apps.googleusercontent.com";
     const ALLOWED_EMAIL = "appsmakerdeluxe@gmail.com";
     const TOKEN_STORAGE_KEY = "amd_studio_id_token_v1";
+    const AUTO_SIGN_IN_PAUSED_KEY = "amd_studio_auto_sign_in_paused_v1";
     const FILTER_STORAGE_KEY = "amd_studio_metrics_filters_v2";
     const NOTES_STORAGE_KEY = "amd_studio_metrics_notes_v1";
     const PREV_SNAPSHOT_KEY = "amd_prev_metrics_v1";
@@ -867,6 +868,7 @@
       sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
       document.getElementById("authGate").style.display = "none";
       document.getElementById("dashboardContent").style.display = "block";
+      restoreReviewSnapshot();
       loadSavedState();
       renderColEditor();
       renderTable();
@@ -882,13 +884,34 @@
       document.getElementById("authError").textContent = msg || "";
     }
 
+    // Checks used only for the UI. The Worker still verifies every credential server-side.
+    function hasCurrentStudioCredential(token) {
+      const payload = token ? decodeJwtPayload(token) : null;
+      return Boolean(payload && payload.email === ALLOWED_EMAIL && (payload.email_verified === true || payload.email_verified === "true") &&
+        Number.isFinite(payload.exp) && payload.exp * 1000 > Date.now());
+    }
+
+    function autoSignInPaused() {
+      try { return localStorage.getItem(AUTO_SIGN_IN_PAUSED_KEY) === "1"; }
+      catch { return false; }
+    }
+
+    function setAutoSignInPaused(paused) {
+      try {
+        if (paused) localStorage.setItem(AUTO_SIGN_IN_PAUSED_KEY, "1");
+        else localStorage.removeItem(AUTO_SIGN_IN_PAUSED_KEY);
+      } catch {}
+    }
+
     function handleCredentialResponse(response) {
-      const payload = decodeJwtPayload(response.credential);
-      if (!payload || payload.email !== ALLOWED_EMAIL || !payload.email_verified) {
-        lockDashboard(`Zugriff verweigert: Nur ${ALLOWED_EMAIL} ist berechtigt.`);
+      const token = response?.credential;
+      if (autoSignInPaused() && response?.select_by === "auto") return;
+      if (!hasCurrentStudioCredential(token)) {
+        lockDashboard(`Zugriff verweigert oder Sitzung abgelaufen. Bitte mit ${ALLOWED_EMAIL} anmelden.`);
         return;
       }
-      unlockDashboard(response.credential);
+      setAutoSignInPaused(false);
+      if (googleIdToken !== token) unlockDashboard(token);
     }
 
     async function loadLiveMetrics(fresh = false) {
@@ -1100,9 +1123,43 @@
     }
 
 
-    const rev = Object.fromEntries(["Section","Status","Overview","Refresh","Filter","Issues","List"].map(x=>[x,document.getElementById("reviews"+x)]));
+    const rev = Object.fromEntries(["Section","Status","Updated","UpdatedTime","Overview","Refresh","Filter","Issues","List"].map(x=>[x,document.getElementById("reviews"+x)]));
     const reviewTabs = {metrics:[document.getElementById("tabMetricsBtn"),document.getElementById("metricsSection")],play:[document.getElementById("tabPlayCheckBtn"),document.getElementById("playCheckSection")],reviews:[document.getElementById("tabReviewsBtn"),rev.Section]};
+    const REVIEW_SNAPSHOT_KEY = "appMetrics.reviewSnapshot.v1";
     let summaries=null, revSeq=0, revBusy=false;
+    const reviewTimestamp = new Intl.DateTimeFormat("de-DE",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Berlin"});
+
+    function showReviewSnapshot() {
+      rev.Updated.hidden=!summaries;
+      rev.UpdatedTime.dateTime=summaries?.updatedAt??"";
+      rev.UpdatedTime.textContent=summaries?reviewTimestamp.format(new Date(summaries.updatedAt)):"";
+      if(summaries){
+        const {apps}=summaries;
+        const checked=apps.filter(x=>x.count!=null);
+        const archived=checked.filter(x=>x.historyComplete&&x.status==="ok"&&!x.retained).length;
+        rev.Status.textContent=checked.length+" von "+APPS.length+" Apps mit Daten · "+archived+" mit vollständig geladenem Play-Archiv"+(apps.some(x=>x.retained||x.status==="partial"||x.count==null)?" · Teilweise unvollständig":"");
+        rev.Refresh.textContent="↻ Aktualisieren";
+      }
+      renderReviews();
+    }
+
+    function restoreReviewSnapshot() {
+      if(summaries||!hasCurrentStudioCredential(googleIdToken)) return;
+      try{
+        const saved=JSON.parse(sessionStorage.getItem(REVIEW_SNAPSHOT_KEY));
+        const subject=decodeJwtPayload(googleIdToken)?.sub;
+        if(!subject||saved?.subject!==subject||!Array.isArray(saved.apps)||!Number.isFinite(Date.parse(saved.updatedAt)))return;
+        summaries={apps:saved.apps,updatedAt:saved.updatedAt};
+        showReviewSnapshot();
+      }catch{}
+    }
+
+    function saveReviewSnapshot() {
+      try{
+        const subject=decodeJwtPayload(googleIdToken)?.sub;
+        if(subject) sessionStorage.setItem(REVIEW_SNAPSHOT_KEY,JSON.stringify({...summaries,subject}));
+      }catch{}
+    }
     const revNum = new Intl.NumberFormat("de-DE",{maximumFractionDigits:1});
     const revDate = new Intl.DateTimeFormat("de-DE",{dateStyle:"medium",timeZone:"Europe/Berlin"});
     const reportDate = value=>value && Number.isFinite(Date.parse(value)) ? revDate.format(new Date(value)) : "";
@@ -1144,7 +1201,7 @@
           }else reviewText(card,"p","Keine Textrezensionen im erfassten Zeitraum.");
           const dates=[reportDate(a.from),reportDate(a.to)].filter(Boolean);
           const source=a.scope==="archive"?"Play-Archiv":"Jüngste Rezensionen";
-          reviewText(card,"p",source+(dates.length?" · "+[...new Set(dates)].join(" bis "):"")+(a.status==="partial"?" · unvollständig":""));
+          reviewText(card,"p",source+(dates.length?" · "+[...new Set(dates)].join(" bis "):"")+(a.retained?" · Letzter gespeicherter Stand":a.status==="partial"?" · unvollständig":""));
         }
         const link=reviewText(card,"a","Im Play Store ansehen");
         link.href="https://play.google.com/store/apps/details?id="+encodeURIComponent(a.packageName);link.target="_blank";link.rel="noopener noreferrer";
@@ -1153,9 +1210,14 @@
     }
     async function loadReviewSummaries(){
       const token=googleIdToken;
-      if(!token||revBusy)return;
+      if(revBusy)return;
+      if(!hasCurrentStudioCredential(token)){
+        rev.Status.textContent="Sitzung abgelaufen. Bitte lade die Seite neu und melde dich erneut an.";
+        return;
+      }
       const seq=++revSeq;revBusy=true;rev.Refresh.disabled=true;
       const out=[];
+      let freshRows=0;
       try{
         for(let i=0;i<APPS.length;i+=8){
           if(seq!==revSeq||token!==googleIdToken)return;
@@ -1167,24 +1229,24 @@
             const res=await fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store"});
             if(res.ok) data=await res.json();
           }catch{}
+          if(seq!==revSeq||token!==googleIdToken)return;
           const byPkg=new Map((Array.isArray(data?.apps)?data.apps:[]).map(a=>[a.packageName,a]));
           for(const a of batch){
             const entry=byPkg.get(a.pkg);const stale=summaries?.apps.find(x=>x.packageName===a.pkg&&x.count!=null);
-            const row=entry?.count!=null?entry:stale?{...stale,status:"partial"}:entry;
+            const fresh=Number.isInteger(entry?.count)&&entry.count>=0;
+            if(fresh) freshRows++;
+            const row=fresh?{...entry,retained:false}:stale?{...stale,retained:true}:null;
             out.push({...row,name:a.name,packageName:a.pkg,count:row?.count??null});
           }
         }
         if(seq!==revSeq||token!==googleIdToken)return;
-        if(!out.some(x=>x.count!=null)){
-          rev.Status.textContent="Rezensionsdaten derzeit nicht verfügbar. Bitte später erneut versuchen.";
+        if(!freshRows){
+          rev.Status.textContent=summaries?"Aktualisierung fehlgeschlagen. Der letzte Stand bleibt sichtbar.":"Rezensionsdaten derzeit nicht verfügbar. Bitte später erneut versuchen.";
           return;
         }
-        summaries={apps:out};
-        const checked=out.filter(x=>x.count!=null);
-        const archived=checked.filter(x=>x.historyComplete&&x.status==="ok").length;
-        rev.Status.textContent=checked.length+" von "+APPS.length+" Apps mit Daten · "+archived+" mit vollständig geladenem Play-Archiv"+(out.some(x=>x.status==="partial"||x.count==null)?" · Teilweise unvollständig":"");
-        rev.Refresh.textContent="↻ Aktualisieren";
-        renderReviews();
+        summaries={apps:out,updatedAt:new Date().toISOString()};
+        saveReviewSnapshot();
+        showReviewSnapshot();
       }finally{if(seq===revSeq){revBusy=false;rev.Refresh.disabled=false;}}
     }
     function reviewSelectTab(key){
@@ -1196,7 +1258,8 @@
     function resetReviewView(){
       revSeq++;revBusy=false;summaries=null;rev.Status.textContent="Noch kein Bericht geladen.";
       rev.Refresh.disabled=false;rev.Refresh.textContent="↻ Rezensionen abrufen";rev.Filter.value="";rev.Issues.checked=false;
-      renderReviews();reviewSelectTab("metrics");
+      try{sessionStorage.removeItem(REVIEW_SNAPSHOT_KEY);}catch{}
+      showReviewSnapshot();reviewSelectTab("metrics");
     }
     const revKeys=Object.keys(reviewTabs);
     revKeys.forEach((key,i)=>{
@@ -1258,28 +1321,43 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      if (window.google?.accounts?.id) {
-        window.google.accounts.id.disableAutoSelect();
-      }
+      setAutoSignInPaused(true);
+      const identity = window.google?.accounts?.id;
+      identity?.cancel();
+      identity?.disableAutoSelect();
       lockDashboard("");
     });
 
-    window.addEventListener("load", () => {
-      if (window.google?.accounts?.id) {
-        window.google.accounts.id.initialize({
-          client_id: OAUTH_CLIENT_ID,
-          callback: handleCredentialResponse
-        });
-        window.google.accounts.id.renderButton(
-          document.getElementById("googleBtnWrap"),
-          { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill" }
-        );
+    // Restore the tab's existing session immediately, even if the Google script is slow.
+    if (googleIdToken) {
+      if (hasCurrentStudioCredential(googleIdToken)) unlockDashboard(googleIdToken);
+      else {
+        googleIdToken = "";
+        sessionStorage.removeItem(TOKEN_STORAGE_KEY);
       }
-      const existing = googleIdToken ? decodeJwtPayload(googleIdToken) : null;
-      if (existing && existing.email === ALLOWED_EMAIL && existing.exp * 1000 > Date.now()) {
-        unlockDashboard(googleIdToken);
-      }
-    });
+    }
+
+    function initGoogleSignIn() {
+      const identity = window.google?.accounts?.id;
+      if (!identity) return;
+      const tryAuto = !autoSignInPaused();
+      identity.initialize({
+        client_id: OAUTH_CLIENT_ID,
+        callback: handleCredentialResponse,
+        login_hint: ALLOWED_EMAIL,
+        auto_select: tryAuto
+      });
+      identity.renderButton(
+        document.getElementById("googleBtnWrap"),
+        { theme: "filled_blue", size: "large", text: "signin_with", shape: "pill" }
+      );
+      // One Tap lets Google reuse an eligible existing session. The manual
+      // button remains available when Google or the browser requires a click.
+      if (!googleIdToken && tryAuto) identity.prompt();
+    }
+
+    if (window.google?.accounts?.id) initGoogleSignIn();
+    else document.getElementById("googleIdentityClient").addEventListener("load", initGoogleSignIn, { once: true });
   </script>
 </body>
 </html>
