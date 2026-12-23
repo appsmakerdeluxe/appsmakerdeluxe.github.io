@@ -1357,7 +1357,8 @@
           prompt:"",
           callback:r=>{
             if(finished)return;
-            if(r?.error||!r?.access_token||!oauth.hasGrantedAllScopes(r,ADMOB_REPORT_SCOPE))return fail("READ_PERMISSION_REQUIRED");
+            if(r?.error)return fail(r.error==="access_denied"?"READ_PERMISSION_DENIED":r.error==="interaction_required"||r.error==="consent_required"?"GOOGLE_CONSENT_REQUIRED":"GOOGLE_TOKEN_ERROR");
+            if(!r?.access_token||!oauth.hasGrantedAllScopes(r,ADMOB_REPORT_SCOPE))return fail("READ_PERMISSION_REQUIRED");
             // Refuse an unexpectedly broader token even if granted elsewhere.
             if(String(r.scope||"").split(/\s+/).filter(Boolean).some(s=>s!==ADMOB_REPORT_SCOPE))return fail("UNEXPECTED_SCOPE");
             if(googleIdToken!==ownerToken||extraState.revenue.seq!==seq)return fail("SESSION_CHANGED");
@@ -1409,7 +1410,7 @@
       try{
         const res=await fetch(ADMOB_REPORT_URL,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},cache:"no-store",credentials:"omit",signal:abort.signal,
           body:JSON.stringify({reportSpec:{dateRange,dimensions:["APP"],metrics:["ESTIMATED_EARNINGS","IMPRESSIONS","CLICKS","AD_REQUESTS","MATCHED_REQUESTS"],localizationSettings:{currencyCode:"EUR",languageCode:"de-DE"}}})});
-        if(!res.ok){if(res.status===401||res.status===403)admobLiveGrant=null;throw Error("ADMOB_REPORT_FAILED");}
+        if(!res.ok){if(res.status===401||res.status===403)admobLiveGrant=null;throw Error([400,401,403,429,500,503].includes(res.status)?"ADMOB_HTTP_"+res.status:"ADMOB_REPORT_FAILED");}
         return parseAdmobLiveReport(await res.json(),dateRange);
       }finally{clearTimeout(timer);}
     }
@@ -1431,10 +1432,12 @@
         s.data=data;renderRevenue(data);
         $extra("revenueStatus").textContent="AdMob live abgerufen: "+dateLabel(admob.asOf);
         $extra("revenueFreshness").textContent=admob.status==="partial"?"Google meldet einen Teilbericht oder Datenverzögerungen; Beträge sind geschätzt.":"Direkt bei Google AdMob abgefragt. Einnahmen sind geschätzt; Google kann sie zeitversetzt aktualisieren.";
-      }catch{
+      }catch(error){
         if(current()){
           $extra("revenueStatus").textContent=prior?"Live-Abruf fehlgeschlagen; bisheriger Datenstand bleibt sichtbar.":"Live-Abruf fehlgeschlagen; bitte erneut versuchen.";
-          $extra("revenueFreshness").textContent="Google-Lesezugriff oder Bericht konnte nicht bestätigt werden. Keine geschätzten Ersatzwerte.";
+          const known={GOOGLE_IDENTITY_UNAVAILABLE:"Google-Anmeldung ist noch nicht verfügbar.",READ_PERMISSION_DENIED:"Leseberechtigung nicht erteilt.",GOOGLE_CONSENT_REQUIRED:"Google verlangt eine zusätzliche Bestätigung.",GOOGLE_TOKEN_ERROR:"Google konnte kein Berichtstoken ausstellen.",READ_PERMISSION_REQUIRED:"Berichtsleserecht fehlt.",UNEXPECTED_SCOPE:"Google hat einen unerwartet breiten Zugriff zurückgegeben. Dieser wird aus Sicherheitsgründen nicht genutzt.",SESSION_CHANGED:"Die Anmeldung hat sich geändert.",INVALID_TOKEN_LIFETIME:"Google hat keine gültige Token-Laufzeit geliefert.",GOOGLE_AUTH_TIMEOUT:"Google-Freigabe nicht rechtzeitig abgeschlossen.",GOOGLE_AUTH_WINDOW_CLOSED:"Google-Freigabefenster wurde geschlossen.",GOOGLE_AUTH_WINDOW_UNAVAILABLE:"Google-Freigabefenster konnte nicht geöffnet werden.",ADMOB_HTTP_400:"AdMob hat die Berichtsanfrage abgelehnt (400).",ADMOB_HTTP_401:"AdMob-Anmeldung nicht bestätigt (401).",ADMOB_HTTP_403:"AdMob-Berichtslesezugriff verweigert (403).",ADMOB_HTTP_429:"AdMob-Abfragelimit erreicht (429).",ADMOB_HTTP_500:"AdMob-Bericht vorübergehend nicht verfügbar (500).",ADMOB_HTTP_503:"AdMob-Bericht vorübergehend nicht verfügbar (503).",ADMOB_REPORT_SCHEMA:"AdMob-Berichtsformat konnte nicht eindeutig geprüft werden.",ADMOB_REPORT_FAILED:"AdMob hat keinen gültigen Bericht geliefert."};
+          const reason=known[error?.message]||(error?.name==="AbortError"?"AdMob antwortet nicht rechtzeitig.":"Google-Bericht nicht abrufbar.");
+          $extra("revenueFreshness").textContent=reason+" Keine geschätzten Ersatzwerte.";
         }
       }finally{if(current()){s.busy=false;$extra("revenueRefresh").disabled=false;}}
     }
