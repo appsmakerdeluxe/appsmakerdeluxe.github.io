@@ -1,4 +1,12 @@
 (()=>{
+let commerceAdMobToken = null;
+async function getAdMobAccessToken(env) {
+ if (!env.ADMOB_CLIENT_ID || !env.ADMOB_CLIENT_SECRET || !env.ADMOB_REFRESH_TOKEN) return null;
+ if (commerceAdMobToken && commerceAdMobToken.expiresAt>Date.now()) return commerceAdMobToken.token;
+ const result=await fetch("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:env.ADMOB_CLIENT_ID,client_secret:env.ADMOB_CLIENT_SECRET,refresh_token:env.ADMOB_REFRESH_TOKEN,grant_type:"refresh_token"})});
+ if(!result.ok) return null; const data=await result.json(); if(!data.access_token)return null; commerceAdMobToken={token:data.access_token,expiresAt:Date.now()+50*60*1000}; return data.access_token;
+}
+
     function parseCsv(text) {
         const rows = [];
         let row = [], val = "", quoted = false;
@@ -250,7 +258,7 @@
             if (bytes.length !== size) throw Error("ZIP_FORMAT");
             const enc = bytes[0] === 255 && bytes[1] === 254 ? "utf-16le" : bytes[0] === 254 && bytes[1] === 255 ? "utf-16be" : "utf-8";
             csvs.push(new TextDecoder(enc, {
-                fatal: true
+                fatal: true, ignoreBOM: false
             }).decode(bytes));
         }
         if (!csvs.length) throw Error("ZIP_NO_CSV");
