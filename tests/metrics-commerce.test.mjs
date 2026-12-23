@@ -27,3 +27,10 @@ test("social snapshot rejects made-up platforms, negative counts and preserves u
   assert.equal(parseSocialSnapshot({platforms:[{...p,status:"unavailable"}]})[0].views,null);
 });
 test("invalid ZIP fails before reading payload",async()=>assert.rejects(readReportZip(new ArrayBuffer(22))));
+
+import {parseAdMobSnapshot,parseAdMobTsv} from "../workers/play-metrics/src/commerce.mjs";
+test("AdMob rounded TSV snapshot preserves independent total and rejects invalid duplicate rows",()=>{
+const meta={source:"AdMob Network Report export",currency:"EUR",startDate:"2020-01-01",endDate:"2020-01-31",observedAt:"2020-01-31T12:00:00Z",totalMicros:10000};
+const tsv="App\tGeschätzte Einnahmen (EUR)\tAnfragen\tAnfragen mit Übereinstimmung\tImpressionen\tKlicks\nFixture A\t0,01\t3\t2\t1\t0\nFixture B\t0,01\t1\t1\t1\t0";
+const d=parseAdMobTsv(tsv,meta);assert.equal(d.totals.EUR,10000);assert.equal(d.rows.length,2);assert.equal(d.rows[0].packageName,null);assert.throws(()=>parseAdMobSnapshot({...meta,rows:[d.rows[0],d.rows[0]]}));assert.throws(()=>parseAdMobSnapshot({...meta,rows:[{...d.rows[0],matchedRequests:4}]}));assert.throws(()=>parseAdMobSnapshot({...meta,startDate:"2020-01-32",rows:d.rows}));assert.throws(()=>parseAdMobSnapshot({...meta,totalMicros:10000000,rows:d.rows}));
+});
