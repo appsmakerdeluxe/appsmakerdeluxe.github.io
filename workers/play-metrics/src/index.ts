@@ -44,19 +44,40 @@ async function verifyGoogleUser(request: Request): Promise<boolean> {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Bearer ")) return false;
   const idToken = auth.slice(7).trim();
-  if (!idToken) return false;
+  if (!idToken || idToken.length > 16384) return false;
+
+  const now = Date.now();
   const cachedExp = verifiedUserCache.get(idToken);
-  if (cachedExp && cachedExp > Date.now()) return true;
+  if (cachedExp && cachedExp > now) return true;
+  if (cachedExp) verifiedUserCache.delete(idToken);
+
   try {
-    const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`);
+    const res = await fetch("https://oauth2.googleapis.com/tokeninfo", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ id_token: idToken }),
+    });
     if (!res.ok) return false;
-    const info = (await res.json()) as { aud?: string; email?: string; email_verified?: string | boolean };
+    const info = (await res.json()) as {
+      aud?: string; email?: string; email_verified?: string | boolean;
+      iss?: string; exp?: string | number;
+    };
+    const seconds = typeof info.exp === "number" || (typeof info.exp === "string" && /^\d+$/.test(info.exp)) ? Number(info.exp) : NaN;
+    const expiresAt = seconds * 1000;
+    const checkedAt = Date.now();
     const ok =
       info.aud === OAUTH_CLIENT_ID &&
       info.email === ALLOWED_EMAIL &&
-      (info.email_verified === true || info.email_verified === "true");
+      (info.email_verified === true || info.email_verified === "true") &&
+      (info.iss === "accounts.google.com" || info.iss === "https://accounts.google.com") &&
+      Number.isSafeInteger(expiresAt) && expiresAt > checkedAt;
     if (ok) {
-      verifiedUserCache.set(idToken, Date.now() + 5 * 60 * 1000);
+      // Never retain trust past the signed ID token's expiration.
+      if (verifiedUserCache.size >= 32) {
+        const oldest = verifiedUserCache.keys().next().value;
+        if (oldest !== undefined) verifiedUserCache.delete(oldest);
+      }
+      verifiedUserCache.set(idToken, Math.min(expiresAt, checkedAt + 60 * 1000));
     }
     return ok;
   } catch {
@@ -743,19 +764,9 @@ export default {
     }
 
     if (url.pathname === "/reviews-summary") return handleReviewSummary(request, env, url);
-    let pathname = url.pathname;
-    let aiPathAuthorized = false;
-    if (pathname.startsWith("/ai/")) {
-      const rest = pathname.slice(4);
-      const slashIdx = rest.indexOf("/");
-      if (slashIdx > 0) {
-        const tokenPart = rest.slice(0, slashIdx);
-        if (env.AI_API_KEY && tokenPart === env.AI_API_KEY) {
-          aiPathAuthorized = true;
-          pathname = rest.slice(slashIdx);
-        }
-      }
-    }
+    const pathname = url.pathname;
+    // Legacy key-bearing paths are retired; credentials belong in X-Api-Key.
+    if (pathname.startsWith("/ai/")) return jsonResponse({ error: "Not found" }, request, 404);
 
     if (pathname === "/health") {
       return jsonResponse(
@@ -768,7 +779,7 @@ export default {
     }
 
     if (pathname === "/play-check") {
-      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      const authorized = await isAuthorizedRequest(request, env);
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
@@ -902,7 +913,7 @@ export default {
     }
 
     if (pathname === "/snapshot") {
-      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      const authorized = await isAuthorizedRequest(request, env);
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
@@ -935,7 +946,7 @@ export default {
     }
 
     if (pathname === "/summary") {
-      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      const authorized = await isAuthorizedRequest(request, env);
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
@@ -994,7 +1005,7 @@ export default {
     }
 
     if (pathname === "/apps") {
-      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      const authorized = await isAuthorizedRequest(request, env);
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
@@ -1030,7 +1041,7 @@ export default {
     }
 
     if (pathname === "/metrics") {
-      const authorized = aiPathAuthorized || (await isAuthorizedRequest(request, env));
+      const authorized = await isAuthorizedRequest(request, env);
       if (!authorized) {
         return jsonResponse({ error: "UNAUTHORIZED" }, request, 403);
       }
