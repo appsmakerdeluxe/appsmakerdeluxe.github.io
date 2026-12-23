@@ -1,4 +1,4 @@
-import { aggregateAds, aggregatePlay, totalsByCurrency, readReportZip, boundedRead, parseSocialSnapshot } from './commerce.mjs';
+import { aggregateAds, aggregatePlay, totalsByCurrency, readReportZip, boundedRead, parseSocialSnapshot, parseAdMobSnapshot } from './commerce.mjs';
 export interface Env {
   GOOGLE_SERVICE_ACCOUNT_JSON?: string;
   PLAY_GCS_BUCKET?: string;
@@ -617,7 +617,12 @@ let adsPending:Promise<any>|null=null;
 async function getAdsSummary(env:Env){
   if(adsCache&&adsCache.expires>Date.now())return adsCache.data;
   if(adsPending)return adsPending;
-  adsPending=fetchAdsSummary(env);
+  adsPending=(async()=>{
+    try{const live=await fetchAdsSummary(env);if(live.status!=="unavailable")return live;}catch{}
+    const raw=await env.METRICS_KV?.get("admob_summary_v1");
+    if(raw){try{const saved=JSON.parse(raw);return {...saved,status:saved.period===monthOf(new Date())?"ok":"partial"};}catch{}}
+    return {status:"unavailable",reason:"AdMob-Lesezugang und privater Export fehlen"};
+  })();
   try{const data=await adsPending;adsCache={expires:Date.now()+15*60*1000,data};return data;}finally{adsPending=null;}
 }
 async function fetchAdsSummary(env:Env){
@@ -694,8 +699,21 @@ export default {
     const url = new URL(request.url);
 
     // Private aggregate-only routes. No API keys embedded in client code or URL.
-    if (url.pathname === "/revenue-summary" || url.pathname === "/social-summary") {
+    if (url.pathname === "/revenue-summary" || url.pathname === "/social-summary" || url.pathname === "/admob-snapshot") {
       if (!await isAuthorizedRequest(request, env)) return jsonResponse({error:"UNAUTHORIZED"}, request, 403);
+      if(url.pathname==="/admob-snapshot"){
+      if(!env.METRICS_KV)return jsonResponse({status:"unavailable"},request,503);
+      if(request.method!=="POST")return jsonResponse({error:"METHOD"},request,405);
+      try{
+        const body=JSON.parse(new TextDecoder().decode(await boundedRead(new Response(request.body,{headers:request.headers}),131072)));
+        const data=parseAdMobSnapshot(body);
+        const oldRaw=await env.METRICS_KV.get("admob_summary_v1");
+        if(oldRaw&&Date.parse(JSON.parse(oldRaw).asOf)>Date.parse(data.asOf))return jsonResponse({error:"STALE_SNAPSHOT"},request,409);
+        await env.METRICS_KV.put("admob_summary_v1",JSON.stringify(data));
+        commerceCache=null;adsCache=null;
+        return jsonResponse({status:"ok",asOf:data.asOf,rowCount:data.rows.length},request);
+      }catch{return jsonResponse({error:"BAD_SNAPSHOT"},request,400);}
+      }
       if (url.pathname === "/revenue-summary") {
         if(request.method!=="GET")return jsonResponse({error:"METHOD"},request,405);
         return jsonResponse(await getCommerce(env),request);
