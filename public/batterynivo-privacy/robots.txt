@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://appsmakerdeluxe.com/batterynivo-privacy/sitemap.xml

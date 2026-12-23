@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung – BatteryNivo</title>
+  <meta name="description" content="Datenschutzerklärung für BatteryNivo. Die Batterie-Funktionen arbeiten lokal; die Google-Play-Free-Version zeigt Werbung über AdMob und übermittelt dafür anzeigebezogene Daten an Google.">
+  <meta property="og:title" content="Datenschutzerklärung – BatteryNivo">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://appsmakerdeluxe.com/batterynivo-privacy/privacy/">
+  <meta name="theme-color" content="#00adb5">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/favicon.svg" alt="BatteryNivo Icon" width="32" height="32">
+        BatteryNivo
+      </a>
+      <nav class="nav" aria-label="Seitennavigation">
+        <a class="active" href="./">Datenschutz</a>
+        <a href="../support/">Support & FAQ</a>
+        <a href="../contact/">Kontakt</a>
+        <a class="lang-switch" href="../en/" title="Switch to English">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap content">
+    <p class="eyebrow">Datenschutz · Stand: September 2026</p>
+    <h1>Datenschutzerklärung</h1>
+
+    <div class="notice">
+      <strong>Kurzfassung:</strong> Die Batterie-Funktionen von BatteryNivo arbeiten lokal; Akkumesswerte, Diagnosen und Ladeverläufe bleiben auf deinem Gerät. Die kostenlose Google-Play-Version zeigt Werbung über AdMob. Das Werbe-SDK kann dafür zusätzliche Daten erheben und mit Google teilen; Einzelheiten stehen unten.
+    </div>
+
+    <h2>1. Verantwortlicher</h2>
+    <p>Verantwortlicher für die Datenverarbeitung im Sinne der DSGVO und internationaler Datenschutzgesetze ist:</p>
+    <p>
+      <strong>AppsMakerDeluxe</strong><br>
+      E-Mail: <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a><br>
+      Website: <a href="https://appsmakerdeluxe.com/">appsmakerdeluxe.com</a>
+    </p>
+
+    <h2>2. Grundsatz der Datenverarbeitung in der App</h2>
+    <p>Die Kernfunktionen zur Batterieüberwachung und Verlaufsanzeige arbeiten lokal auf deinem Android-Gerät:</p>
+    <ul>
+      <li><strong>Kein Benutzerkonto:</strong> Du musst dich weder registrieren noch persönliche Angaben machen.</li>
+      <li><strong>Werbung in Google Play:</strong> Die kostenlose Version zeigt Werbung über Google AdMob. Das SDK kann dafür Daten erheben und mit Google teilen; Einzelheiten stehen unten.</li>
+      <li><strong>Keine separate Analyseplattform:</strong> BatteryNivo verwendet kein Google Analytics oder Firebase Analytics. Google AdMob verarbeitet jedoch anzeigebezogene Daten wie unten beschrieben.</li>
+      <li><strong>Kein Cloud-Sync / Kein Server:</strong> Wir betreiben kein eigenes Backend, an welches Verlaufsdaten übermittelt werden.</li>
+    </ul>
+
+    <h2>3. Lokale Verarbeitung von Batteriedaten</h2>
+    <p>Um dir den aktuellen Akkuzustand, Ladezeiten, Verläufe und Warnungen bereitzustellen, liest BatteryNivo über standardmäßige Android-Betriebssystem-APIs (<code>android.os.BatteryManager</code>) folgende technische Gerätemesswerte aus:</p>
+    <ul>
+      <li>Aktueller Ladestand (%) und Ladestatus (Ladend, Entladend, Voll, Nicht ladend)</li>
+      <li>Akkuspannung (mV) und Akkutemperatur (°C / °F)</li>
+      <li>Aktuelle Stromstärke (mA / µA) und Ladequelle (Netzteil, USB, Induktiv)</li>
+      <li>Geschätzte Restlaufzeiten und vom System gemeldete Ladezyklen (wo hardwareseitig unterstützt)</li>
+    </ul>
+    <p>Diese Messwerte werden in einer lokalen SQLite-Datenbank (Room DB) auf deinem Gerät gespeichert, um dir Verlaufskurven und Ladesitzungen anzuzeigen. Du kannst diesen Verlauf in den Einstellungen der App jederzeit mit einem Fingertipp vollständig und unwiderruflich löschen.</p>
+
+    <h2>4. App-Berechtigungen (Permissions)</h2>
+    <p>BatteryNivo fordert ausschließlich technisch erforderliche Berechtigungen an:</p>
+    <ul>
+      <li><code>POST_NOTIFICATIONS</code> (ab Android 13): Erforderlich, um dich beim Erreichen von konfigurierten Ladezielen (z.B. 80%), bei niedrigem Akkustand oder Überhitzung zu benachrichtigen.</li>
+      <li><code>RECEIVE_BOOT_COMPLETED</code>: Ermöglicht das automatische Wiederaufnehmen der Benachrichtigungsüberwachung und Widgets nach einem Geräteneustart (nur sofern vom Nutzer aktiviert).</li>
+      <li><code>VIBRATE</code>: Ermöglicht haptisches Feedback bei Auslösen einer konfigurierten Akkuwarnung.</li>
+      <li><strong>Kein Foreground Service:</strong> BatteryNivo nutzt keine dauerhaften Foreground-Services, um den Akku des Geräts maximal zu schonen (0% Leerlaufverbrauch).</li>
+      <li><strong>Internetberechtigung:</strong> Die Google-Play-Free-Version benötigt Internetzugriff für Google AdMob. Die Batterie-Funktionen benötigen keine Internetverbindung.</li>
+      <li><strong>Keine sensiblen Berechtigungen:</strong> Kein Zugriff auf Standort, Kontakte, Kamera, Mikrofon oder private Mediendateien.</li>
+    </ul>
+
+    <h2>5. Datenexport & -sicherung</h2>
+    <p>Wenn du die Exportfunktion nutzt, um deine Verlaufsdaten als CSV- oder JSON-Datei zu sichern, geschieht dies über das sichere Android Storage Access Framework (SAF). Du bestimmst selbst den Speicherort. BatteryNivo hat keinen eigenständigen Zugriff auf deinen restlichen Gerätespeicher.</p>
+
+    <h2>6. Nutzung dieser Website (GitHub Pages)</h2>
+    <p>Diese Informations- und Support-Website wird über <strong>GitHub Pages</strong> (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) bereitgestellt. Beim Aufruf der Website werden durch den Webserver von GitHub technisch bedingte Verbindungsdaten (z.B. IP-Adresse, Datum/Uhrzeit des Abrufs, User-Agent) zur Auslieferung der Seiten und zur Gewährleistung der IT-Sicherheit in Server-Logfiles verarbeitet. Diese Website setzt keine Cookies und keine Tracking-Tools ein.</p>
+
+    <h2>7. Deine Rechte & Kontakt</h2>
+    <p>AppsMakerDeluxe empfängt keine Batterie-Messwerte oder Ladeverläufe auf eigenen Servern. Werbedaten kann Google wie oben beschrieben verarbeiten. Gespeicherte Verläufe kannst du jederzeit in der App löschen oder die App deinstallieren. Bei Fragen erreichst du uns jederzeit unter <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a>.</p>
+
+
+<section id="admob-data-disclosure"><h2>Werbung, Daten und Einwilligung (Google AdMob)</h2><p>Stand: 4. Dezember 2026. Die kostenlose Google-Play-Version von BatteryNivo zeigt Werbung über Google AdMob. Das Google Mobile Ads SDK kann Daten wie den ungefähren Standort aus der IP-Adresse, App-Interaktionen, Diagnosedaten (einschließlich Leistungs- und Absturzdaten) sowie Geräte- und Konto-IDs erheben und mit Google teilen. Diese Daten werden für Werbung, Analyse und Betrugsprävention verwendet. Google gibt an, dass die Übertragung verschlüsselt erfolgt. Googles User Messaging Platform (UMP) verwaltet die anwendbaren Einwilligungsoptionen. Weitere Informationen: <a href="https://policies.google.com/privacy">Googles Datenschutzerklärung</a> und <a href="https://appsmakerdeluxe.com/batterynivo-terms/">Nutzungsbedingungen</a>.</p></section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 AppsMakerDeluxe · BatteryNivo</div>
+      <div class="footer-links">
+        <a href="../contact/">Kontakt</a>
+        <a href="./">Datenschutz</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

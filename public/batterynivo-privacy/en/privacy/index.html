@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy – BatteryNivo</title>
+  <meta name="description" content="BatteryNivo privacy policy. Core battery features work locally; the Google Play Free version displays ads through AdMob and sends ad-related data to Google.">
+  <meta property="og:title" content="Privacy Policy – BatteryNivo">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://appsmakerdeluxe.com/batterynivo-privacy/en/privacy/">
+  <meta name="theme-color" content="#00adb5">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../../assets/favicon.svg" alt="BatteryNivo Icon" width="32" height="32">
+        BatteryNivo
+      </a>
+      <nav class="nav" aria-label="Site Navigation">
+        <a class="active" href="./">Privacy</a>
+        <a href="../support/">Support & FAQ</a>
+        <a href="../contact/">Contact</a>
+        <a class="lang-switch" href="../../" title="Auf Deutsch wechseln">DE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap content">
+    <p class="eyebrow">Privacy Policy · Effective: September 2026</p>
+    <h1>Privacy Policy</h1>
+
+    <div class="notice">
+      <strong>Summary:</strong> BatteryNivo battery features work locally; battery readings, diagnostics, and charging histories stay on your device. The Google Play Free version displays ads through AdMob. The ad SDK may collect and share additional data with Google; details are below.
+    </div>
+
+    <h2>1. Data Controller</h2>
+    <p>The responsible entity for data processing under GDPR and international privacy regulations is:</p>
+    <p>
+      <strong>AppsMakerDeluxe</strong><br>
+      Email: <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a><br>
+      Website: <a href="https://appsmakerdeluxe.com/">appsmakerdeluxe.com</a>
+    </p>
+
+    <h2>2. Local Processing of Battery Data</h2>
+    <p>BatteryNivo core battery monitoring and history features run locally on your Android device:</p>
+    <ul>
+      <li><strong>No Account Required:</strong> You never need to register, log in, or provide personal details.</li>
+      <li><strong>Google Play Free advertising:</strong> The Free version displays ads through Google AdMob. The SDK may collect and share data with Google as described below.</li>
+      <li><strong>No separate analytics platform:</strong> BatteryNivo does not use Google Analytics or Firebase Analytics. Google AdMob may process ad-related data as described below.</li>
+      <li><strong>No battery-history backend:</strong> We do not operate our own server to collect battery readings or charging history.</li>
+    </ul>
+
+    <h2>3. Battery & Hardware Telemetry Handled Locally</h2>
+    <p>To provide real-time battery status, health diagnostics, usage curves, and charging alerts, the app accesses standard Android OS metrics via official <code>android.os.BatteryManager</code> APIs:</p>
+    <ul>
+      <li>Battery percentage (%) and charging state (charging, discharging, full, not charging)</li>
+      <li>Battery voltage (mV) and temperature (°C / °F)</li>
+      <li>Instantaneous and average electric current (mA / µA), power source (AC, USB, Wireless)</li>
+      <li>Estimated time to full / time remaining, and system-reported cycle counts (when supported by hardware)</li>
+    </ul>
+    <p>All readings are stored exclusively in a local SQLite database (Room DB) on your device. You can purge all stored history and reset records at any time in the app settings.</p>
+
+    <h2>4. Android Permissions</h2>
+    <p>BatteryNivo requests only the minimum technical permissions required for its functionality:</p>
+    <ul>
+      <li><code>POST_NOTIFICATIONS</code> (Android 13+): Used to display notifications when your configured charge target (e.g. 80%), low battery, or temperature alerts trigger.</li>
+      <li><code>RECEIVE_BOOT_COMPLETED</code>: Used to restart background widget telemetry sampling automatically after rebooting your phone (only when enabled).</li>
+      <li><code>VIBRATE</code>: Provides tactile feedback when an alert threshold is reached.</li>
+      <li><strong>No Foreground Service:</strong> BatteryNivo does not run continuous foreground services, ensuring 0% idle battery drain.</li>
+      <li><strong>Internet access:</strong> The Google Play Free version uses the Internet for Google AdMob. The core battery features do not require an Internet connection.</li>
+      <li><strong>No Sensitive Permissions:</strong> No access to location, camera, microphone, contacts, or personal media files.</li>
+    </ul>
+
+    <h2>5. Data Export & Backups</h2>
+    <p>When you export your battery history as CSV or JSON, the operation uses the secure Android Storage Access Framework (SAF). You choose the exact destination. The app has no broad storage permissions.</p>
+
+    <h2>6. Hosting of this Website (GitHub Pages)</h2>
+    <p>This static support website is hosted on <strong>GitHub Pages</strong> (GitHub Inc., San Francisco, CA, USA). Server access logs (such as IP address and timestamp) are processed by GitHub solely for delivering the website securely. This website does not use cookies or tracking tools.</p>
+
+    <h2>7. Your Rights & Inquiries</h2>
+    <p>BatteryNivo does not send battery readings or charging history to our own servers. Google may process ad-related data as described above. You can delete locally stored history in the app. For any privacy-related questions, feel free to contact us at <a href="mailto:appsmakerdeluxe@gmail.com">appsmakerdeluxe@gmail.com</a>.</p>
+
+
+<section id="admob-data-disclosure"><h2>Advertising, data and consent (Google AdMob)</h2><p>Updated 4 December 2026. The Google Play Free version of BatteryNivo displays ads through Google AdMob. The Google Mobile Ads SDK may collect and share data such as approximate location derived from IP address, app interactions, diagnostics (including performance and crash data), and device/account identifiers. These data are used for advertising, analytics, and fraud prevention. Google states that data are encrypted in transit. Google's User Messaging Platform (UMP) manages applicable consent choices. See Google's <a href="https://policies.google.com/privacy">Privacy Policy</a> and the <a href="https://appsmakerdeluxe.com/batterynivo-terms/">Terms of Use</a>.</p></section>
+</main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 AppsMakerDeluxe · BatteryNivo</div>
+      <div class="footer-links">
+        <a href="../contact/">Contact</a>
+        <a href="./">Privacy</a>
+        <a href="../support/">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
