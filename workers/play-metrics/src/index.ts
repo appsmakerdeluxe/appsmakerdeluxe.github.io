@@ -1,3 +1,4 @@
+import { aggregateAds, aggregatePlay, totalsByCurrency, readReportZip, boundedRead, parseSocialSnapshot, parseAdMobSnapshot } from './commerce.mjs';
 export interface Env {
   GOOGLE_SERVICE_ACCOUNT_JSON?: string;
   PLAY_GCS_BUCKET?: string;
@@ -585,6 +586,110 @@ async function isAuthorizedRequest(request: Request, env: Env): Promise<boolean>
   return verifyGoogleUser(request);
 }
 
+let cachedAdMobToken: { token: string; expiresAt: number } | null = null;
+
+async function getAdMobAccessToken(env: Env): Promise<string | null> {
+  if (!env.ADMOB_CLIENT_ID || !env.ADMOB_CLIENT_SECRET || !env.ADMOB_REFRESH_TOKEN) return null;
+  if (cachedAdMobToken && cachedAdMobToken.expiresAt > Date.now()) return cachedAdMobToken.token;
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: env.ADMOB_CLIENT_ID,
+      client_secret: env.ADMOB_CLIENT_SECRET,
+      refresh_token: env.ADMOB_REFRESH_TOKEN,
+      grant_type: "refresh_token",
+    }),
+  });
+  if (!res.ok) return null;
+  const data = (await res.json()) as { access_token?: string };
+  if (!data.access_token) return null;
+  cachedAdMobToken = { token: data.access_token, expiresAt: Date.now() + 50 * 60 * 1000 };
+  return data.access_token;
+}
+
+
+const monthOf=(d:Date)=>d.toISOString().slice(0,7);
+let commerceCache:{expires:number;data:any}|null=null;
+let commercePending:Promise<any>|null=null;
+let adsCache:{expires:number;data:any}|null=null;
+let adsPending:Promise<any>|null=null;
+async function getAdsSummary(env:Env){
+  if(adsCache&&adsCache.expires>Date.now())return adsCache.data;
+  if(adsPending)return adsPending;
+  adsPending=(async()=>{
+    try{const live=await fetchAdsSummary(env);if(live.status!=="unavailable")return live;}catch{}
+    const raw=await env.METRICS_KV?.get("admob_summary_v1");
+    if(raw){try{const saved=JSON.parse(raw);return {...saved,status:saved.period===monthOf(new Date())?"ok":"partial"};}catch{}}
+    return {status:"unavailable",reason:"AdMob-Lesezugang und privater Export fehlen"};
+  })();
+  try{const data=await adsPending;adsCache={expires:Date.now()+15*60*1000,data};return data;}finally{adsPending=null;}
+}
+async function fetchAdsSummary(env:Env){
+  const token=await getAdMobAccessToken(env);
+  if(!token||!env.ADMOB_PUBLISHER_ID)return {status:"unavailable",reason:"AdMob-Lesezugang nicht bestätigt"};
+  const root="https://admob.googleapis.com/v1/accounts/"+encodeURIComponent(env.ADMOB_PUBLISHER_ID.replace(/^accounts\//,""));
+  const headers={Authorization:"Bearer "+token};
+  const apps:any[]=[];let next="";
+  do{
+    const url=new URL(root+"/apps");url.searchParams.set("pageSize","100");if(next)url.searchParams.set("pageToken",next);
+    const res=await fetch(url,{headers});if(!res.ok)throw Error("ADMOB_APPS");
+    const payload:any=await res.json();apps.push(...(payload.apps||[]));next=payload.nextPageToken||"";
+    if(apps.length>500)throw Error("ADMOB_LIMIT");
+  }while(next);
+  const pacific=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const get=(k:string)=>Number(pacific.find(x=>x.type===k)?.value);
+  const end=new Date(Date.UTC(get('year'),get('month')-1,get('day')));const start=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth(),1));
+  const parts=(d:Date)=>({year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate()});
+  const res=await fetch(root+"/networkReport:generate",{method:"POST",headers:{...headers,"Content-Type":"application/json"},body:JSON.stringify({reportSpec:{dateRange:{startDate:parts(start),endDate:parts(end)},dimensions:["APP"],metrics:["ESTIMATED_EARNINGS","IMPRESSIONS","CLICKS","AD_REQUESTS","MATCHED_REQUESTS"],localizationSettings:{currencyCode:"EUR",languageCode:"de-DE"}}})});
+  if(!res.ok)throw Error("ADMOB_REPORT");
+  const data=aggregateAds(await res.json(),apps);
+  const existing=new Set(data.rows.map((r:any)=>r.admobAppId));
+  const inventory=apps.filter(a=>a.platform==="ANDROID").map(a=>({admobAppId:a.appId,packageName:a.linkedAppInfo?.appStoreId||null,name:a.linkedAppInfo?.displayName||a.manualAppInfo?.displayName||a.appId,approvalState:a.appApprovalState||null,reportRow:existing.has(a.appId)}));
+  return {...data,period:monthOf(end),startDate:start.toISOString().slice(0,10),endDate:end.toISOString().slice(0,10),asOf:new Date().toISOString(),totals:totalsByCurrency(data.rows),inventory,source:"AdMob Network Report",kind:"estimated"};
+}
+async function getPlaySummary(env:Env,kind:"gross"|"net",period:string){
+  if(!env.GOOGLE_SERVICE_ACCOUNT_JSON||!env.PLAY_GCS_BUCKET)return {status:"unavailable",reason:"Play-Lesezugang fehlt",period};
+  const token=await getGoogleAccessToken(JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON));
+  const suffix=period.replace("-","");
+  const prefix=kind==="gross"?"sales/salesreport_"+suffix:"earnings/earnings_"+suffix;
+  const list=new URL("https://storage.googleapis.com/storage/v1/b/"+encodeURIComponent(env.PLAY_GCS_BUCKET)+"/o");
+  list.searchParams.set("prefix",prefix);list.searchParams.set("fields","items(name,size,updated),nextPageToken");
+  const headers={Authorization:"Bearer "+token};
+  const res=await fetch(list,{headers});if(!res.ok)return {status:"unavailable",reason:"Play-Finanzberichte nicht lesbar",period};
+  const body:any=await res.json();if(body.nextPageToken)throw Error("REPORT_LIMIT");
+  const items=(body.items||[]).filter((x:any)=>x.name===prefix+".zip");
+  // Unknown adjustment exports may require manual reconciliation. Never present these as a final total.
+  if(items.length!==1)return {status:"unavailable",reason:"Monatsreport noch nicht vorhanden oder nicht eindeutig",period};
+  if(Number(items[0].size)>8*1024*1024)throw Error("ZIP_LIMIT");
+  const file=await fetch("https://storage.googleapis.com/storage/v1/b/"+encodeURIComponent(env.PLAY_GCS_BUCKET)+"/o/"+encodeURIComponent(items[0].name)+"?alt=media",{headers});
+  if(!file.ok)throw Error("PLAY_READ");
+  const result=aggregatePlay(await readReportZip(await boundedRead(file)),kind);
+  return {...result,status:(body.items||[]).length===1&&result.unclassified===0?"ok":"partial",period,source:kind==="gross"?"Google Play Estimated Sales":"Google Play Earnings Report",kind,asOf:items[0].updated||null,totals:totalsByCurrency(result.rows)};
+}
+async function getCommerce(env:Env){
+  if(commerceCache&&commerceCache.expires>Date.now())return commerceCache.data;
+  if(commercePending)return commercePending;
+  commercePending=(async()=>{
+    const now=new Date(),current=monthOf(now),previous=monthOf(new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-1,1)));
+    const safe=(p:Promise<any>,reason:string)=>p.catch(()=>({status:"unavailable",reason}));
+    const [admob,playGross,playNet]=await Promise.all([safe(getAdsSummary(env),"AdMob-Bericht nicht verfügbar"),safe(getPlaySummary(env,"gross",current),"Aktueller Play-Umsatzbericht nicht verfügbar"),safe(getPlaySummary(env,"net",previous),"Play-Abrechnungsbericht nicht verfügbar")]);
+    const data={asOf:now.toISOString(),admob,playGross,playNet};
+    commerceCache={expires:Date.now()+15*60*1000,data};return data;
+  })();
+  try{return await commercePending;}finally{commercePending=null;}
+}
+async function fetchAdMobForPackage(env:Env,packageName:string){
+  const empty={admobEarnings:null,admobImpressions:null,admobClicks:null,admobEcpm:null};
+  try{
+    const data=await getAdsSummary(env),rows=data.rows?.filter((x:any)=>x.packageName===packageName)||[];
+    if(!rows.length||data.currency!=="EUR")return empty;
+    const sum=(k:string)=>rows.reduce((s:number,r:any)=>s+r[k],0);
+    const impressions=sum("impressions"),earnings=sum("amountMicros")/1e6;
+    return {admobEarnings:earnings,admobImpressions:impressions,admobClicks:sum("clicks"),admobEcpm:impressions?1000*earnings/impressions:null};
+  }catch{return empty;}
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method === "OPTIONS") {
@@ -592,6 +697,51 @@ export default {
     }
 
     const url = new URL(request.url);
+
+    // Private aggregate-only routes. No API keys embedded in client code or URL.
+    if (url.pathname === "/revenue-summary" || url.pathname === "/social-summary" || url.pathname === "/admob-snapshot") {
+      if (!await isAuthorizedRequest(request, env)) return jsonResponse({error:"UNAUTHORIZED"}, request, 403);
+      if(url.pathname==="/admob-snapshot"){
+      if(!env.METRICS_KV)return jsonResponse({status:"unavailable"},request,503);
+      if(request.method!=="POST")return jsonResponse({error:"METHOD"},request,405);
+      try{
+        const body=JSON.parse(new TextDecoder().decode(await boundedRead(new Response(request.body,{headers:request.headers}),131072)));
+        const data=parseAdMobSnapshot(body);
+        const oldRaw=await env.METRICS_KV.get("admob_summary_v1");
+        if(oldRaw&&Date.parse(JSON.parse(oldRaw).asOf)>Date.parse(data.asOf))return jsonResponse({error:"STALE_SNAPSHOT"},request,409);
+        await env.METRICS_KV.put("admob_summary_v1",JSON.stringify(data));
+        commerceCache=null;adsCache=null;
+        return jsonResponse({status:"ok",asOf:data.asOf,rowCount:data.rows.length},request);
+      }catch{return jsonResponse({error:"BAD_SNAPSHOT"},request,400);}
+      }
+      if (url.pathname === "/revenue-summary") {
+        if(request.method!=="GET")return jsonResponse({error:"METHOD"},request,405);
+        return jsonResponse(await getCommerce(env),request);
+      }
+      if (!env.METRICS_KV) return jsonResponse({status:"unavailable",platforms:[]},request);
+      if (request.method === "GET") {
+        const raw=await env.METRICS_KV.get("social_summary_v1");
+        return jsonResponse(raw?JSON.parse(raw):{status:"unavailable",platforms:[]},request);
+      }
+      if(request.method!=="POST")return jsonResponse({error:"METHOD"},request,405);
+      // The signed-in owner or trusted backend may publish aggregate observations
+      // actually verified against the official channel dashboard; no raw user data.
+      try{
+        const body=JSON.parse(new TextDecoder().decode(await boundedRead(new Response(request.body,{headers:request.headers}),16384)));
+        const platforms=parseSocialSnapshot(body);
+        const oldRaw=await env.METRICS_KV.get("social_summary_v1");
+        const old=oldRaw?JSON.parse(oldRaw):{platforms:[]};
+        const merged=new Map<string,any>((old.platforms||[]).map((p:any)=>[p.platform,p]));
+        for(const p of platforms){
+          const prev=merged.get(p.platform);
+          if(!prev||Date.parse(p.observedAt)>=Date.parse(prev.observedAt))merged.set(p.platform,p);
+        }
+        const data={status:"ok",asOf:new Date().toISOString(),platforms:[...merged.values()]};
+        await env.METRICS_KV.put("social_summary_v1",JSON.stringify(data));
+        return jsonResponse(data,request);
+      }catch{return jsonResponse({error:"BAD_SNAPSHOT"},request,400);}
+    }
+
     if (url.pathname === "/reviews-summary") return handleReviewSummary(request, env, url);
     let pathname = url.pathname;
     let aiPathAuthorized = false;
@@ -921,88 +1071,6 @@ export default {
       try {
         const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
         const token = await getGoogleAccessToken(sa);
-let cachedAdMobToken: { token: string; expiresAt: number } | null = null;
-let cachedAdMobReport: { expiresAt: number; byApp: Record<string, { earnings: number; impressions: number; clicks: number; ecpm: number }> } | null = null;
-
-async function getAdMobAccessToken(env: Env): Promise<string | null> {
-  if (!env.ADMOB_CLIENT_ID || !env.ADMOB_CLIENT_SECRET || !env.ADMOB_REFRESH_TOKEN) return null;
-  if (cachedAdMobToken && cachedAdMobToken.expiresAt > Date.now()) return cachedAdMobToken.token;
-  const res = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      client_id: env.ADMOB_CLIENT_ID,
-      client_secret: env.ADMOB_CLIENT_SECRET,
-      refresh_token: env.ADMOB_REFRESH_TOKEN,
-      grant_type: "refresh_token",
-    }),
-  });
-  if (!res.ok) return null;
-  const data = (await res.json()) as { access_token?: string };
-  if (!data.access_token) return null;
-  cachedAdMobToken = { token: data.access_token, expiresAt: Date.now() + 50 * 60 * 1000 };
-  return data.access_token;
-}
-
-async function fetchAdMobForPackage(
-  env: Env,
-  packageName: string
-): Promise<{ admobEarnings: number | null; admobImpressions: number | null; admobClicks: number | null; admobEcpm: number | null }> {
-  const empty = { admobEarnings: null, admobImpressions: null, admobClicks: null, admobEcpm: null };
-  if (!env.ADMOB_PUBLISHER_ID || !env.ADMOB_REFRESH_TOKEN) return empty;
-  if (cachedAdMobReport && cachedAdMobReport.expiresAt > Date.now()) {
-    const hit = cachedAdMobReport.byApp[packageName];
-    return hit ? { admobEarnings: hit.earnings, admobImpressions: hit.impressions, admobClicks: hit.clicks, admobEcpm: hit.ecpm } : empty;
-  }
-  const token = await getAdMobAccessToken(env);
-  if (!token) return empty;
-  const end = new Date();
-  const start = new Date(end.getTime() - 30 * 86400 * 1000);
-  const res = await fetch(`https://admob.googleapis.com/v1/accounts/${encodeURIComponent(env.ADMOB_PUBLISHER_ID)}/networkReport:generate`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      reportSpec: {
-        dateRange: {
-          startDate: { year: start.getUTCFullYear(), month: start.getUTCMonth() + 1, day: start.getUTCDate() },
-          endDate: { year: end.getUTCFullYear(), month: end.getUTCMonth() + 1, day: end.getUTCDate() },
-        },
-        dimensions: ["APP"],
-        metrics: ["ESTIMATED_EARNINGS", "IMPRESSIONS", "CLICKS", "IMPRESSION_RPM"],
-      },
-    }),
-  });
-  if (!res.ok) return empty;
-  const rows = (await res.json()) as Array<{
-    row?: {
-      dimensionValues?: { APP?: { displayLabel?: string } };
-      metricValues?: {
-        ESTIMATED_EARNINGS?: { microsValue?: string };
-        IMPRESSIONS?: { integerValue?: string };
-        CLICKS?: { integerValue?: string };
-        IMPRESSION_RPM?: { microsValue?: string };
-      };
-    };
-  }>;
-  const byApp: Record<string, { earnings: number; impressions: number; clicks: number; ecpm: number }> = {};
-  for (const item of rows) {
-    const label = item.row?.dimensionValues?.APP?.displayLabel?.toLowerCase() || "";
-    const mv = item.row?.metricValues;
-    if (!label || !mv) continue;
-    byApp[label] = {
-      earnings: Number(mv.ESTIMATED_EARNINGS?.microsValue || 0) / 1_000_000,
-      impressions: Number(mv.IMPRESSIONS?.integerValue || 0),
-      clicks: Number(mv.CLICKS?.integerValue || 0),
-      ecpm: Number(mv.IMPRESSION_RPM?.microsValue || 0) / 1_000_000,
-    };
-  }
-  cachedAdMobReport = { expiresAt: Date.now() + 15 * 60 * 1000, byApp };
-  const pkgShort = packageName.split(".").pop()?.toLowerCase() || "";
-  const matchedKey = Object.keys(byApp).find((k) => k.includes(pkgShort));
-  const hit = matchedKey ? byApp[matchedKey] : undefined;
-  return hit ? { admobEarnings: hit.earnings, admobImpressions: hit.impressions, admobClicks: hit.clicks, admobEcpm: hit.ecpm } : empty;
-}
-
 async function fetchCountryBreakdownFromGcs(
   token: string,
   bucket: string,
