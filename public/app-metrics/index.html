@@ -1289,7 +1289,7 @@
         o.append(card(title,notes));
         if(!available)continue;
         const table=node("div");table.className="table-wrap";const t=node("table"),head=node("thead"),tr=node("tr");
-        const labels=key==="admob"?["App","Einnahmen geschätzt","Einblendungen","Anfragen","Auslieferung / Anfragen"]:["App","Betrag","Währung"];
+        const labels=key==="admob"?["App","Einnahmen geschätzt","Einblendungen","Anfragen","Übereinstimmungsrate"]:["App","Betrag","Währung"];
         for(const label of labels)tr.append(node("th",label));head.append(tr);t.append(head);const tbody=node("tbody");
         const rows=[...(d.rows||[])].sort((a,b)=>a.currency===b.currency?b.amountMicros-a.amountMicros:a.currency.localeCompare(b.currency));
         for(const row of rows){
