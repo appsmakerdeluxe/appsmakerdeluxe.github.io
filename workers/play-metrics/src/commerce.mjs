@@ -115,3 +115,39 @@ export async function boundedRead(response,max=MAX_ZIP){
   finally{await reader.cancel().catch(()=>{});}
   const data=new Uint8Array(length);let p=0;for(const c of chunks){data.set(c,p);p+=c.length;}return data.buffer;
 }
+
+/** Parse an official AdMob German TSV export, with metadata verified in the same report UI.
+ * CSV is rounded to cents; the separately observed report total is authoritative, never row sum. */
+export function parseAdMobSnapshot(input){
+  if(!input || input.source!=="AdMob Network Report export" || input.currency!=="EUR" ||
+     !/^\d{4}-\d{2}-\d{2}$/.test(input.startDate)||!/^\d{4}-\d{2}-\d{2}$/.test(input.endDate)||
+     input.startDate>input.endDate||input.startDate.slice(0,7)!==input.endDate.slice(0,7)||
+     !Number.isFinite(Date.parse(input.observedAt))||Date.parse(input.observedAt)>Date.now()+60000||
+     !Array.isArray(input.rows)||input.rows.length>500)throw Error("BAD_ADMOB_SNAPSHOT");
+  const count=x=>{if(!Number.isSafeInteger(x)||x<0)throw Error("BAD_ADMOB_SNAPSHOT");return x;};
+  const micros=x=>{if(!Number.isSafeInteger(x)||x<0||x%10000!==0)throw Error("BAD_ADMOB_SNAPSHOT");return x;};
+  for(const d of [input.startDate,input.endDate])if(!Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d||d>input.observedAt.slice(0,10))throw Error("BAD_ADMOB_SNAPSHOT");
+  const seen=new Set(),rows=input.rows.map(r=>{
+    if(typeof r.name!=="string"||!r.name.trim()||r.name.length>200||seen.has(r.name))throw Error("BAD_ADMOB_SNAPSHOT");seen.add(r.name);
+    const requests=count(r.requests),matchedRequests=count(r.matchedRequests),impressions=count(r.impressions),clicks=count(r.clicks);
+    if(matchedRequests>requests)throw Error("BAD_ADMOB_SNAPSHOT");
+    return {name:r.name,packageName:null,currency:"EUR",amountMicros:micros(r.amountMicros),requests,matchedRequests,impressions,clicks};
+  });
+  const total=micros(input.totalMicros);
+  // Rounding of individual rows can differ from report total by half a cent per row.
+  if(Math.abs(rows.reduce((n,r)=>n+r.amountMicros,0)-total)>10000*Math.max(1,rows.length))throw Error("BAD_ADMOB_SNAPSHOT");
+  return {status:"ok",source:input.source,kind:"estimated",precision:"rounded-cents",currency:"EUR",period:input.endDate.slice(0,7),startDate:input.startDate,endDate:input.endDate,asOf:input.observedAt,rows,totals:{EUR:total},inventory:[]};
+}
+export function parseAdMobTsv(tsv,meta){
+  if(typeof tsv!=="string"||tsv.length>1000000)throw Error("REPORT_LIMIT");
+  const lines=tsv.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean);
+  const headers=(lines.shift()||"").split("\t");
+  const names=["App","Geschätzte Einnahmen (EUR)","Anfragen","Anfragen mit Übereinstimmung","Impressionen","Klicks"];
+  const cols=names.map(n=>headers.indexOf(n));if(cols.some(i=>i<0))throw Error("REPORT_SCHEMA");
+  const number=v=>{if(!/^\d+$/.test(v))throw Error("REPORT_SCHEMA");return Number(v)};
+  const money=v=>{if(!/^\d+,\d{2}$/.test(v))throw Error("REPORT_SCHEMA");return Number(v.replace(",",""))*10000};
+  const rows=lines.map(line=>{const cells=line.split("\t");if(cells.length!==headers.length)throw Error("REPORT_SCHEMA");
+    const [name,amount,requests,matchedRequests,impressions,clicks]=cols.map(i=>cells[i]);return {name,amountMicros:money(amount),requests:number(requests),matchedRequests:number(matchedRequests),impressions:number(impressions),clicks:number(clicks)};
+  });
+  return parseAdMobSnapshot({...meta,rows});
+}
