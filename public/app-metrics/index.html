@@ -1285,7 +1285,7 @@
       const o=$extra("revenueOverview"),r=$extra("revenueRows");o.replaceChildren();r.replaceChildren();
       for(const [key,title] of [["admob","AdMob · laufender Monat"],["playGross","Play · Kaufumsatz brutto"],["playNet","Play · letzte Monatsabrechnung"]]){
         const d=data[key],available=d&&["ok","partial"].includes(d.status);
-        const totals=available?Object.entries(d.totals||{}).map(([c,n])=>amount(n,c)):[];const notes=available?[totals.length?totals.join(" · "):"Keine gemeldeten Beträge",d.period||"Zeitraum unklar","Stand: "+dateLabel(d.asOf),d.status==="partial"?"Teilbericht – nicht vollständig":"Bericht abgerufen"]:[missing(d)];
+        const totals=available?Object.entries(d.totals||{}).map(([c,n])=>amount(n,c)):[];const notes=available?[totals.length?totals.join(" · "):"Keine gemeldeten Beträge",d.period||"Zeitraum unklar","Stand: "+dateLabel(d.asOf),d.status==="partial"?"Teilbericht – nicht vollständig":"Bericht abgerufen",d.source||"",d.precision==="rounded-cents"?"Export: auf Cent gerundet; Gesamtsumme aus AdMob-Bericht":"",d.startDate&&d.endDate?d.startDate+" bis "+d.endDate:""]:[missing(d)];
         o.append(card(title,notes));
         if(!available)continue;
         const table=node("div");table.className="table-wrap";const t=node("table"),head=node("thead"),tr=node("tr");
