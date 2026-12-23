@@ -511,7 +511,7 @@
       <div id="reviewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px"></div>
     </section>
     <section id="revenueSection" role="tabpanel" aria-labelledby="tabRevenueBtn" hidden>
-      <div class="playcheck-bar"><div><h2>Einnahmen je App</h2><p id="revenueStatus" role="status">Noch keine Daten geladen.</p></div><button id="revenueRefresh" class="btn-primary" type="button">↻ Bericht neu laden</button></div>
+      <div class="playcheck-bar"><div><h2>Einnahmen je App</h2><p id="revenueStatus" role="status">Noch keine Daten geladen.</p></div><button id="revenueRefresh" class="btn-primary" type="button">↻ Live abrufen</button></div>
       <p style="color:var(--muted)"><span id="revenueFreshness">Die tatsächliche Datenquelle und ihr Stand erscheinen beim Laden.</span> <a href="https://admob.google.com/v2/home" target="_blank" rel="noopener noreferrer">AdMob direkt öffnen</a></p>
       <p>Werbung: geschätzte AdMob-Netzwerkeinnahmen. Play: Kaufumsatz inkl. Steuer vor Abzügen und getrennt die letzte Monatsabrechnung. Nicht addieren: unterschiedliche Zeiträume und Berechnungsgrundlagen. Keine Bestätigung einer Auszahlung.</p>
       <div id="revenueOverview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
@@ -1276,6 +1276,7 @@
         $extra(key+"Refresh").disabled=false;
       }
       $extra("revenueOverview").replaceChildren();
+      admobLiveGrant=null;
       $extra("revenueFreshness").textContent="Die tatsächliche Datenquelle und ihr Stand erscheinen beim Laden.";
     }
     function node(tag,txt){const el=document.createElement(tag);if(txt!=null)el.textContent=String(txt);return el;}
@@ -1326,14 +1327,120 @@
           const saved=ads?.source==="AdMob Network Report export";
           const available=ads&&["ok","partial"].includes(ads.status);
           $extra("revenueStatus").textContent=available?"AdMob-Datenstand: "+dateLabel(ads.asOf):"AdMob-Daten derzeit nicht verfügbar.";
-          $extra("revenueFreshness").textContent=saved?"Gespeicherter AdMob-Bericht. Neu laden übernimmt nur den zuletzt importierten Stand, bis die Live-Schnittstelle verbunden ist.":available?"AdMob-Bericht über die Schnittstelle; Berichte können kurz zwischengespeichert sein.":"Die tatsächlichen Berichtsdaten sind derzeit nicht verfügbar.";
+          $extra("revenueFreshness").textContent=saved?"Gespeicherter AdMob-Bericht. Mit „Live abrufen“ werden die neuesten verfügbaren AdMob-Zahlen direkt bei Google geladen. Google kann einmalig um Lesezugriff bitten.":available?"AdMob-Bericht über die Schnittstelle; Berichte können kurz zwischengespeichert sein.":"Die tatsächlichen Berichtsdaten sind derzeit nicht verfügbar.";
         }else{
           $extra("socialStatus").textContent="Neuester Plattformstand: "+dateLabel(data.asOf);
         }
       }catch{if(seq===s.seq)$extra(key+"Status").textContent=s.data?"Abruf fehlgeschlagen; bisheriger Stand bleibt sichtbar.":"Daten derzeit nicht verfügbar.";}
       finally{if(seq===s.seq){s.busy=false;$extra(key+"Refresh").disabled=false;}}
     }
-    for(const key of ["revenue","social"])$extra(key+"Refresh").addEventListener("click",()=>void loadExtra(key,true));
+
+    // Google Identity Services token model. Scope is intentionally report-only;
+    // no refresh token, client secret, persistent credential or Worker token transfer.
+    const ADMOB_REPORT_SCOPE="https://www.googleapis.com/auth/admob.report";
+    const ADMOB_REPORT_URL="https://admob.googleapis.com/v1/accounts/pub-3267645357699448/networkReport:generate";
+    let admobLiveGrant=null;
+    const validAdmobGrant=(g,now=Date.now())=>g&&g.expires>now&&typeof g.token==="string";
+    function requestAdmobGrant(ownerToken,seq){
+      if(validAdmobGrant(admobLiveGrant))return Promise.resolve(admobLiveGrant.token);
+      return new Promise((resolve,reject)=>{
+        const oauth=window.google?.accounts?.oauth2;
+        if(!oauth?.initTokenClient){reject(Error("GOOGLE_IDENTITY_UNAVAILABLE"));return;}
+        let finished=false;
+        const timer=setTimeout(()=>fail("GOOGLE_AUTH_TIMEOUT"),90000);
+        const fail=reason=>{if(finished)return;finished=true;clearTimeout(timer);reject(Error(reason));};
+        const client=oauth.initTokenClient({
+          client_id:OAUTH_CLIENT_ID,
+          scope:ADMOB_REPORT_SCOPE,
+          include_granted_scopes:false,
+          login_hint:ALLOWED_EMAIL,
+          prompt:"",
+          callback:r=>{
+            if(finished)return;
+            if(r?.error||!r?.access_token||!oauth.hasGrantedAllScopes(r,ADMOB_REPORT_SCOPE))return fail("READ_PERMISSION_REQUIRED");
+            // Refuse an unexpectedly broader token even if granted elsewhere.
+            if(String(r.scope||"").split(/\s+/).filter(Boolean).some(s=>s!==ADMOB_REPORT_SCOPE))return fail("UNEXPECTED_SCOPE");
+            if(googleIdToken!==ownerToken||extraState.revenue.seq!==seq)return fail("SESSION_CHANGED");
+            const ttl=Number(r.expires_in);
+            if(!Number.isFinite(ttl)||ttl<=0)return fail("INVALID_TOKEN_LIFETIME");
+            admobLiveGrant={token:r.access_token,expires:Date.now()+Math.max(0,ttl-60)*1000};
+            finished=true;clearTimeout(timer);resolve(r.access_token);
+          },
+          error_callback:()=>fail("GOOGLE_AUTH_WINDOW_CLOSED")
+        });
+        try{client.requestAccessToken({prompt:""});}catch{fail("GOOGLE_AUTH_WINDOW_UNAVAILABLE");}
+      });
+    }
+    function admobMonthRange(now=new Date()){
+      const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(now);
+      const n=k=>Number(parts.find(p=>p.type===k).value);
+      const endDate={year:n("year"),month:n("month"),day:n("day")};
+      return {startDate:{...endDate,day:1},endDate};
+    }
+    function parseAdmobLiveReport(messages,requested,now=new Date()){
+      const fail=()=>{throw Error("ADMOB_REPORT_SCHEMA");};
+      const h=messages?.[0]?.header,f=messages?.at?.(-1)?.footer;
+      if(!Array.isArray(messages)||!h||!f||h.localizationSettings?.currencyCode!=="EUR"||!h.reportingTimeZone)return fail();
+      const iso=d=>{if(!d||!Number.isInteger(d.year)||!Number.isInteger(d.month)||!Number.isInteger(d.day))return fail();return [String(d.year).padStart(4,"0"),String(d.month).padStart(2,"0"),String(d.day).padStart(2,"0")].join("-");};
+      const startDate=iso(h.dateRange?.startDate),endDate=iso(h.dateRange?.endDate);
+      if(startDate!==iso(requested.startDate)||endDate!==iso(requested.endDate))return fail();
+      const number=v=>{if(v==null||!/^\d+$/.test(String(v))||!Number.isSafeInteger(Number(v)))return fail();return Number(v);};
+      const rows=[],seen=new Set();let total=0;
+      for(const msg of messages.slice(1,-1)){
+        const row=msg.row,a=row?.dimensionValues?.APP,m=row?.metricValues;
+        if(!a?.value||seen.has(a.value)||!m)return fail();seen.add(a.value);
+        const r={admobAppId:a.value,packageName:null,name:a.displayLabel||a.value,currency:"EUR",
+          amountMicros:number(m.ESTIMATED_EARNINGS?.microsValue),
+          impressions:number(m.IMPRESSIONS?.integerValue),
+          requests:number(m.AD_REQUESTS?.integerValue),
+          matchedRequests:number(m.MATCHED_REQUESTS?.integerValue),
+          clicks:number(m.CLICKS?.integerValue)};
+        if(r.matchedRequests>r.requests)return fail();
+        total+=r.amountMicros;if(!Number.isSafeInteger(total))return fail();rows.push(r);
+      }
+      const matching=number(f.matchingRowCount);const incomplete=!!f.warnings?.length||matching>rows.length;
+      if(!rows.length&&incomplete)return fail();
+      return {status:incomplete?"partial":"ok",source:"AdMob Network Report API (direkt)",kind:"estimated",currency:"EUR",period:endDate.slice(0,7),
+        startDate,endDate,asOf:now.toISOString(),rows,totals:{EUR:total},inventory:[],timezone:h.reportingTimeZone};
+    }
+    async function fetchAdmobLive(token){
+      const dateRange=admobMonthRange();
+      const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),25000);
+      try{
+        const res=await fetch(ADMOB_REPORT_URL,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},cache:"no-store",credentials:"omit",signal:abort.signal,
+          body:JSON.stringify({reportSpec:{dateRange,dimensions:["APP"],metrics:["ESTIMATED_EARNINGS","IMPRESSIONS","CLICKS","AD_REQUESTS","MATCHED_REQUESTS"],localizationSettings:{currencyCode:"EUR",languageCode:"de-DE"}}})});
+        if(!res.ok){if(res.status===401||res.status===403)admobLiveGrant=null;throw Error("ADMOB_REPORT_FAILED");}
+        return parseAdmobLiveReport(await res.json(),dateRange);
+      }finally{clearTimeout(timer);}
+    }
+    async function loadLiveRevenue(){
+      const s=extraState.revenue;
+      if(!googleIdToken||!hasCurrentStudioCredential(googleIdToken)||s.busy)return;
+      const ownerToken=googleIdToken,seq=++s.seq,prior=s.data;
+      s.busy=true;$extra("revenueRefresh").disabled=true;
+      $extra("revenueStatus").textContent="AdMob-Livebericht wird geladen…";
+      const current=()=>seq===s.seq&&ownerToken===googleIdToken;
+      try{
+        const token=await requestAdmobGrant(ownerToken,seq);
+        if(!current())return;
+        const playPromise=fetch(WORKER_URL+"/revenue-summary",{headers:{Authorization:"Bearer "+ownerToken},cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+        const [admob,other]=await Promise.all([fetchAdmobLive(token),playPromise]);
+        if(!current())return;
+        const missingPlay={status:"unavailable",reason:"Play-Bericht konnte derzeit nicht neu geladen werden."};
+        const data={admob,playGross:other?.playGross||prior?.playGross||missingPlay,playNet:other?.playNet||prior?.playNet||missingPlay};
+        s.data=data;renderRevenue(data);
+        $extra("revenueStatus").textContent="AdMob live abgerufen: "+dateLabel(admob.asOf);
+        $extra("revenueFreshness").textContent=admob.status==="partial"?"Google meldet einen Teilbericht oder Datenverzögerungen; Beträge sind geschätzt.":"Direkt bei Google AdMob abgefragt. Einnahmen sind geschätzt; Google kann sie zeitversetzt aktualisieren.";
+      }catch{
+        if(current()){
+          $extra("revenueStatus").textContent=prior?"Live-Abruf fehlgeschlagen; bisheriger Datenstand bleibt sichtbar.":"Live-Abruf fehlgeschlagen; bitte erneut versuchen.";
+          $extra("revenueFreshness").textContent="Google-Lesezugriff oder Bericht konnte nicht bestätigt werden. Keine geschätzten Ersatzwerte.";
+        }
+      }finally{if(current()){s.busy=false;$extra("revenueRefresh").disabled=false;}}
+    }
+
+    $extra("revenueRefresh").addEventListener("click",()=>void loadLiveRevenue());
+    $extra("socialRefresh").addEventListener("click",()=>void loadExtra("social",true));
 
     function reviewSelectTab(key){
       Object.entries(reviewTabs).forEach(([name,[tab,panel]])=>{
