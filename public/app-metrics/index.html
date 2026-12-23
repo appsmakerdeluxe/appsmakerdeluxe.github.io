@@ -511,13 +511,15 @@
       <div id="reviewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px"></div>
     </section>
     <section id="revenueSection" role="tabpanel" aria-labelledby="tabRevenueBtn" hidden>
-      <div class="playcheck-bar"><div><h2>Einnahmen je App</h2><p id="revenueStatus" role="status">Noch keine Daten geladen.</p></div><button id="revenueRefresh" class="btn-primary">↻ Abrufen</button></div>
+      <div class="playcheck-bar"><div><h2>Einnahmen je App</h2><p id="revenueStatus" role="status">Noch keine Daten geladen.</p></div><button id="revenueRefresh" class="btn-primary" type="button">↻ Bericht neu laden</button></div>
+      <p style="color:var(--muted)"><span id="revenueFreshness">Die tatsächliche Datenquelle und ihr Stand erscheinen beim Laden.</span> <a href="https://admob.google.com/v2/home" target="_blank" rel="noopener noreferrer">AdMob direkt öffnen</a></p>
       <p>Werbung: geschätzte AdMob-Netzwerkeinnahmen. Play: Kaufumsatz inkl. Steuer vor Abzügen und getrennt die letzte Monatsabrechnung. Nicht addieren: unterschiedliche Zeiträume und Berechnungsgrundlagen. Keine Bestätigung einer Auszahlung.</p>
       <div id="revenueOverview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
       <div id="revenueRows" style="display:grid;gap:12px;margin-top:12px"></div>
     </section>
     <section id="socialSection" role="tabpanel" aria-labelledby="tabSocialBtn" hidden>
-      <div class="playcheck-bar"><div><h2>Aufrufe und Reichweite</h2><p id="socialStatus" role="status">Noch keine Daten geladen.</p></div><button id="socialRefresh" class="btn-primary">↻ Abrufen</button></div>
+      <div class="playcheck-bar"><div><h2>Aufrufe und Reichweite</h2><p id="socialStatus" role="status">Noch keine Daten geladen.</p></div><button id="socialRefresh" class="btn-primary" type="button">↻ Bericht neu laden</button></div>
+      <p style="color:var(--muted)">Dieser Button lädt die gespeicherten Plattformberichte neu. Die jeweilige Karte zeigt den Zeitpunkt der Datenerfassung.</p>
       <p>Nur bestätigte Plattformzahlen. YouTube und TikTok melden Videoaufrufe, Instagram meldet Content-Aufrufe (einschließlich anderer Beiträge). Aufrufe sind keine einzelnen Personen; Reichweite und Follower werden getrennt angezeigt. Keine plattformübergreifende Besucher-Summe. Unterschiedliche Berichtszeiträume werden angezeigt.</p>
       <div id="socialRows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
     </section>
@@ -1274,6 +1276,7 @@
         $extra(key+"Refresh").disabled=false;
       }
       $extra("revenueOverview").replaceChildren();
+      $extra("revenueFreshness").textContent="Die tatsächliche Datenquelle und ihr Stand erscheinen beim Laden.";
     }
     function node(tag,txt){const el=document.createElement(tag);if(txt!=null)el.textContent=String(txt);return el;}
     function card(title,lines){const el=node("article");el.className="playcheck-bar";el.style.display="block";el.append(node("h3",title));for(const line of lines)el.append(node("p",line));return el;}
@@ -1285,7 +1288,7 @@
       const o=$extra("revenueOverview"),r=$extra("revenueRows");o.replaceChildren();r.replaceChildren();
       for(const [key,title] of [["admob","AdMob · laufender Monat"],["playGross","Play · Kaufumsatz brutto"],["playNet","Play · letzte Monatsabrechnung"]]){
         const d=data[key],available=d&&["ok","partial"].includes(d.status);
-        const totals=available?Object.entries(d.totals||{}).map(([c,n])=>amount(n,c)):[];const notes=available?[totals.length?totals.join(" · "):"Keine gemeldeten Beträge",d.period||"Zeitraum unklar","Stand: "+dateLabel(d.asOf),d.status==="partial"?"Teilbericht – nicht vollständig":"Bericht abgerufen",d.source||"",d.precision==="rounded-cents"?"Export: auf Cent gerundet; Gesamtsumme aus AdMob-Bericht":"",d.startDate&&d.endDate?d.startDate+" bis "+d.endDate:""]:[missing(d)];
+        const totals=available?Object.entries(d.totals||{}).map(([c,n])=>amount(n,c)):[];const notes=available?[totals.length?totals.join(" · "):"Keine gemeldeten Beträge",d.period||"Zeitraum unklar","Stand: "+dateLabel(d.asOf),d.status==="partial"?"Teilbericht – nicht vollständig":d.source==="AdMob Network Report export"?"Gespeicherter AdMob-Export (kein Live-Abruf)":"Bericht verfügbar",d.source||"",d.precision==="rounded-cents"?"App-Beträge auf Cent gerundet; Gesamtsumme direkt aus dem AdMob-Bericht und kann von der Zeilensumme abweichen.":"",d.startDate&&d.endDate?d.startDate+" bis "+d.endDate:""]:[missing(d)];
         o.append(card(title,notes));
         if(!available)continue;
         const table=node("div");table.className="table-wrap";const t=node("table"),head=node("thead"),tr=node("tr");
@@ -1318,7 +1321,15 @@
         if(!res.ok)throw Error("READ_FAILED");
         const data=await res.json();if(seq!==s.seq||token!==googleIdToken)return;
         s.data=data;(key==="revenue"?renderRevenue:renderSocial)(data);
-        $extra(key+"Status").textContent="Abgerufen: "+dateLabel(data.asOf||new Date().toISOString());
+        if(key==="revenue"){
+          const ads=data.admob;
+          const saved=ads?.source==="AdMob Network Report export";
+          const available=ads&&["ok","partial"].includes(ads.status);
+          $extra("revenueStatus").textContent=available?"AdMob-Datenstand: "+dateLabel(ads.asOf):"AdMob-Daten derzeit nicht verfügbar.";
+          $extra("revenueFreshness").textContent=saved?"Gespeicherter AdMob-Bericht. Neu laden übernimmt nur den zuletzt importierten Stand, bis die Live-Schnittstelle verbunden ist.":available?"AdMob-Bericht über die Schnittstelle; Berichte können kurz zwischengespeichert sein.":"Die tatsächlichen Berichtsdaten sind derzeit nicht verfügbar.";
+        }else{
+          $extra("socialStatus").textContent="Neuester Plattformstand: "+dateLabel(data.asOf);
+        }
       }catch{if(seq===s.seq)$extra(key+"Status").textContent=s.data?"Abruf fehlgeschlagen; bisheriger Stand bleibt sichtbar.":"Daten derzeit nicht verfügbar.";}
       finally{if(seq===s.seq){s.busy=false;$extra(key+"Refresh").disabled=false;}}
     }
