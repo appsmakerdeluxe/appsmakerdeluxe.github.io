@@ -321,7 +321,7 @@
     .auth-gate p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin: 0 0 20px; }
     .auth-btn-wrap { display: flex; justify-content: center; min-height: 44px; }
     .auth-error { color: #f87171; font-size: 0.86rem; margin-top: 14px; min-height: 1.2em; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .tab-btn {
       padding: 10px 18px;
       border-radius: 12px;
@@ -406,6 +406,8 @@
       <button id="tabMetricsBtn" class="tab-btn active" type="button" role="tab" aria-selected="true">📊 Metriken</button>
       <button id="tabPlayCheckBtn" class="tab-btn" type="button" role="tab" aria-selected="false">🛡️ Play-Check</button>
       <button id="tabReviewsBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="reviewsSection">⭐ Rezensionen</button>
+      <button id="tabRevenueBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="revenueSection">💶 Einnahmen</button>
+      <button id="tabSocialBtn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="socialSection">🎬 Social Media</button>
     </nav>
 
     <div id="metricsSection">
@@ -508,6 +510,17 @@
       </div>
       <div id="reviewsList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px"></div>
     </section>
+    <section id="revenueSection" role="tabpanel" aria-labelledby="tabRevenueBtn" hidden>
+      <div class="playcheck-bar"><div><h2>Einnahmen je App</h2><p id="revenueStatus" role="status">Noch keine Daten geladen.</p></div><button id="revenueRefresh" class="btn-primary">↻ Abrufen</button></div>
+      <p>Werbung: geschätzte AdMob-Netzwerkeinnahmen. Play: Kaufumsatz inkl. Steuer vor Abzügen und getrennt die letzte Monatsabrechnung. Nicht addieren: unterschiedliche Zeiträume und Berechnungsgrundlagen. Keine Bestätigung einer Auszahlung.</p>
+      <div id="revenueOverview" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
+      <div id="revenueRows" style="display:grid;gap:12px;margin-top:12px"></div>
+    </section>
+    <section id="socialSection" role="tabpanel" aria-labelledby="tabSocialBtn" hidden>
+      <div class="playcheck-bar"><div><h2>Video-Aufrufe und Reichweite</h2><p id="socialStatus" role="status">Noch keine Daten geladen.</p></div><button id="socialRefresh" class="btn-primary">↻ Abrufen</button></div>
+      <p>Nur bestätigte Plattformzahlen. Aufrufe sind keine einzelnen Personen; Reichweite und Follower werden getrennt angezeigt. Keine plattformübergreifende Besucher-Summe. Unterschiedliche Berichtszeiträume werden angezeigt.</p>
+      <div id="socialRows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px"></div>
+    </section>
   </div>
 
   <script>
@@ -578,7 +591,7 @@
       { id: "reviewCount", label: "Reviews", defaultOn: false, sortable: true },
       { id: "crashRate", label: "Crash-Rate", defaultOn: true, sortable: true },
       { id: "anrRate", label: "ANR-Rate", defaultOn: false, sortable: true },
-      { id: "admobEarnings", label: "AdMob Einnahmen", defaultOn: true, sortable: true },
+      { id: "admobEarnings", label: "AdMob (Monat, geschätzt)", defaultOn: true, sortable: true },
       { id: "admobImpressions", label: "AdMob Impr.", defaultOn: false, sortable: true },
       { id: "admobClicks", label: "AdMob Klicks", defaultOn: false, sortable: true },
       { id: "admobEcpm", label: "AdMob eCPM", defaultOn: false, sortable: true },
@@ -1126,7 +1139,7 @@
 
 
     const rev = Object.fromEntries(["Section","Status","Updated","UpdatedTime","Overview","Refresh","Filter","Issues","List"].map(x=>[x,document.getElementById("reviews"+x)]));
-    const reviewTabs = {metrics:[document.getElementById("tabMetricsBtn"),document.getElementById("metricsSection")],play:[document.getElementById("tabPlayCheckBtn"),document.getElementById("playCheckSection")],reviews:[document.getElementById("tabReviewsBtn"),rev.Section]};
+    const reviewTabs = {metrics:[document.getElementById("tabMetricsBtn"),document.getElementById("metricsSection")],play:[document.getElementById("tabPlayCheckBtn"),document.getElementById("playCheckSection")],reviews:[document.getElementById("tabReviewsBtn"),rev.Section],revenue:[document.getElementById("tabRevenueBtn"),document.getElementById("revenueSection")],social:[document.getElementById("tabSocialBtn"),document.getElementById("socialSection")] };
     const REVIEW_SNAPSHOT_KEY = "appMetrics.reviewSnapshot.v1";
     let summaries=null, revSeq=0, revBusy=false;
     const reviewTimestamp = new Intl.DateTimeFormat("de-DE",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Berlin"});
@@ -1251,13 +1264,75 @@
         showReviewSnapshot();
       }finally{if(seq===revSeq){revBusy=false;rev.Refresh.disabled=false;}}
     }
+
+    const extraState={revenue:{seq:0,data:null,busy:false},social:{seq:0,data:null,busy:false}};
+    const $extra=id=>document.getElementById(id);
+    function resetExtras(){
+      for(const key of ["revenue","social"]){
+        extraState[key].seq++;extraState[key].data=null;extraState[key].busy=false;
+        $extra(key+"Status").textContent="Noch keine Daten geladen."; $extra(key+"Rows").replaceChildren();
+        $extra(key+"Refresh").disabled=false;
+      }
+      $extra("revenueOverview").replaceChildren();
+    }
+    function node(tag,txt){const el=document.createElement(tag);if(txt!=null)el.textContent=String(txt);return el;}
+    function card(title,lines){const el=node("article");el.className="playcheck-bar";el.style.display="block";el.append(node("h3",title));for(const line of lines)el.append(node("p",line));return el;}
+    const amount=(n,c)=>Number.isSafeInteger(n)&&/^[A-Z]{3}$/.test(c)?new Intl.NumberFormat("de-DE",{style:"currency",currency:c}).format(n/1e6):"–";
+    const dateLabel=x=>x&&Number.isFinite(Date.parse(x))?reviewTimestamp.format(new Date(x)):"unbekannt";
+    const missing=d=>d?.reason||"Noch keine bestätigten Daten.";
+    const appLabel=(pkg,name)=>APPS.find(x=>x.pkg===pkg)?.name||name||pkg||"Nicht zugeordnet";
+    function renderRevenue(data){
+      const o=$extra("revenueOverview"),r=$extra("revenueRows");o.replaceChildren();r.replaceChildren();
+      for(const [key,title] of [["admob","AdMob · laufender Monat"],["playGross","Play · Kaufumsatz brutto"],["playNet","Play · letzte Monatsabrechnung"]]){
+        const d=data[key],available=d&&["ok","partial"].includes(d.status);
+        const totals=available?Object.entries(d.totals||{}).map(([c,n])=>amount(n,c)):[];const notes=available?[totals.length?totals.join(" · "):"Keine gemeldeten Beträge",d.period||"Zeitraum unklar","Stand: "+dateLabel(d.asOf),d.status==="partial"?"Teilbericht – nicht vollständig":"Bericht abgerufen"]:[missing(d)];
+        o.append(card(title,notes));
+        if(!available)continue;
+        const table=node("div");table.className="table-wrap";const t=node("table"),head=node("thead"),tr=node("tr");
+        const labels=key==="admob"?["App","Einnahmen geschätzt","Einblendungen","Anfragen","Auslieferung / Anfragen"]:["App","Betrag","Währung"];
+        for(const label of labels)tr.append(node("th",label));head.append(tr);t.append(head);const tbody=node("tbody");
+        const rows=[...(d.rows||[])].sort((a,b)=>a.currency===b.currency?b.amountMicros-a.amountMicros:a.currency.localeCompare(b.currency));
+        for(const row of rows){
+          const line=node("tr");let vals=[appLabel(row.packageName,row.name),amount(row.amountMicros,row.currency)];
+          if(key==="admob")vals.push(fmt(row.impressions),fmt(row.requests),row.requests?((row.matchedRequests/row.requests)*100).toFixed(1)+" %":"–");else vals.push(row.currency);
+          vals.forEach(v=>line.append(node("td",v)));tbody.append(line);
+        }
+        if(key==="admob")for(const a of d.inventory||[]){if(a.reportRow)continue;const line=node("tr");[appLabel(a.packageName,a.name),"Keine Reportzeile","–","–","–"].forEach(v=>line.append(node("td",v)));tbody.append(line);}
+        t.append(tbody);table.append(t);r.append(node("h3",title),table);
+      }
+    }
+    function renderSocial(data){
+      const r=$extra("socialRows");r.replaceChildren();
+      for(const [key,name] of [["youtube","YouTube"],["instagram","Instagram"],["tiktok","TikTok"]]){
+        const p=data.platforms?.find(x=>x.platform===key);
+        if(!p||p.status==="unavailable"){r.append(card(name,["Keine bestätigten Daten verfügbar."]));continue;}
+        r.append(card(name,[p.account,"Aufrufe: "+fmt(p.views),"Reichweite: "+fmt(p.reach),"Follower: "+fmt(p.followers),p.startDate+" bis "+p.endDate,"Quelle: "+p.source+" · Stand: "+dateLabel(p.observedAt),p.status==="partial"?"Teilbericht – nicht vollständig":""]));
+      }
+    }
+    async function loadExtra(key,force=false){
+      const s=extraState[key];if(!googleIdToken||!hasCurrentStudioCredential(googleIdToken)||s.busy||(!force&&s.data))return;
+      const token=googleIdToken,seq=++s.seq;s.busy=true;$extra(key+"Refresh").disabled=true;
+      $extra(key+"Status").textContent="Bericht wird geladen…";
+      try{
+        const res=await fetch(WORKER_URL+"/"+key+"-summary",{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+        if(!res.ok)throw Error("READ_FAILED");
+        const data=await res.json();if(seq!==s.seq||token!==googleIdToken)return;
+        s.data=data;(key==="revenue"?renderRevenue:renderSocial)(data);
+        $extra(key+"Status").textContent="Abgerufen: "+dateLabel(data.asOf||new Date().toISOString());
+      }catch{if(seq===s.seq)$extra(key+"Status").textContent=s.data?"Abruf fehlgeschlagen; bisheriger Stand bleibt sichtbar.":"Daten derzeit nicht verfügbar.";}
+      finally{if(seq===s.seq){s.busy=false;$extra(key+"Refresh").disabled=false;}}
+    }
+    for(const key of ["revenue","social"])$extra(key+"Refresh").addEventListener("click",()=>void loadExtra(key,true));
+
     function reviewSelectTab(key){
       Object.entries(reviewTabs).forEach(([name,[tab,panel]])=>{
         const current=name===key;tab.classList.toggle("active",current);tab.setAttribute("aria-selected",String(current));tab.tabIndex=current?0:-1;panel.hidden=!current;panel.style.display=current?"block":"none";
       });
       if(key==="play") loadSavedPlayCheckOnly();
+      if(key==="revenue"||key==="social") void loadExtra(key);
     }
     function resetReviewView(){
+      resetExtras();
       revSeq++;revBusy=false;summaries=null;rev.Status.textContent="Noch kein Bericht geladen.";
       rev.Refresh.disabled=false;rev.Refresh.textContent="↻ Rezensionen abrufen";rev.Filter.value="";rev.Issues.checked=false;
       try{sessionStorage.removeItem(REVIEW_SNAPSHOT_KEY);}catch{}
@@ -1268,7 +1343,7 @@
       const tab=reviewTabs[key][0];tab.tabIndex=i? -1:0;
       tab.addEventListener("click",()=>reviewSelectTab(key));
       tab.addEventListener("keydown",event=>{
-        const n=event.key==="Home"?0:event.key==="End"?2:event.key==="ArrowLeft"?(i+2)%3:event.key==="ArrowRight"?(i+1)%3:-1;
+        const n=event.key==="Home"?0:event.key==="End"?revKeys.length-1:event.key==="ArrowLeft"?(i+revKeys.length-1)%revKeys.length:event.key==="ArrowRight"?(i+1)%revKeys.length:-1;
         if(n<0)return;event.preventDefault();reviewSelectTab(revKeys[n]);reviewTabs[revKeys[n]][0].focus();
       });
     });
