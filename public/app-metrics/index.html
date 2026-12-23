@@ -1379,30 +1379,32 @@
       return {startDate:{...endDate,day:1},endDate};
     }
     function parseAdmobLiveReport(messages,requested,now=new Date()){
-      const fail=()=>{throw Error("ADMOB_REPORT_SCHEMA");};
+      const fail=(part)=>{throw Error("ADMOB_SCHEMA_"+part);};
       const h=messages?.[0]?.header,f=messages?.at?.(-1)?.footer;
-      if(!Array.isArray(messages)||!h||!f||h.localizationSettings?.currencyCode!=="EUR"||!h.reportingTimeZone)return fail();
-      const iso=d=>{if(!d||!Number.isInteger(d.year)||!Number.isInteger(d.month)||!Number.isInteger(d.day))return fail();return [String(d.year).padStart(4,"0"),String(d.month).padStart(2,"0"),String(d.day).padStart(2,"0")].join("-");};
+      if(!Array.isArray(messages))return fail("STREAM");
+      if(!h||!f)return fail("HEADER_FOOTER");
+      if(h.localizationSettings?.currencyCode!=="EUR")return fail("CURRENCY");
+      const iso=d=>{if(!d||!Number.isInteger(d.year)||!Number.isInteger(d.month)||!Number.isInteger(d.day))return fail("DATE");return [String(d.year).padStart(4,"0"),String(d.month).padStart(2,"0"),String(d.day).padStart(2,"0")].join("-");};
       const startDate=iso(h.dateRange?.startDate),endDate=iso(h.dateRange?.endDate);
-      if(startDate!==iso(requested.startDate)||endDate!==iso(requested.endDate))return fail();
-      const number=v=>{if(v==null||!/^\d+$/.test(String(v))||!Number.isSafeInteger(Number(v)))return fail();return Number(v);};
+      if(startDate!==iso(requested.startDate)||endDate!==iso(requested.endDate))return fail("DATE_RANGE");
+      const number=(v,part="NUMBER")=>{if(v==null||!/^\d+$/.test(String(v))||!Number.isSafeInteger(Number(v)))return fail(part);return Number(v);};
       const rows=[],seen=new Set();let total=0;
       for(const msg of messages.slice(1,-1)){
         const row=msg.row,a=row?.dimensionValues?.APP,m=row?.metricValues;
-        if(!a?.value||seen.has(a.value)||!m)return fail();seen.add(a.value);
+        if(!a?.value||seen.has(a.value)||!m)return fail("ROW");seen.add(a.value);
         const r={admobAppId:a.value,packageName:null,name:a.displayLabel||a.value,currency:"EUR",
-          amountMicros:number(m.ESTIMATED_EARNINGS?.microsValue),
-          impressions:number(m.IMPRESSIONS?.integerValue),
-          requests:number(m.AD_REQUESTS?.integerValue),
-          matchedRequests:number(m.MATCHED_REQUESTS?.integerValue),
-          clicks:number(m.CLICKS?.integerValue)};
-        if(r.matchedRequests>r.requests)return fail();
-        total+=r.amountMicros;if(!Number.isSafeInteger(total))return fail();rows.push(r);
+          amountMicros:number(m.ESTIMATED_EARNINGS?.microsValue,"EARNINGS"),
+          impressions:number(m.IMPRESSIONS?.integerValue,"IMPRESSIONS"),
+          requests:number(m.AD_REQUESTS?.integerValue,"REQUESTS"),
+          matchedRequests:number(m.MATCHED_REQUESTS?.integerValue,"MATCHED"),
+          clicks:number(m.CLICKS?.integerValue,"CLICKS")};
+        if(r.matchedRequests>r.requests)return fail("COUNTS");
+        total+=r.amountMicros;if(!Number.isSafeInteger(total))return fail("TOTAL");rows.push(r);
       }
-      const matching=number(f.matchingRowCount);const incomplete=!!f.warnings?.length||matching>rows.length;
-      if(!rows.length&&incomplete)return fail();
+      const matching=number(f.matchingRowCount,"ROW_COUNT");const incomplete=!!f.warnings?.length||matching>rows.length;
+      if(!rows.length&&incomplete)return fail("EMPTY_PARTIAL");
       return {status:incomplete?"partial":"ok",source:"AdMob Network Report API (direkt)",kind:"estimated",currency:"EUR",period:endDate.slice(0,7),
-        startDate,endDate,asOf:now.toISOString(),rows,totals:{EUR:total},inventory:[],timezone:h.reportingTimeZone};
+        startDate,endDate,asOf:now.toISOString(),rows,totals:{EUR:total},inventory:[],timezone:h.reportingTimeZone||null};
     }
     async function fetchAdmobLive(token){
       const dateRange=admobMonthRange();
@@ -1436,7 +1438,9 @@
         if(current()){
           $extra("revenueStatus").textContent=prior?"Live-Abruf fehlgeschlagen; bisheriger Datenstand bleibt sichtbar.":"Live-Abruf fehlgeschlagen; bitte erneut versuchen.";
           const known={GOOGLE_IDENTITY_UNAVAILABLE:"Google-Anmeldung ist noch nicht verfügbar.",READ_PERMISSION_DENIED:"Leseberechtigung nicht erteilt.",GOOGLE_CONSENT_REQUIRED:"Google verlangt eine zusätzliche Bestätigung.",GOOGLE_TOKEN_ERROR:"Google konnte kein Berichtstoken ausstellen.",READ_PERMISSION_REQUIRED:"Berichtsleserecht fehlt.",UNEXPECTED_SCOPE:"Google hat einen unerwartet breiten Zugriff zurückgegeben. Dieser wird aus Sicherheitsgründen nicht genutzt.",SESSION_CHANGED:"Die Anmeldung hat sich geändert.",INVALID_TOKEN_LIFETIME:"Google hat keine gültige Token-Laufzeit geliefert.",GOOGLE_AUTH_TIMEOUT:"Google-Freigabe nicht rechtzeitig abgeschlossen.",GOOGLE_AUTH_WINDOW_CLOSED:"Google-Freigabefenster wurde geschlossen.",GOOGLE_AUTH_WINDOW_UNAVAILABLE:"Google-Freigabefenster konnte nicht geöffnet werden.",ADMOB_HTTP_400:"AdMob hat die Berichtsanfrage abgelehnt (400).",ADMOB_HTTP_401:"AdMob-Anmeldung nicht bestätigt (401).",ADMOB_HTTP_403:"AdMob-Berichtslesezugriff verweigert (403).",ADMOB_HTTP_429:"AdMob-Abfragelimit erreicht (429).",ADMOB_HTTP_500:"AdMob-Bericht vorübergehend nicht verfügbar (500).",ADMOB_HTTP_503:"AdMob-Bericht vorübergehend nicht verfügbar (503).",ADMOB_REPORT_SCHEMA:"AdMob-Berichtsformat konnte nicht eindeutig geprüft werden.",ADMOB_REPORT_FAILED:"AdMob hat keinen gültigen Bericht geliefert."};
-          const reason=known[error?.message]||(error?.name==="AbortError"?"AdMob antwortet nicht rechtzeitig.":"Google-Bericht nicht abrufbar.");
+          const schemaParts={STREAM:"Berichtsstrom",HEADER_FOOTER:"Kopf/Ende",CURRENCY:"Währung",DATE:"Datum",DATE_RANGE:"Berichtszeitraum",ROW:"App-Zeile",EARNINGS:"Einnahmen",IMPRESSIONS:"Einblendungen",REQUESTS:"Anfragen",MATCHED:"Übereinstimmungen",CLICKS:"Klicks",COUNTS:"Zähler",TOTAL:"Summe",ROW_COUNT:"Zeilenanzahl",EMPTY_PARTIAL:"leerer Teilbericht",NUMBER:"Kennzahl"};
+          const schemaPart=String(error?.message||"").startsWith("ADMOB_SCHEMA_")?schemaParts[String(error.message).slice(13)]:null;
+          const reason=known[error?.message]||(schemaPart?"AdMob-Bericht nicht eindeutig geprüft ("+schemaPart+").":error?.name==="AbortError"?"AdMob antwortet nicht rechtzeitig.":"Google-Bericht nicht abrufbar.");
           $extra("revenueFreshness").textContent=reason+" Keine geschätzten Ersatzwerte.";
         }
       }finally{if(current()){s.busy=false;$extra("revenueRefresh").disabled=false;}}
