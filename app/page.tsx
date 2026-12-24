@@ -532,6 +532,7 @@ function PortfolioView() {
         </div>
         <div className="hero-grid" id="main-content" tabIndex={-1}>
           <div className="hero-copy">
+            <a href="https://appsmakerdeluxe.com/impressum/" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", marginBottom: "8px", color: "#f2cf8e", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "4px" }}>Impressum / Legal notice</a>
             <h1>
               {t.hero.titleLine1}
               <br />
@@ -1014,7 +1015,7 @@ function PortfolioView() {
           <a href="#videos" onClick={jumpToSection}>{t.nav.videos}</a>
           <a href="#studio" onClick={jumpToSection}>{t.nav.studio}</a>
           <a href="#kontakt" onClick={jumpToSection}>{t.nav.contact}</a>
-          <a href="https://appsmakerdeluxe.com/impressum/">Impressum / Legal notice</a>
+          <a href="https://appsmakerdeluxe.com/impressum/" style={{ color: "#f2cf8e", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "4px" }}>Impressum / Legal notice</a>
           <a
             href={YOUTUBE_CHANNEL_URL}
             target="_blank"
