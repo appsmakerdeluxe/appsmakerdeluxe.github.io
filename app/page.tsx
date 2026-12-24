@@ -1014,6 +1014,7 @@ function PortfolioView() {
           <a href="#videos" onClick={jumpToSection}>{t.nav.videos}</a>
           <a href="#studio" onClick={jumpToSection}>{t.nav.studio}</a>
           <a href="#kontakt" onClick={jumpToSection}>{t.nav.contact}</a>
+          <a href="https://appsmakerdeluxe.com/impressum/">Impressum / Legal notice</a>
           <a
             href={YOUTUBE_CHANNEL_URL}
             target="_blank"
