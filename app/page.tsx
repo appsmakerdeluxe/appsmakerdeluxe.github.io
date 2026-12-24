@@ -532,7 +532,6 @@ function PortfolioView() {
         </div>
         <div className="hero-grid" id="main-content" tabIndex={-1}>
           <div className="hero-copy">
-            <a href="https://appsmakerdeluxe.com/impressum/" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", marginBottom: "8px", color: "#f2cf8e", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "4px" }}>Impressum / Legal notice</a>
             <h1>
               {t.hero.titleLine1}
               <br />
