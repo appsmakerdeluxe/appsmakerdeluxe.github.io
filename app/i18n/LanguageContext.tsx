@@ -45,7 +45,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as LanguageCode | null;
+      const saved = sessionStorage.getItem(STORAGE_KEY) as LanguageCode | null;
       if (saved && SUPPORTED_LANGUAGES.some((item) => item.code === saved)) {
         setLanguageState(saved);
       } else {
@@ -62,7 +62,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = (lang: LanguageCode) => {
     setLanguageState(lang);
     try {
-      localStorage.setItem(STORAGE_KEY, lang);
+      sessionStorage.setItem(STORAGE_KEY, lang);
     } catch {
       // storage unavailable
     }

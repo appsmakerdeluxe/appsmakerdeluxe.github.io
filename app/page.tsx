@@ -5,6 +5,7 @@
 import React from "react";
 import { appHighlights, detailCopy } from "./app-details";
 import ContactForm, { RECIPIENT_EMAIL } from "./ContactForm";
+import { studioPrivacyCopy, studioPrivacyHref } from "./studio-privacy-copy";
 import LanguageSelector from "./components/LanguageSelector";
 import SeasonalDecor from "./components/SeasonalDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
@@ -391,6 +392,7 @@ const catalogCopy: Record<string, readonly [string, string]> = {
 
 function PortfolioView() {
   const { t, isRtl, language } = useLanguage();
+  const privacy = studioPrivacyCopy[language];
   const [detailKey, setDetailKey] = React.useState<string | null>(null);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
 
@@ -414,6 +416,7 @@ function PortfolioView() {
   const [isFading, setIsFading] = React.useState(false);
   const [isPaused, setIsPaused] = React.useState(false);
   const [isVideoActive, setIsVideoActive] = React.useState(false);
+  const [isVideoRequested, setIsVideoRequested] = React.useState(false);
 
   React.useEffect(() => {
     if (isPaused || HERO_APPS.length < 2) return;
@@ -785,7 +788,13 @@ function PortfolioView() {
 
         <div className="youtube-showcase">
           <div className="trailer-card">
-            {isVideoActive ? (
+            {!isVideoActive && <div className="studio-video-privacy-note"><p id="video-privacy-notice">{privacy[1]} {" "}<a href={studioPrivacyHref(language)}>{privacy[0]}</a></p></div>}
+            {isVideoRequested && !isVideoActive ? (
+              <div className="studio-video-consent" role="group" aria-describedby="video-privacy-notice">
+                <button type="button" className="button primary" onClick={() => { setIsVideoRequested(false); setIsVideoActive(true); }}>{privacy[2]}</button>
+                <button type="button" className="button ghost" onClick={() => setIsVideoRequested(false)}>{privacy[3]}</button>
+              </div>
+            ) : isVideoActive ? (
               <div className="trailer-embed-wrap">
                 <iframe
                   src="https://www.youtube-nocookie.com/embed/yG09FU7UE8k?autoplay=1&rel=0"
@@ -797,7 +806,7 @@ function PortfolioView() {
                 <button
                   type="button"
                   className="trailer-close-btn"
-                  onClick={() => setIsVideoActive(false)}
+                  onClick={() => { setIsVideoActive(false); setIsVideoRequested(false); }}
                   aria-label={t.youtube.closeTrailer}
                 >
                   ✕ {t.youtube.closeTrailer}
@@ -808,11 +817,11 @@ function PortfolioView() {
                 className="trailer-preview"
                 role="button"
                 tabIndex={0}
-                onClick={() => setIsVideoActive(true)}
+                onClick={() => setIsVideoRequested(true)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setIsVideoActive(true);
+                    setIsVideoRequested(true);
                   }
                 }}
                 aria-label={t.youtube.playTrailerAria}
@@ -1023,6 +1032,7 @@ function PortfolioView() {
           <a href="#studio" onClick={jumpToSection}>{t.nav.studio}</a>
           <a href="#kontakt" onClick={jumpToSection}>{t.nav.contact}</a>
           <a href="https://appsmakerdeluxe.com/impressum/" style={{ color: "#f2cf8e", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: "4px" }}>Impressum / Legal notice</a>
+          <a href={studioPrivacyHref(language)} className="studio-footer-privacy-link">{privacy[0]}</a>
           <a
             href={YOUTUBE_CHANNEL_URL}
             target="_blank"

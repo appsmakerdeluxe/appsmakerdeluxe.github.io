@@ -1,8 +1,8 @@
 {
-  "../../../../../vs_workspaces/Studio-Support-Private-20261226/repo/node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6e29d3c1e221dce46ffd79bec19b99c1/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "assets/layout-segment-context-BWZnkCHb.js",
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-6iewwQ9E.js",
     "name": "layout-segment-context",
-    "src": "../../../../../vs_workspaces/Studio-Support-Private-20261226/repo/node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6e29d3c1e221dce46ffd79bec19b99c1/node_modules/vinext/dist/shims/layout-segment-context.js",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-S-ySWqyJ.js",
@@ -22,7 +22,7 @@
     "name": "rolldown-runtime"
   },
   "app/page.tsx": {
-    "file": "assets/page-DCv_DFMM.js",
+    "file": "assets/page-BpJ7R0ck.js",
     "name": "page",
     "src": "app/page.tsx",
     "isDynamicEntry": true,
@@ -32,7 +32,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "assets/index-BCqrfl8Y.js",
+    "file": "assets/index-CpeVgZ0S.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -41,7 +41,7 @@
       "_framework-CXnKph_e.js"
     ],
     "dynamicImports": [
-      "../../../../../vs_workspaces/Studio-Support-Private-20261226/repo/node_modules/.pnpm/vinext@0.0.50_@vitejs+plugi_6e29d3c1e221dce46ffd79bec19b99c1/node_modules/vinext/dist/shims/layout-segment-context.js",
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
       "app/page.tsx",
       "virtual:vinext-app-browser-entry"
     ]

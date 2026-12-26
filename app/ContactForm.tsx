@@ -2,13 +2,15 @@
 
 import React, { useState } from "react";
 import { useLanguage } from "./i18n/LanguageContext";
+import { studioPrivacyCopy, studioPrivacyHref } from "./studio-privacy-copy";
 
 export const RECIPIENT_EMAIL = "support@appsmakerdeluxe.com";
 
 type MailClient = "default" | "gmail" | "outlook" | "yahoo";
 
 export default function ContactForm() {
-  const { t, isRtl } = useLanguage();
+  const { t, isRtl, language } = useLanguage();
+  const privacy = studioPrivacyCopy[language];
   const formT = t.contact.form;
 
   const [name, setName] = useState("");
@@ -161,8 +163,9 @@ ${formatBody()}`;
         />
       </label>
 
+      <p className="form-note studio-privacy-note" id="contact-privacy-notice">{privacy[4]} {" "}<a href={studioPrivacyHref(language)}>{privacy[0]}</a></p>
       <div className="contact-actions">
-        <button type="submit" className="button primary submit-btn">
+        <button type="submit" className="button primary submit-btn" aria-describedby="contact-privacy-notice">
           {formT.submitButton}{" "}
           <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
         </button>
