@@ -21,6 +21,7 @@ export interface LanguageInfo {
 }
 
 export interface AppItemTranslation {
+  highlights?: string;
   name: string;
   tag: string;
   description: string;
@@ -63,6 +64,7 @@ export interface TranslationSchema {
     openPlayStoreAria: string;
   };
   apps: {
+    colorwupp: AppItemTranslation;
     daymigo: AppItemTranslation;
     lemivo: AppItemTranslation;
     riftivo: AppItemTranslation;

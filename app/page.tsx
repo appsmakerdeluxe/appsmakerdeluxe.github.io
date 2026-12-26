@@ -107,6 +107,13 @@ function TikTokIcon({ size }: { size: number }) {
 
 const APPS_META = [
   {
+    key: "colorwupp" as const,
+    image: "/apps/colorwupp.webp",
+    url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.colorwupp",
+    tone: "coral wide",
+    category: "phone" as const,
+  },
+  {
     key: "daymigo" as const,
     image: "/apps/daymigo.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.daymigo",
@@ -736,8 +743,9 @@ function PortfolioView() {
                   </div>
                   <p className="app-detail-lead">{detailsApp.description}</p>
                   <h3>{labels[2]}</h3>
-                  <ul lang={language === "de" ? "de" : "en"} dir="ltr">
-                    {appHighlights[detailsMeta.key][language === "de" ? 0 : 1].split("|").map((highlight) =>
+                  <ul lang={detailsApp.highlights ? language : language === "de" ? "de" : "en"}
+                    dir={detailsApp.highlights && isRtl ? "rtl" : "ltr"}>
+                    {(detailsApp.highlights ?? appHighlights[detailsMeta.key][language === "de" ? 0 : 1]).split("|").map((highlight) =>
                       <li key={highlight}><span aria-hidden="true">✓</span>{highlight}</li>
                     )}
                   </ul>

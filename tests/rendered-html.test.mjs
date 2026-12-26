@@ -33,6 +33,7 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.ok(appList.itemListElement.some((item) => item.name === "BrewVori"));
   assert.match(html, /Apps, die sich/);
   for (const appId of [
+    "com.appsmakerdeluxe.colorwupp",
     "de.appsmakerdeluxe.daymigo",
     "de.appsmakerdeluxe.lemivo",
     "de.appsmakerdeluxe.riftivo",
@@ -144,6 +145,9 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.hero.titleLine1, `hero.titleLine1 exists for ${lang.code}`);
     assert.ok(dict.work.filterAll, `work.filterAll exists for ${lang.code}`);
     assert.ok(dict.work.filterWear, `work.filterWear exists for ${lang.code}`);
+    assert.equal(dict.apps.colorwupp.name, "ColorWupp");
+    assert.equal(dict.apps.colorwupp.highlights.split("|").length, 5);
+    assert.ok(dict.apps.colorwupp.description);
     assert.ok(dict.apps.daymigo.name, `daymigo exists for ${lang.code}`);
     assert.ok(dict.apps.lemivo.name, `lemivo exists for ${lang.code}`);
     assert.ok(dict.apps.shiftano.name, `shiftano exists for ${lang.code}`);
@@ -213,6 +217,7 @@ test("keeps final assets and accessibility safeguards in place", async () => {
   await access(new URL("../public/og.png", import.meta.url));
   await access(new URL("../public/logo.webp", import.meta.url));
   await access(new URL("../public/studio-badge.webp", import.meta.url));
+  await access(new URL("../public/apps/colorwupp.webp", import.meta.url));
   await access(new URL("../public/apps/lemivo.webp", import.meta.url));
   await access(new URL("../public/apps/paginotetrial.webp", import.meta.url));
   await access(new URL("../public/apps/stimmivo.webp", import.meta.url));
@@ -302,10 +307,12 @@ test("links every catalog card to the app dialog and keeps its store CTA", async
   }
   for (const { code } of SUPPORTED_LANGUAGES) assert.equal(detailCopy[code].length, 3);
   const html = await (await render()).text();
-  assert.equal((html.match(/data-app="/g) ?? []).length, 35);
-  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 35);
+  assert.equal((html.match(/data-app="/g) ?? []).length, 36);
+  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 36);
   assert.equal((html.match(/data-app="chiliwise"/g) ?? []).length, 1);
+  assert.equal((html.match(/data-app="colorwupp"/g) ?? []).length, 1);
+  assert.match(html, /\/apps\/colorwupp\.webp/);
   assert.doesNotMatch(html, /class="mobile-spotlight"|has-mobile-spotlight/);
   assert.match(html, /<dialog[^>]+aria-labelledby="app-detail-title"/);
-  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 35);
+  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 36);
 });

@@ -52,6 +52,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "bei Google Play öffnen",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Ausmalen & Entdecken",
+        description: "Fünf kostenlose Motive ausmalen und zum Leben erwecken, eigene Wupp-Welten gestalten und kreativ spielen.",
+        highlights: "5 kostenlose Motive|8 optionale Pakete mit 160 weiteren Motiven|3 Wupp-Welten mit 24 Figuren|Kratzbilder, Punkte verbinden und Malen nach Zahlen|Lokale Einstellungen im Elternbereich",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Achtsame Routinen",
@@ -343,6 +349,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "open on Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Color & Discover",
+        description: "Color five free pictures and bring them to life, create your own Wupp worlds and enjoy creative play.",
+        highlights: "5 free pictures|8 optional packs with 160 extra pictures|3 Wupp worlds with 24 characters|Scratch art, connect the dots and color by number|Local parental settings",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Mindful Habits",
@@ -634,6 +646,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "ouvrir sur Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Coloriage et découverte",
+        description: "Coloriez cinq dessins gratuits et donnez-leur vie, créez vos univers Wupp et découvrez des jeux créatifs.",
+        highlights: "5 dessins gratuits|8 packs facultatifs avec 160 dessins supplémentaires|3 univers Wupp avec 24 personnages|Cartes à gratter, points à relier et coloriage par numéros|Paramètres parentaux locaux",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Habitudes Positives",
@@ -925,6 +943,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "abrir en Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Colorear y descubrir",
+        description: "Colorea cinco dibujos gratuitos y dales vida, crea tus mundos Wupp y disfruta de juegos creativos.",
+        highlights: "5 dibujos gratuitos|8 paquetes opcionales con 160 dibujos adicionales|3 mundos Wupp con 24 personajes|Dibujos para rascar, unir puntos y colorear por números|Ajustes parentales locales",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Hábitos Conscientes",
@@ -1216,6 +1240,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "فتح على Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "التلوين والاكتشاف",
+        description: "لوّن خمس رسومات مجانية وأضف إليها الحياة، وأنشئ عوالم Wupp الخاصة بك واستمتع بالألعاب الإبداعية.",
+        highlights: "5 رسومات مجانية|8 حزم اختيارية تضم 160 رسمة إضافية|3 عوالم Wupp تضم 24 شخصية|رسومات الكشط وتوصيل النقاط والتلوين بالأرقام|إعدادات الرقابة الأبوية على الجهاز",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "عادات يومية واعية",
@@ -1507,6 +1537,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "مشاهده در Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "رنگ‌آمیزی و کشف",
+        description: "پنج تصویر رایگان را رنگ‌آمیزی کنید و به آن‌ها جان ببخشید، دنیاهای Wupp خودتان را بسازید و بازی‌های خلاقانه را تجربه کنید.",
+        highlights: "5 تصویر رایگان|8 بسته اختیاری با 160 تصویر بیشتر|3 دنیای Wupp با 24 شخصیت|نقاشی خراشیدنی، وصل کردن نقطه‌ها و رنگ‌آمیزی شماره‌دار|تنظیمات والدین روی دستگاه",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "عادت‌های آگاهانه",
@@ -1798,6 +1834,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "Google Play で開く",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "ぬりえと発見",
+        description: "5枚の無料ぬりえに色を塗って動かし、自分だけのWuppワールドづくりや創作遊びを楽しめます。",
+        highlights: "5枚の無料ぬりえ|160枚の追加ぬりえを含む8つのオプションパック|24体のキャラクターが登場する3つのWuppワールド|スクラッチアート、点つなぎ、番号ぬりえ|端末内の保護者向け設定",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "毎日の習慣づくり",
@@ -2089,6 +2131,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "在 Google Play 打开",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "涂色与探索",
+        description: "为五幅免费画作涂色，让它们动起来；打造自己的 Wupp 世界，体验创意游戏。",
+        highlights: "5 幅免费画作|8 个可选画包，共含 160 幅额外画作|3 个 Wupp 世界和 24 个角色|刮画、连点和数字涂色|设备上的家长设置",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "正念日常习惯",
@@ -2380,6 +2428,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "apri su Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Colora e scopri",
+        description: "Colora cinque disegni gratuiti e dai loro vita, crea i tuoi mondi Wupp e divertiti con giochi creativi.",
+        highlights: "5 disegni gratuiti|8 pacchetti opzionali con 160 disegni aggiuntivi|3 mondi Wupp con 24 personaggi|Scratch art, unisci i puntini e colora per numero|Impostazioni genitori sul dispositivo",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Abitudini Consapevoli",
@@ -2671,6 +2725,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "abrir no Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Colorir e descobrir",
+        description: "Colore cinco desenhos gratuitos e dá-lhes vida, cria os teus mundos Wupp e diverte-te com jogos criativos.",
+        highlights: "5 desenhos gratuitos|8 pacotes opcionais com 160 desenhos adicionais|3 mundos Wupp com 24 personagens|Desenhos de raspar, ligar pontos e colorir por números|Definições parentais no dispositivo",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Hábitos Conscientes",
@@ -2962,6 +3022,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "открыть в Google Play",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Раскрашивай и открывай",
+        description: "Раскрашивайте пять бесплатных картинок и оживляйте их, создавайте свои миры Wupp и играйте в творческие игры.",
+        highlights: "5 бесплатных картинок|8 дополнительных наборов со 160 картинками|3 мира Wupp с 24 персонажами|Рисование с царапанием, соединение точек и раскраски по номерам|Родительские настройки на устройстве",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Осознанные привычки",
@@ -3253,6 +3319,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       openPlayStoreAria: "Google Play'de aç",
     },
     apps: {
+      colorwupp: {
+        name: "ColorWupp",
+        tag: "Boyama ve keşif",
+        description: "Beş ücretsiz resmi boyayıp canlandırın, kendi Wupp dünyalarınızı oluşturun ve yaratıcı oyunların tadını çıkarın.",
+        highlights: "5 ücretsiz resim|160 ek resim içeren 8 isteğe bağlı paket|24 karakterli 3 Wupp dünyası|Kazıma resimleri, noktaları birleştirme ve sayılarla boyama|Cihazdaki ebeveyn ayarları",
+      },
       daymigo: {
         name: "DayMigo",
         tag: "Farkındalık Alışkanlıkları",

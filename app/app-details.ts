@@ -2,6 +2,7 @@ import type { TranslationSchema } from "./i18n/types";
 
 type Highlights = readonly [german: string, english: string];
 export const appHighlights: Record<keyof TranslationSchema["apps"], Highlights> = {
+  colorwupp: ["5 kostenlose Motive|8 optionale Pakete mit 160 weiteren Motiven|3 Wupp-Welten mit 24 Figuren|Kratzbilder, Punkte verbinden und Malen nach Zahlen|Lokale Einstellungen im Elternbereich", "5 free pictures|8 optional packs with 160 extra pictures|3 Wupp worlds with 24 characters|Scratch art, connect the dots and color by number|Local parental settings"],
   daymigo: ["Kurze Tagesmissionen|Sichtbarer Fortschritt|Eine eigene Welt gestalten", "Quick daily quests|Visible progress|Grow a world of your own"],
   lemivo: ["Screenshots direkt auf dem Gerät auswerten|Termine und Navigation aus erkannten Inhalten öffnen|Sendungen verfolgen oder Text kopieren", "Analyze screenshots on your device|Open calendar and navigation actions|Track parcels or copy text"],
   dialvori: ["5 belegbare Komplikationen|6 Zeigerstile|11 dynamische LED-Akzente", "5 customizable complications|6 hand styles|11 dynamic LED accents"],
