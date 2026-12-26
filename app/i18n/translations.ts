@@ -155,13 +155,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "Lokale Android-Firewall",
-        description: "Kontrolliere den Datenverkehr jeder App, blockiere Tracker und wähle sichere DNS-Anbieter. Firewall-Daten bleiben lokal; die kostenlose Android-Version enthält Werbung.",
+        tag: "Lokale App-Firewall",
+        description: "Entscheide, welche Apps auf das Netzwerk zugreifen dürfen. Ein lokaler Android-VPN-Tunnel verwirft Pakete blockierter Apps; erlaubte Apps nutzen ihre normale Verbindung. Die kostenlose Android-Version enthält Werbung.",
+        highlights: "Apps zum Sperren oder Erlauben auswählen|Datenpakete blockierter Apps lokal verwerfen|Erlaubte Apps nutzen ihre normale Verbindung",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Perspektiven-Kamera",
-        description: "Nimm dasselbe Motiv später erneut aus derselben Perspektive auf: Mit transparentem Referenz-Overlay, On-Device-Ausrichtung und Vorher-Nachher-Vergleich – 100 % lokal und ohne Cloud.",
+        tag: "Fotovergleich",
+        description: "Vergleiche zwei vorhandene Fotos mit Schieberegler, nebeneinander oder per Transparenz. Bilder werden auf dem Gerät verarbeitet; Vergleiche lassen sich speichern und teilen. Die kostenlose Android-Version enthält Werbung.",
+        highlights: "Zwei vorhandene Fotos wählen|Schieberegler, Nebeneinander-Ansicht und Transparenz nutzen|Vergleich speichern oder teilen",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -454,12 +456,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       wallivex: {
         name: "Wallivex",
         tag: "Local Android Firewall",
-        description: "Control per-app network traffic, block trackers, and choose encrypted DNS. Firewall data stays local; the free Android version includes ads.",
+        description: "Choose which apps may access the network. A local Android VPN tunnel discards blocked apps’ packets; allowed apps use their normal connection. The free Android version includes ads.",
+        highlights: "Choose apps to block or allow|Discard blocked apps’ packets locally|Allowed apps use their normal connection",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Photo Alignment & Compare",
-        description: "Retake any subject later from the exact same perspective: featuring reference overlay ghosting, on-device visual alignment, and interactive before/after comparison – 100% offline and private.",
+        tag: "Photo Comparison",
+        description: "Compare two existing photos with a slider, side by side or opacity adjustment. Images are processed on the device; save or share your comparisons. The free Android version includes ads.",
+        highlights: "Choose two existing photos|Use slider, side-by-side and opacity views|Save or share a comparison",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -751,13 +755,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "Pare-feu Android Local",
-        description: "Protégez votre vie privée sans serveur externe : contrôlez l'accès réseau de chaque application, bloquez les traceurs et configurez un DNS sécurisé – 100 % local et sans pub.",
+        tag: "Pare-feu Android local",
+        description: "Choisissez les applications autorisées à accéder au réseau. Un tunnel VPN Android local rejette les paquets des applications bloquées ; les applications autorisées utilisent leur connexion habituelle. La version Android gratuite contient des publicités.",
+        highlights: "Choisir les applications à bloquer ou autoriser|Rejeter localement les paquets des applications bloquées|Les applications autorisées utilisent leur connexion habituelle",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Alignement Photo & Avant/Après",
-        description: "Reprenez le même sujet plus tard sous la même perspective : superposition de référence transparente, alignement visuel sur l'appareil et comparateur avant/après – 100 % hors ligne et privé.",
+        tag: "Comparaison de photos",
+        description: "Comparez deux photos existantes avec un curseur, côte à côte ou en ajustant la transparence. Les images sont traitées sur l’appareil ; enregistrez ou partagez les comparaisons. La version Android gratuite contient des publicités.",
+        highlights: "Choisir deux photos existantes|Utiliser le curseur, la vue côte à côte et la transparence|Enregistrer ou partager la comparaison",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -1049,13 +1055,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "Cortafuegos Android Local",
-        description: "Controla el tráfico de cada app, bloquea rastreadores y elige un DNS seguro y cifrado. Los datos del cortafuegos se guardan localmente; la versión gratuita para Android incluye anuncios.",
+        tag: "Cortafuegos Android local",
+        description: "Elige qué aplicaciones pueden acceder a la red. Un túnel VPN local de Android descarta los paquetes de las aplicaciones bloqueadas; las permitidas usan su conexión habitual. La versión gratuita para Android incluye anuncios.",
+        highlights: "Elegir las aplicaciones que se bloquean o permiten|Descartar localmente los paquetes de las aplicaciones bloqueadas|Las permitidas usan su conexión habitual",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Alineación de Fotos & Comparación",
-        description: "Vuelve a fotografiar el mismo motivo más tarde desde la misma perspectiva: con superposición semitransparente de referencia, alineación visual en el dispositivo y comparación interactiva – 100 % local y privada.",
+        tag: "Comparación de fotos",
+        description: "Compara dos fotos existentes con un deslizador, en paralelo o ajustando la transparencia. Las imágenes se procesan en el dispositivo; guarda o comparte las comparaciones. La versión gratuita para Android incluye anuncios.",
+        highlights: "Elegir dos fotos existentes|Usar el deslizador, la vista en paralelo y la transparencia|Guardar o compartir una comparación",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -1348,12 +1356,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       wallivex: {
         name: "Wallivex",
         tag: "جدار حماية محلي لأندرويد",
-        description: "احمِ خصوصيتك بدون خوادم خارجية: تحكّم في اتصال كل تطبيق بالإنترنت، واحظر أدوات التتبع واختر خادم DNS مشفر – محلي 100% وخالٍ من الإعلانات.",
+        description: "اختر التطبيقات التي يمكنها الوصول إلى الشبكة. يتجاهل نفق VPN محلي على أندرويد حزم التطبيقات المحظورة، بينما تستخدم التطبيقات المسموح بها اتصالها المعتاد. يتضمن إصدار أندرويد المجاني إعلانات.",
+        highlights: "اختيار التطبيقات المراد حظرها أو السماح بها|تجاهل حزم التطبيقات المحظورة محليًا|تستخدم التطبيقات المسموح بها اتصالها المعتاد",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "محاذاة الصور ومقارنتها",
-        description: "التقط نفس المشهد لاحقاً من نفس الزاوية بدقة: طبقة شفافة للمقارنة المرجعية، ومحاذاة بصرية مباشرة على الجهاز، ومقارنة قبل وبعد تفاعلية – محلية وخاصة 100% بدون إنترنت.",
+        tag: "مقارنة الصور",
+        description: "قارن صورتين موجودتين باستخدام شريط تمرير أو العرض جنبًا إلى جنب أو ضبط الشفافية. تتم معالجة الصور على الجهاز ويمكن حفظ المقارنات أو مشاركتها. يتضمن إصدار أندرويد المجاني إعلانات.",
+        highlights: "اختيار صورتين موجودتين|استخدام شريط التمرير والعرض جنبًا إلى جنب والشفافية|حفظ المقارنة أو مشاركتها",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -1646,12 +1656,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       wallivex: {
         name: "Wallivex",
         tag: "فایروال محلی اندروید",
-        description: "محافظت کامل از حریم خصوصی بدون سرور خارجی: دسترسی هر برنامه به اینترنت را کنترل کنید، ردیاب‌ها را مسدود نمایید و از DNS امن لذت ببرید – ۱۰۰٪ محلی و بدون تبلیغات.",
+        description: "برنامه‌هایی را که می‌توانند به شبکه دسترسی داشته باشند انتخاب کنید. تونل VPN محلی اندروید بسته‌های برنامه‌های مسدودشده را دور می‌اندازد و برنامه‌های مجاز از اتصال معمول خود استفاده می‌کنند. نسخهٔ رایگان اندروید دارای تبلیغات است.",
+        highlights: "انتخاب برنامه‌ها برای مسدودسازی یا اجازه|کنار گذاشتن محلی بسته‌های برنامه‌های مسدودشده|برنامه‌های مجاز از اتصال معمول خود استفاده می‌کنند",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "تراز زاویه عکس و مقایسه",
-        description: "عکاسی مجدد از یک سوژه دقیقاً از همان زاویه و پرسپکتیو: دارای لایه راهنمای شفاف، تنظیم بصری روی دستگاه و مقایسه قبل و بعد تعاملی – کاملاً آفلاین و امن بدون ابر.",
+        tag: "مقایسهٔ عکس‌ها",
+        description: "دو عکس موجود را با نوار لغزنده، نمایش کنار هم یا تنظیم شفافیت مقایسه کنید. تصاویر روی دستگاه پردازش می‌شوند؛ مقایسه‌ها را ذخیره یا هم‌رسانی کنید. نسخهٔ رایگان اندروید دارای تبلیغات است.",
+        highlights: "انتخاب دو عکس موجود|استفاده از نوار لغزنده، نمایش کنار هم و شفافیت|ذخیره یا هم‌رسانی مقایسه",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -1943,13 +1955,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "端末内ローカルファイアウォール",
-        description: "外部サーバーを使わずプライバシーを徹底保護：アプリごとの通信制御、トラッカー遮断、安全な暗号化DNS選択に対応。完全広告なし・ローカル完結。",
+        tag: "端末内ファイアウォール",
+        description: "ネットワークアクセスを許可するアプリを選べます。AndroidのローカルVPNトンネルがブロック対象アプリのパケットを破棄し、許可されたアプリは通常の接続を使用します。無料のAndroid版には広告が含まれます。",
+        highlights: "ブロックまたは許可するアプリを選ぶ|ブロック対象のパケットを端末内で破棄|許可アプリは通常の接続を使用",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "構図合わせ＆前後比較カメラ",
-        description: "同じ被写体を後から全く同じアングル・視点で再撮影：半透明の参照オーバーレイ、端末内ビジュアル位置合わせ、インタラクティブなBefore/After比較 – 完全オフライン・プライベート完結。",
+        tag: "写真比較",
+        description: "既存の写真2枚をスライダー、横並び表示、透明度調整で比較できます。画像は端末上で処理され、比較結果を保存または共有できます。無料のAndroid版には広告が含まれます。",
+        highlights: "既存の写真2枚を選ぶ|スライダー、横並び表示、透明度を使用|比較結果を保存または共有",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -2242,12 +2256,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       wallivex: {
         name: "Wallivex",
         tag: "本地 Android 防火墙",
-        description: "无需外部服务器即可保护隐私：精细控制单个应用的网络访问、拦截追踪器并支持安全加密 DNS——100% 纯本地、无广告且不限速。",
+        description: "选择哪些应用可以访问网络。本地 Android VPN 隧道丢弃被阻止应用的数据包；获准的应用使用正常连接。免费 Android 版本包含广告。",
+        highlights: "选择要阻止或允许的应用|在本地丢弃被阻止应用的数据包|获准应用使用正常连接",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "透视对齐与前后对比相机",
-        description: "以完全相同的视角重新拍摄同一场景：支持半透明参考图层重叠、设备端视觉精准对齐与交互式前后滑动对比——100% 离线、私密且无需联网权限。",
+        tag: "照片对比",
+        description: "使用滑块、并排显示或透明度调整来比较两张已有照片。图像在设备上处理，可保存或分享对比结果。免费 Android 版本包含广告。",
+        highlights: "选择两张已有照片|使用滑块、并排显示和透明度|保存或分享对比结果",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -2539,13 +2555,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "Firewall Locale Android",
-        description: "Controlla il traffico di ogni app, blocca i tracker e imposta DNS sicuri e crittografati. I dati del firewall restano sul dispositivo; la versione Android gratuita include annunci.",
+        tag: "Firewall Android locale",
+        description: "Scegli quali app possono accedere alla rete. Un tunnel VPN Android locale scarta i pacchetti delle app bloccate; quelle autorizzate usano la normale connessione. La versione gratuita per Android include annunci.",
+        highlights: "Scegliere le app da bloccare o autorizzare|Scartare localmente i pacchetti delle app bloccate|Le app autorizzate usano la normale connessione",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Allineamento Foto & Confronto",
-        description: "Scatta di nuovo lo stesso soggetto dalla medesima prospettiva: overlay di riferimento semitrasparente, allineamento visivo sul dispositivo e confronto prima/dopo interattivo – 100% offline e privato.",
+        tag: "Confronto di foto",
+        description: "Confronta due foto esistenti con un cursore, affiancandole o regolando la trasparenza. Le immagini sono elaborate sul dispositivo; salva o condividi i confronti. La versione gratuita per Android include annunci.",
+        highlights: "Scegliere due foto esistenti|Usare cursore, vista affiancata e trasparenza|Salvare o condividere il confronto",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -2837,13 +2855,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "Firewall Local para Android",
-        description: "Controle o tráfego de rede de cada app, bloqueie rastreadores e escolha DNS encriptado. Os dados da firewall ficam guardados localmente; a versão gratuita para Android inclui anúncios.",
+        tag: "Firewall local para Android",
+        description: "Escolha as aplicações que podem aceder à rede. Um túnel VPN Android local descarta os pacotes das aplicações bloqueadas; as autorizadas usam a ligação habitual. A versão gratuita para Android inclui anúncios.",
+        highlights: "Escolher aplicações a bloquear ou permitir|Descartar localmente os pacotes das aplicações bloqueadas|As aplicações autorizadas usam a ligação habitual",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Alinhamento de Fotos & Comparação",
-        description: "Fotografe o mesmo motivo mais tarde sob a mesma perspectiva: com sobreposição de referência transparente, alinhamento visual no dispositivo e comparação antes/depois – 100% offline e privada.",
+        tag: "Comparação de fotografias",
+        description: "Compare duas fotografias existentes com um cursor, lado a lado ou ajustando a transparência. As imagens são processadas no dispositivo; guarde ou partilhe as comparações. A versão gratuita para Android inclui anúncios.",
+        highlights: "Escolher duas fotografias existentes|Usar cursor, vista lado a lado e transparência|Guardar ou partilhar uma comparação",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -3135,13 +3155,15 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       wallivex: {
         name: "Wallivex",
-        tag: "Локальный фаервол Android",
-        description: "Защита конфиденциальности без внешних серверов: контроль интернет-трафика каждого приложения, блокировка трекеров и выбор безопасного DNS — 100% локально и без рекламы.",
+        tag: "Локальный файрвол Android",
+        description: "Выберите приложения, которым разрешён доступ к сети. Локальный VPN-туннель Android отбрасывает пакеты заблокированных приложений; разрешённые приложения используют обычное соединение. Бесплатная версия Android содержит рекламу.",
+        highlights: "Выбрать приложения для блокировки или разрешения|Локально отбрасывать пакеты заблокированных приложений|Разрешённые приложения используют обычное соединение",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Выравнивание фото и сравнение",
-        description: "Переснимайте объекты позже из той же перспективы: полупрозрачное наложение оригинала, визуальное выравнивание на устройстве и интерактивное сравнение «до и после» — 100% локально и без интернета.",
+        tag: "Сравнение фотографий",
+        description: "Сравнивайте две существующие фотографии с помощью ползунка, бок о бок или регулируя прозрачность. Изображения обрабатываются на устройстве; сохраняйте или делитесь результатом. Бесплатная версия Android содержит рекламу.",
+        highlights: "Выбрать две существующие фотографии|Использовать ползунок, вид бок о бок и прозрачность|Сохранить или поделиться сравнением",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
@@ -3434,12 +3456,14 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       wallivex: {
         name: "Wallivex",
         tag: "Yerel Android Güvenlik Duvarı",
-        description: "Harici sunucu olmadan gizliliğinizi koruyun: uygulama bazında internet erişimini denetleyin, izleyicileri engelleyin ve şifreli DNS seçin.",
+        description: "Hangi uygulamaların ağa erişebileceğini seçin. Yerel Android VPN tüneli engellenen uygulamaların paketlerini atar; izin verilen uygulamalar normal bağlantılarını kullanır. Ücretsiz Android sürümünde reklamlar bulunur.",
+        highlights: "Engellenecek veya izin verilecek uygulamaları seçme|Engellenen uygulamaların paketlerini yerelde atma|İzin verilen uygulamalar normal bağlantılarını kullanır",
       },
       reframiq: {
         name: "Reframiq",
-        tag: "Fotoğraf Hizalama ve Karşılaştırma",
-        description: "Aynı kareyi daha sonra tam olarak aynı açıdan yeniden çekin: yarı saydam referans katmanı, cihaz üzerinde görsel hizalama ve etkileşimli önce/sonra karşılaştırması – %100 çevrimdışı ve gizli.",
+        tag: "Fotoğraf Karşılaştırma",
+        description: "İki mevcut fotoğrafı kaydırıcıyla, yan yana ya da şeffaflığı ayarlayarak karşılaştırın. Görseller cihazda işlenir; karşılaştırmaları kaydedin veya paylaşın. Ücretsiz Android sürümünde reklamlar bulunur.",
+        highlights: "İki mevcut fotoğraf seçme|Kaydırıcıyı, yan yana görünümü ve şeffaflığı kullanma|Karşılaştırmayı kaydetme veya paylaşma",
       },
       niwajoridemo: {
         name: "Niwajori: Mahjong",
