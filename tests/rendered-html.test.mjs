@@ -96,7 +96,14 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /ChiliWise/);
   assert.match(html, /Kavorenza/);
   assert.match(html, /wachsende Sammlung/);
-  assert.match(html, /appsmakerdeluxe@gmail\.com/);
+  assert.equal((html.match(/href="mailto:support@appsmakerdeluxe\.com"/g) ?? []).length, 2);
+  assert.doesNotMatch(html, /appsmakerdeluxe@gmail\.com/);
+  // Without hydration, use the visitor's mail app, never a GET to this site.
+  const contactForm = html.match(/<form\b[^>]*class="contact-form"[^>]*>/i)?.[0];
+  assert.ok(contactForm);
+  assert.match(contactForm, /\baction="mailto:support@appsmakerdeluxe\.com"/i);
+  assert.match(contactForm, /\bmethod="post"/i);
+  assert.match(contactForm, /\benctype="text\/plain"/i);
   assert.match(html, /id="kontakt"/);
   assert.match(html, /id="videos"/);
   const pageIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
@@ -251,7 +258,7 @@ test("hero rotating apps pool dynamically includes phone apps and supports hover
 
 test("includes the bilingual BrewVori privacy page in the Pages source", async () => {
   const page = await readFile(new URL("../public/brewvori-privacy/index.html", import.meta.url), "utf8");
-  assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.github\.io\/brewvori-privacy\/"/i);
+  assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.com\/brewvori-privacy\/"/i);
   assert.match(page, /com\.appsmakerdeluxe\.brewvori/);
   assert.match(page, /com\.appsmakerdeluxe\.brewvoripro/);
   assert.match(page, /<section id="de"/);
@@ -262,7 +269,7 @@ test("includes the bilingual BrewVori privacy page in the Pages source", async (
 
 test("includes canonical metadata on the Tavlurio privacy page", async () => {
   const page = await readFile(new URL("../public/tavlurio-backgammon-privacy/index.html", import.meta.url), "utf8");
-  assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.github\.io\/tavlurio-backgammon-privacy\/"/i);
+  assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.com\/tavlurio-backgammon-privacy\/"/i);
 });
 
 test("publishes a host-wide sitemap and crawlable robots policy", async () => {

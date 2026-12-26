@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useLanguage } from "./i18n/LanguageContext";
 
-const RECIPIENT_EMAIL = "appsmakerdeluxe@gmail.com";
+export const RECIPIENT_EMAIL = "support@appsmakerdeluxe.com";
 
 type MailClient = "default" | "gmail" | "outlook" | "yahoo";
 
@@ -87,7 +87,13 @@ ${formatBody()}`;
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form
+      className="contact-form"
+      action={`mailto:${RECIPIENT_EMAIL}`}
+      method="post"
+      encType="text/plain"
+      onSubmit={handleSubmit}
+    >
       <div className="field-row">
         <label>
           {formT.nameLabel}

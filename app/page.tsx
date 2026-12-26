@@ -4,7 +4,7 @@
 
 import React from "react";
 import { appHighlights, detailCopy } from "./app-details";
-import ContactForm from "./ContactForm";
+import ContactForm, { RECIPIENT_EMAIL } from "./ContactForm";
 import LanguageSelector from "./components/LanguageSelector";
 import SeasonalDecor from "./components/SeasonalDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
@@ -984,8 +984,8 @@ function PortfolioView() {
             <em>{t.contact.titleEmphasis}</em>
           </h2>
           <p>{t.contact.lead}</p>
-          <a className="mail-link" href="mailto:appsmakerdeluxe@gmail.com">
-            <span>appsmakerdeluxe@gmail.com</span>
+          <a className="mail-link" href={`mailto:${RECIPIENT_EMAIL}`}>
+            <span>{RECIPIENT_EMAIL}</span>
             <span aria-hidden="true">{isRtl ? "↖" : "↗"}</span>
           </a>
         </div>
