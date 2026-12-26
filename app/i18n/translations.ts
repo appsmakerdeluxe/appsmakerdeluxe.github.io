@@ -216,7 +216,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Heilpflanzen & Kräuterlexikon',
-        description: 'Kompaktes Offline-Lexikon für Heilpflanzen und Küchenkräuter mit Saisonzeiten, Sammelbuch, Verwechslungswarnungen und Botanikwissen. Die kostenlose Android-Version enthält Werbung.',
+        description: 'Digitales Pflanzenlexikon mit illustrierten Profilen und Lerninhalten. Nicht zur Pflanzenbestimmung oder Verzehrentscheidung geeignet. Die kostenlose Android-Version enthält Werbung.',
+        highlights: 'Illustrierte Pflanzenprofile nachlesen|Saisoninformationen und Lerninhalte (nicht zur Bestimmung oder Verzehrentscheidung)|Eigenes Sammelbuch führen',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -513,7 +514,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Herbal & Medicinal Plant Guide',
-        description: 'Compact offline guide to medicinal herbs and kitchen plants featuring harvest seasons, a field journal, lookalike warnings, and botanical insights. The free Android version includes ads.',
+        description: 'Digital plant encyclopedia with illustrated profiles and learning content. Not suitable for plant identification or deciding whether a plant is safe to eat. The free Android version includes ads.',
+        highlights: 'Explore illustrated plant profiles|Seasonal information and learning content (not for identification or deciding whether a plant is safe to eat)|Keep a personal collection journal',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -810,7 +812,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guide des Plantes Médicinales',
-        description: 'Guide compact hors ligne des plantes médicinales et herbes aromatiques avec périodes de récolte, carnet de cueillette et conseils botaniques. 100 % hors ligne et sans pub.',
+        description: 'Encyclopédie numérique des plantes avec des fiches illustrées et du contenu pédagogique. Ne convient pas à l’identification des plantes ni aux décisions concernant leur consommation. La version Android gratuite contient des publicités.',
+        highlights: 'Consulter des fiches de plantes illustrées|Informations saisonnières et apprentissage (pas pour identifier les plantes ni décider de les consommer)|Tenir un carnet personnel',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -1107,7 +1110,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guía de Plantas Medicinales',
-        description: 'Guía compacta sin conexión de plantas medicinales y aromáticas con temporadas de recolección, diario de campo y consejos botánicos. La versión gratuita para Android incluye anuncios.',
+        description: 'Enciclopedia digital de plantas con fichas ilustradas y contenidos educativos. No es adecuada para identificar plantas ni decidir si una planta es segura para el consumo. La versión gratuita para Android incluye anuncios.',
+        highlights: 'Consultar fichas ilustradas de plantas|Información estacional y aprendizaje (no para identificar plantas ni decidir su consumo)|Llevar un diario personal',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -1404,7 +1408,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'دليل الأعشاب والنباتات الطبية',
-        description: 'دليل مدمج يعمل بلا إنترنت للنباتات الطبية والأعشاب مع مواسم الحصاد وسجل الملاحظات والتحذيرات النباتية. 100% بدون إنترنت وخالٍ من الإعلانات.',
+        description: 'موسوعة رقمية للنباتات تضم ملفات تعريف مصوّرة ومحتوى تعليمياً. غير مناسبة لتحديد هوية النباتات أو اتخاذ قرار بشأن صلاحيتها للأكل. يتضمن إصدار أندرويد المجاني إعلانات.',
+        highlights: 'استعراض ملفات النباتات المصوّرة|معلومات موسمية ومحتوى تعليمي (لا لتحديد هوية النباتات أو تقرير صلاحيتها للأكل)|الاحتفاظ بسجل شخصي',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -1701,7 +1706,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'راهنمای گیاهان دارویی و سبزیجات',
-        description: 'راهنمای کم‌حجم و آفلاین برای گیاهان دارویی و خوراکی با زمان برداشت، دفترچه یادداشت، هشدارهای تشخیصی و دانش گیاه‌شناسی. ۱۰۰٪ آفلاین و بدون تبلیغات.',
+        description: 'دانشنامهٔ دیجیتال گیاهان با معرفی‌های تصویری و محتوای آموزشی. برای شناسایی گیاهان یا تصمیم‌گیری دربارهٔ ایمن بودن آن‌ها برای مصرف مناسب نیست. نسخهٔ رایگان اندروید شامل تبلیغات است.',
+        highlights: 'مشاهدهٔ معرفی‌های تصویری گیاهان|اطلاعات فصلی و مطالب آموزشی (نه برای شناسایی گیاهان یا تصمیم‌گیری دربارهٔ مصرف)|نگهداری دفترچهٔ شخصی',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -1998,7 +2004,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: '薬草・ハーブ事典',
-        description: '薬草・ハーブを収録した完全オフライン事典。採取時期、野帳、類似種の見分け方、植物学知識を網羅。広告なし・100%オフライン。',
+        description: 'イラスト付きの植物プロフィールと学習コンテンツを備えたデジタル植物事典。植物の同定や食用の安全性を判断する用途には適していません。Android無料版には広告が含まれます。',
+        highlights: 'イラスト付きの植物プロフィールを読む|季節情報と学習コンテンツ（植物の同定や食用の判断には使わない）|自分の収集ノートをつける',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -2295,7 +2302,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: '草药与药用植物图鉴',
-        description: '草药与药用植物紧凑型离线图鉴，包含采摘季节、野外笔记、易混淆植物警示与植物学知识。100%离线，纯净无广告。',
+        description: '包含插图植物档案和学习内容的数字植物百科。不适用于植物鉴定或判断植物是否可以安全食用。免费 Android 版本包含广告。',
+        highlights: '阅读带插图的植物档案|季节信息与学习内容（不用于植物鉴定或食用判断）|记录个人收藏日志',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -2592,7 +2600,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guida alle Piante ed Erbe',
-        description: 'Guida tascabile offline a piante medicinali ed erbe aromatiche con calendari di raccolta, diario di campo e note botaniche. la versione Android gratuita include annunci.',
+        description: 'Enciclopedia digitale delle piante con schede illustrate e contenuti didattici. Non adatta all’identificazione delle piante o a decidere se una pianta sia sicura da consumare. La versione gratuita per Android include annunci.',
+        highlights: 'Consultare schede illustrate delle piante|Informazioni stagionali e contenuti didattici (non per identificare piante o deciderne il consumo)|Tenere un diario personale',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -2889,7 +2898,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Guia de Plantas Medicinais',
-        description: 'Guia compacto offline de plantas medicinais e ervas aromáticas com épocas de colheita, diário de campo e orientações botânicas. A versão gratuita para Android inclui anúncios.',
+        description: 'Enciclopédia digital de plantas com perfis ilustrados e conteúdos educativos. Não é adequada para identificar plantas nem decidir se uma planta é segura para consumo. A versão gratuita para Android inclui anúncios.',
+        highlights: 'Consultar perfis ilustrados de plantas|Informações sazonais e aprendizagem (não para identificar plantas ou decidir o seu consumo)|Manter um diário pessoal',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -3186,7 +3196,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Справочник трав и растений',
-        description: 'Компактный офлайн-справочник по лекарственным и кулинарным травам с календарем сбора, дневником находок и ботаническими данными. 100% офлайн и без рекламы.',
+        description: 'Цифровая энциклопедия растений с иллюстрированными описаниями и учебными материалами. Не подходит для определения растений или принятия решений об их пригодности в пищу. Бесплатная версия для Android содержит рекламу.',
+        highlights: 'Изучать иллюстрированные описания растений|Сезонные сведения и учебные материалы (не для определения растений или решения об их употреблении в пищу)|Вести личный журнал',
       },
       noelstoria: {
         name: 'Noelstoria',
@@ -3483,7 +3494,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       herbalunio: {
         name: 'Herbalunio',
         tag: 'Şifalı Bitkiler Rehberi',
-        description: 'Şifalı bitkiler ve mutfak otları için derlenmiş, hasat takvimi, toplama günlüğü ve botanik bilgiler içeren pratik rehber.',
+        description: 'Resimli bitki profilleri ve öğrenme içerikleri sunan dijital bitki ansiklopedisi. Bitkileri tanımlamak veya bir bitkinin tüketiminin güvenli olup olmadığına karar vermek için uygun değildir. Ücretsiz Android sürümünde reklamlar bulunur.',
+        highlights: 'Resimli bitki profillerini incele|Mevsim bilgileri ve öğrenme içerikleri (bitki tanımlama veya tüketim kararı için değil)|Kişisel koleksiyon günlüğü tut',
       },
       noelstoria: {
         name: 'Noelstoria',
