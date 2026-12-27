@@ -66,7 +66,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Screenshots & Aktionen",
-        description: "Screenshots lokal verstehen und direkt in nützliche Aktionen verwandeln – Kalendereinträge, Navigation, Tracking oder Textkopie ohne Cloud-Zwang.",
+        description: "Screenshots direkt auf dem Gerät auswerten und passende Aktionen öffnen – Kalendereinträge, Navigation, Sendungsverfolgung oder Textkopie. Die kostenlose Android-Version enthält Werbung; technische Google-ML-Kit-Daten können verarbeitet werden.",
       },
       riftivo: {
         name: "Riftivo",
@@ -81,7 +81,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Liebes- & Namensfunke",
-        description: "Zwei Namen in eine verspielte tägliche Konstellation verwandeln – mit Buchstaben-Harmonie, Namens-Rhythmus und Offline-Datenschutz.",
+        description: "Zwei Namen in eine verspielte tägliche Konstellation verwandeln – mit Buchstaben-Harmonie und Namens-Rhythmus. Nur zur Unterhaltung; die kostenlose Android-Version enthält Werbung.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -110,8 +110,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       luxcue: {
         name: "LuxCue",
-        tag: "Licht & Sicherheit",
-        description: "Ein lokales Android-Toolkit für Licht, Signale, Morse und hilfreiche Gerätefunktionen.",
+        tag: "Licht & Werkzeuge",
+        description: "Ein lokales Android-Toolkit für Licht, Lichtsignale, Morse und hilfreiche Gerätefunktionen. Kein Ersatz für Notruf- oder Rettungsgeräte.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -141,12 +141,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "Akku Monitor & 3D Anzeige",
-        description: "Moderner Akku-Monitor mit 3D-Ladevisualisierung, smarten Ladeziel-Warnungen, präzisen mA/Watt-Messwerten und Live-Widgets.",
+        description: "Moderner Akku-Monitor mit 3D-Ladevisualisierung, Ladeziel-Warnungen, geräteabhängigen Strom- und Leistungswerten sowie Live-Widgets. Keine Steuerung des Ladevorgangs.",
       },
       pdfpouch: {
         name: "PDFPouch",
         tag: "PDF-Werkzeuge ohne Cloud",
-        description: "Privater Allrounder für Android: PDFs lokal öffnen, lesen, scannen, zusammenführen, Seiten sortieren, signieren und komprimieren – Die kostenlose Android-Version enthält Werbung; ein Konto ist nicht erforderlich.",
+        description: "PDFs lokal öffnen, lesen, scannen, zusammenführen, Seiten sortieren, sichtbare Unterschriftsbilder hinzufügen und komprimieren. Keine kryptografischen oder qualifizierten elektronischen Signaturen. Die kostenlose Android-Version enthält Werbung; ein Konto ist nicht erforderlich.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -366,7 +366,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Smart Screenshot Actions",
-        description: "Turn screenshots directly into useful actions on-device – calendar events, maps navigation, package tracking, and text copy with 100% offline privacy.",
+        description: "Analyze screenshots on your device and open useful actions – calendar events, maps, parcel tracking or text copy. The free Android version contains ads; technical Google ML Kit data may be processed.",
       },
       riftivo: {
         name: "Riftivo",
@@ -381,7 +381,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Name & Love Spark",
-        description: "Turn two names into a playful daily constellation – with letter harmony, name cadence, and 100% offline privacy.",
+        description: "Turn two names into a playful daily constellation with letter harmony and name cadence. For entertainment only; the free Android version contains ads.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -411,7 +411,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Light & Utilities",
-        description: "A local Android utility suite for illumination, optical signals, Morse code, and emergency device features.",
+        description: "A local Android utility suite for illumination, light signals, Morse code and helpful device features. Not a substitute for emergency or rescue devices.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -441,12 +441,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "Battery Monitor & 3D Gauge",
-        description: "Modern battery health monitor featuring 3D charging visuals, smart charge target alarms, real-time mA/watt telemetry, and live widgets.",
+        description: "Modern battery monitor with 3D charging visuals, charge target reminders, device-dependent current and power readings, and live widgets. Does not control charging.",
       },
       pdfpouch: {
         name: "PDFPouch",
         tag: "Local-First PDF Tools",
-        description: "Private, all-in-one PDF toolkit for Android: open, read, scan, merge, organize pages, sign, and compress PDFs locally without an account or cloud.",
+        description: "Open, read, scan, merge and organize PDFs locally, add visible signature images, and compress files. Does not provide cryptographic or qualified electronic signatures. The free Android version contains ads; no account is required.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -666,7 +666,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Actions sur captures d’écran",
-        description: "Analysez vos captures d'écran localement et transformez-les en actions utiles : calendrier, navigation, suivi de colis et copie de texte sans cloud.",
+        description: "Analysez vos captures d’écran sur l’appareil et ouvrez des actions utiles : calendrier, navigation, suivi de colis ou copie de texte. La version Android gratuite contient des publicités ; des données techniques de Google ML Kit peuvent être traitées.",
       },
       riftivo: {
         name: "Riftivo",
@@ -681,7 +681,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Harmonie & Noms",
-        description: "Transformez deux prénoms en constellation du jour – harmonie des lettres, rythme et respect total de la vie privée.",
+        description: "Transformez deux prénoms en constellation du jour, avec harmonie des lettres et rythme des noms. Uniquement pour le divertissement ; la version Android gratuite contient des publicités.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -711,7 +711,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Éclairage & Outils",
-        description: "Boîte à outils locale pour lampe torche, signaux lumineux, code Morse et fonctionnalités d'urgence.",
+        description: "Boîte à outils locale pour lampe torche, signaux lumineux, code Morse et fonctions pratiques. Ne remplace pas un dispositif d’urgence ou de secours.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -741,12 +741,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "Moniteur de Batterie 3D",
-        description: "Moniteur de batterie moderne avec jauge 3D, alertes intelligentes de limite de charge, mesures précises en mA/Watt et widgets en direct.",
+        description: "Moniteur de batterie moderne avec visualisation 3D, alertes de niveau de charge, valeurs de courant et de puissance dépendantes de l’appareil et widgets dynamiques. Ne commande pas la charge.",
       },
       pdfpouch: {
         name: "PDFPouch",
-        tag: "Outils PDF Privés et Hors Ligne",
-        description: "Boîte à outils PDF complète et locale pour Android : ouvrez, lisez, numérisez, fusionnez, organisez les pages, signez et compressez vos fichiers sans compte ni cloud.",
+        tag: "Outils PDF Locaux",
+        description: "Ouvrez, lisez, numérisez, fusionnez et organisez vos PDF localement, ajoutez des images de signature visibles et compressez les fichiers. Pas de signatures électroniques cryptographiques ou qualifiées. La version Android gratuite contient des publicités ; aucun compte requis.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -966,7 +966,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Acciones desde capturas",
-        description: "Reconoce información en tus capturas de pantalla y conviértela al instante en citas, rutas, seguimiento de paquetes o texto copiado sin conexión.",
+        description: "Analiza capturas de pantalla en tu dispositivo y abre acciones útiles: calendario, navegación, seguimiento de paquetes o copia de texto. La versión gratuita de Android contiene anuncios; pueden tratarse datos técnicos de Google ML Kit.",
       },
       riftivo: {
         name: "Riftivo",
@@ -981,7 +981,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Chispa de Amor & Nombres",
-        description: "Convierte dos nombres en una divertida constelación diaria: armonía de letras, ritmo y privacidad 100% offline.",
+        description: "Convierte dos nombres en una divertida constelación diaria, con armonía de letras y ritmo de nombres. Solo para entretenimiento; la versión gratuita de Android contiene anuncios.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -1011,7 +1011,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Linterna & Utilidades",
-        description: "Utilidad local de Android para iluminación, señales ópticas, código Morse y herramientas de emergencia.",
+        description: "Herramientas locales de Android para iluminación, señales luminosas, código Morse y funciones prácticas. No sustituye a dispositivos de emergencia o rescate.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -1041,12 +1041,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "Monitor de Batería 3D",
-        description: "Monitor de batería moderno con visualización 3D, alarmas de límite de carga inteligentes, telemetría real en mA/vatios y widgets.",
+        description: "Monitor de batería moderno con visualización 3D, avisos de objetivo de carga, valores de corriente y potencia dependientes del dispositivo y widgets. No controla la carga.",
       },
       pdfpouch: {
         name: "PDFPouch",
         tag: "Herramientas PDF Locales",
-        description: "Caja de herramientas PDF privada para Android: abre, lee, escanea, combina, reorganiza páginas, firma y comprime documentos de forma local, sin cuenta ni nube.",
+        description: "Abre, lee, escanea, combina y organiza PDF localmente, añade imágenes visibles de firmas y comprime archivos. No proporciona firmas electrónicas criptográficas ni cualificadas. La versión gratuita de Android contiene anuncios; no requiere cuenta.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -1266,7 +1266,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "إجراءات لقطات الشاشة الذكية",
-        description: "تحويل لقطات الشاشة محلياً إلى إجراءات فورية ومفيدة – مواعيد في التقويم، تنقل بالخرائط، تتبع الشحنات ونسخ النصوص بخصوصية تامة دون إنترنت.",
+        description: "حلّل لقطات الشاشة على جهازك وافتح إجراءات مفيدة مثل التقويم والتنقل وتتبع الشحنات ونسخ النصوص. تتضمن نسخة أندرويد المجانية إعلانات؛ وقد تتم معالجة بيانات تقنية من Google ML Kit.",
       },
       riftivo: {
         name: "Riftivo",
@@ -1281,7 +1281,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "تناغم الأسماء والقلوب",
-        description: "حوّل اسمين إلى توافق يومي ممتع – مع حساب تناغم الحروف والإيقاع والخصوصية التامة دون إنترنت.",
+        description: "حوّل اسمين إلى توافق يومي ممتع مع تناغم الحروف وإيقاع الأسماء. للترفيه فقط؛ تتضمن نسخة أندرويد المجانية إعلانات.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -1310,8 +1310,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       luxcue: {
         name: "LuxCue",
-        tag: "إضاءة وأدوات أمان",
-        description: "حزمة أدوات أندرويد محلية للإضاءة، والإشارات الضوئية، وشفرة مورس، وميزات الطوارئ.",
+        tag: "إضاءة وأدوات",
+        description: "أدوات أندرويد محلية للإضاءة والإشارات الضوئية وشفرة مورس ووظائف مفيدة. لا تحل محل أجهزة الطوارئ أو الإنقاذ.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -1341,12 +1341,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "مراقب البطارية ثلاثي الأبعاد",
-        description: "مراقب بطارية متطور مع قياسات ثلاثية الأبعاد، تنبيهات ذكية لمستويات الشحن، قياس مباشر بالمللي أمبير والواط وودجات للشاشة الرئيسية.",
+        description: "مراقب بطارية حديث مع عرض ثلاثي الأبعاد للشحن وتنبيهات لمستوى الشحن المستهدف وقيم التيار والطاقة التي تعتمد على الجهاز وأدوات للشاشة الرئيسية. لا يتحكم في الشحن.",
       },
       pdfpouch: {
         name: "PDFPouch",
-        tag: "أدوات PDF محلية وخاصة",
-        description: "مجموعة أدوات PDF متكاملة ومحلية لنظام أندرويد: فتح، قراءة، مسح ضوئي، دمج، ترتيب الصفحات، توقيع وضغط المستندات دون حساب أو تخزين سحابي.",
+        tag: "أدوات PDF محلية",
+        description: "افتح ملفات PDF واقرأها وامسحها ضوئيًا وادمجها ورتب صفحاتها محليًا، وأضف صورًا مرئية للتوقيعات واضغط الملفات. لا يوفر توقيعات إلكترونية تشفيرية أو مؤهلة. تتضمن نسخة أندرويد المجانية إعلانات؛ ولا يلزم حساب.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -1566,7 +1566,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "اقدامات هوشمند اسکرین‌شات",
-        description: "تبدیل اسکرین‌شات‌ها به اقدامات فوری و کاربردی به‌صورت کاملاً آفلاین – رویدادهای تقویم، مسیریابی، پیگیری مرسولات و کپی متن با حفظ کامل حریم خصوصی.",
+        description: "اسکرین‌شات‌ها را روی دستگاه تحلیل کنید و اقدامات مفیدی مانند تقویم، مسیریابی، پیگیری مرسولات و کپی متن را باز کنید. نسخه رایگان اندروید دارای تبلیغات است؛ ممکن است داده‌های فنی Google ML Kit پردازش شوند.",
       },
       riftivo: {
         name: "Riftivo",
@@ -1581,7 +1581,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "سازگاری نام‌ها و عشق",
-        description: "تبدیل دو نام به یک هماهنگی روزانه جذاب – با محاسبه هارمونی حروف، ریتم نام‌ها و حفظ کامل حریم خصوصی آفلاین.",
+        description: "دو نام را به یک هماهنگی روزانه سرگرم‌کننده با هارمونی حروف و ریتم نام‌ها تبدیل کنید. فقط برای سرگرمی؛ نسخه رایگان اندروید دارای تبلیغات است.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -1610,8 +1610,8 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       luxcue: {
         name: "LuxCue",
-        tag: "روشنایی و ایمنی",
-        description: "مجموعه ابزار محلی اندروید برای چراغ‌قوه، سیگنال نوری، کد مورس و امکانات اضطراری.",
+        tag: "روشنایی و ابزارها",
+        description: "مجموعه ابزار محلی اندروید برای روشنایی، سیگنال نوری، کد مورس و امکانات کاربردی. جایگزین تجهیزات اضطراری یا نجات نیست.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -1641,12 +1641,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "پایشگر باتری سه‌بعدی",
-        description: "پایشگر مدرن باتری با نمایش سه‌بعدی، هشدارهای هوشمند شارژ بهینه، تله‌متری زنده میلی‌آمپر/وات و ویجت‌های کاربردی صفحه اصلی.",
+        description: "پایشگر مدرن باتری با نمایش سه‌بعدی شارژ، هشدار سطح شارژ هدف، مقادیر جریان و توان وابسته به دستگاه و ویجت‌های صفحه اصلی. شارژ را کنترل نمی‌کند.",
       },
       pdfpouch: {
         name: "PDFPouch",
         tag: "ابزار همه‌کاره PDF محلی",
-        description: "مجموعه ابزار خصوصی و محلی پی‌دی‌اف برای اندروید: مشاهده، اسکن، ادغام، چیدمان صفحات، امضا و فشرده‌سازی کاملاً آفلاین، بدون نیاز به حساب یا کلود.",
+        description: "فایل‌های PDF را روی دستگاه باز کنید، بخوانید، اسکن و ادغام کنید، صفحات را مرتب کنید، تصاویر قابل مشاهده امضا اضافه کنید و فایل‌ها را فشرده کنید. امضای الکترونیکی رمزنگاری‌شده یا واجد شرایط ارائه نمی‌کند. نسخه رایگان اندروید دارای تبلیغات است؛ حساب لازم نیست.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -1866,7 +1866,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "スクショ即アクション",
-        description: "端末内でスクリーンショットを解析し、カレンダー登録、地図ナビ、荷物追跡、テキストコピーなどの便利なアクションへ瞬時に変換。完全オフライン設計。",
+        description: "端末内でスクリーンショットを解析し、カレンダー登録、地図ナビ、荷物追跡、テキストコピーなどの便利な機能を開きます。無料Android版には広告があり、Google ML Kitの技術データが処理される場合があります。",
       },
       riftivo: {
         name: "Riftivo",
@@ -1881,7 +1881,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "名前＆相性診断",
-        description: "二人の名前から毎日の相性を楽しく算出。完全オフライン＆プライバシー保護設計。",
+        description: "二人の名前から、文字の調和や名前のリズムを使った楽しい日々のコンステレーションを表示します。娯楽目的のみ。無料Android版には広告があります。",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -1911,7 +1911,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "ライト＆ユーティリティ",
-        description: "懐中電灯、光シグナル、モールス信号、緊急機能を凝縮したローカルユーティリティ。",
+        description: "懐中電灯、光シグナル、モールス信号など、便利な機能を備えた端末内ツール。緊急・救助用機器の代わりにはなりません。",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -1941,12 +1941,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "3Dバッテリーモニター",
-        description: "3Dグラフィック充電表示、スマートな充電目標アラーム、リアルタイムなmA/W計測、ホーム画面ウィジェットを備えた最新バッテリーモニター。",
+        description: "3D充電表示、充電目標の通知、端末によって異なる電流・電力の表示値、ホーム画面ウィジェットを備えたバッテリーモニター。充電の制御は行いません。",
       },
       pdfpouch: {
         name: "PDFPouch",
-        tag: "完全ローカルPDFツール",
-        description: "Android向けプライベートPDFツール：アカウントやクラウド不要で、PDFの閲覧・スキャン・結合・ページ整理・署名・圧縮を端末内で完結。",
+        tag: "端末内PDFツール",
+        description: "端末内でPDFを開く・閲覧・スキャン・結合・ページ整理し、目に見える署名画像の追加や圧縮ができます。暗号化方式の電子署名や適格電子署名は提供しません。無料Android版には広告があり、アカウント不要です。",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -2166,7 +2166,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "截图智能提取与行动",
-        description: "在设备本地快速解析截图内容，一键生成日程、开启地图导航、查询快递单号或复制文本，无需云端上传，隐私无忧。",
+        description: "在设备上解析截图，并打开日程、地图导航、快递查询或文本复制等实用操作。免费 Android 版含广告；Google ML Kit 技术数据可能会被处理。",
       },
       riftivo: {
         name: "Riftivo",
@@ -2181,7 +2181,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "姓名默契度测试",
-        description: "将两个名字转化为趣味每日星相契合度——字母韵律计算，完全离线且严守隐私。",
+        description: "将两个名字转化为有趣的每日星相，体验字母韵律和名字节奏。仅供娱乐；免费 Android 版含广告。",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -2211,7 +2211,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "照明与实用工具箱",
-        description: "手电筒、灯光信号、莫尔斯电码及应急求助合一的本地 Android 工具。",
+        description: "用于手电筒、灯光信号、莫尔斯电码及实用功能的本地 Android 工具。不替代紧急呼救或救援设备。",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -2240,13 +2240,13 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       },
       batterynivo: {
         name: "BatteryNivo",
-        tag: "3D 电池健康与工况监测",
-        description: "现代化电池健康监测工具，支持 3D 拟真电量动效、智能充放电目标提醒、实时毫安/瓦特硬件遥测及桌面小组件。",
+        tag: "3D 电池工况监测",
+        description: "现代电池监测工具，支持 3D 充电显示、充电目标提醒、取决于设备的电流和功率读数以及桌面小组件。不控制充电过程。",
       },
       pdfpouch: {
         name: "PDFPouch",
         tag: "本地轻量级 PDF 全能工具",
-        description: "专为 Android 打造的纯本地私密 PDF 工具箱：支持阅读、扫描、合并、页面排序旋转、手写签名及压缩，无广告、免注册且无需上传云端。",
+        description: "在设备上打开、阅读、扫描、合并及整理 PDF 页面，添加可见签名图像并压缩文件。不提供密码学电子签名或合格电子签名。免费 Android 版含广告，无需注册账户。",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -2466,7 +2466,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Azioni intelligenti da screenshot",
-        description: "Riconosci dati utili dai tuoi screenshot ed esegui azioni immediate: eventi in calendario, navigazione, tracciamento spedizioni e copia testo senza cloud.",
+        description: "Analizza gli screenshot sul dispositivo e apri azioni utili: calendario, navigazione, tracciamento delle spedizioni o copia del testo. La versione Android gratuita contiene pubblicità; possono essere trattati dati tecnici di Google ML Kit.",
       },
       riftivo: {
         name: "Riftivo",
@@ -2481,7 +2481,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Affinità & Nomi",
-        description: "Trasforma due nomi in una giocosa costellazione quotidiana: armonia di lettere, ritmo e privacy 100% offline.",
+        description: "Trasforma due nomi in una giocosa costellazione quotidiana con armonia delle lettere e ritmo dei nomi. Solo per intrattenimento; la versione Android gratuita contiene pubblicità.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -2511,7 +2511,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Luce & Strumenti",
-        description: "Suite di strumenti locali per torcia, segnali luminosi, codice Morse e funzioni di emergenza.",
+        description: "Strumenti locali per torcia, segnali luminosi, codice Morse e funzioni utili. Non sostituisce dispositivi di emergenza o soccorso.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -2541,12 +2541,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "Monitor Batteria 3D",
-        description: "Monitor della batteria moderno con indicatore 3D, allarmi intelligenti per il target di ricarica, telemetria in tempo reale e widget live.",
+        description: "Monitor moderno della batteria con visualizzazione 3D, avvisi per l’obiettivo di ricarica, valori di corrente e potenza dipendenti dal dispositivo e widget live. Non controlla la ricarica.",
       },
       pdfpouch: {
         name: "PDFPouch",
-        tag: "Strumenti PDF Locali e Privati",
-        description: "Strumenti PDF completi e privati per Android: apri, leggi, scansiona, unisci, riordina pagine, firma e comprimi documenti in locale senza account né cloud.",
+        tag: "Strumenti PDF Locali",
+        description: "Apri, leggi, scansiona, unisci e riordina PDF in locale, aggiungi immagini visibili di firme e comprimi i file. Non offre firme elettroniche crittografiche o qualificate. La versione Android gratuita contiene pubblicità; non serve un account.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -2766,7 +2766,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Ações Inteligentes de Capturas",
-        description: "Converta capturas de tela em ações úteis no próprio dispositivo – eventos no calendário, rotas no mapa, rastreio e cópia de texto 100% offline.",
+        description: "Analise capturas de ecrã no dispositivo e abra ações úteis: calendário, navegação, rastreio de encomendas ou cópia de texto. A versão Android gratuita contém anúncios; dados técnicos do Google ML Kit podem ser tratados.",
       },
       riftivo: {
         name: "Riftivo",
@@ -2781,7 +2781,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Harmonia & Nomes",
-        description: "Transforme dois nomes em uma divertida constelação diária – harmonia de letras, ritmo e privacidade 100% offline.",
+        description: "Transforme dois nomes numa divertida constelação diária com harmonia das letras e ritmo dos nomes. Apenas para entretenimento; a versão Android gratuita contém anúncios.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -2811,7 +2811,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Luz & Ferramentas",
-        description: "Pacote de utilitários locais para lanterna, sinais ópticos, código Morse e funções de emergência.",
+        description: "Ferramentas locais para lanterna, sinais luminosos, código Morse e funções úteis. Não substitui dispositivos de emergência ou resgate.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -2841,12 +2841,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "Monitor de Bateria 3D",
-        description: "Monitor de bateria moderno com visualização 3D, alarmes inteligentes de limite de carga, medição real de mA/Watts e widgets para ecrã principal.",
+        description: "Monitor moderno de bateria com visualização 3D, alertas de nível de carga, valores de corrente e potência dependentes do dispositivo e widgets. Não controla o carregamento.",
       },
       pdfpouch: {
         name: "PDFPouch",
-        tag: "Ferramentas PDF Locais e Privadas",
-        description: "Kit completo de ferramentas PDF locais para Android: abra, leia, digitalize, combine, reorganize páginas, assine e comprima ficheiros sem conta nem nuvem.",
+        tag: "Ferramentas PDF Locais",
+        description: "Abra, leia, digitalize, combine e organize PDFs localmente, adicione imagens visíveis de assinaturas e comprima ficheiros. Não fornece assinaturas eletrónicas criptográficas ou qualificadas. A versão Android gratuita contém anúncios; não é necessária uma conta.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -3066,7 +3066,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Умные действия со скриншотами",
-        description: "Локально распознавайте данные на скриншотах и мгновенно создавайте события в календаре, открывайте маршруты на картах и копируйте текст без облака.",
+        description: "Распознавайте данные на скриншотах на устройстве и открывайте полезные действия: календарь, навигацию, отслеживание посылок или копирование текста. Бесплатная версия Android содержит рекламу; возможна обработка технических данных Google ML Kit.",
       },
       riftivo: {
         name: "Riftivo",
@@ -3081,7 +3081,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Совместимость имен",
-        description: "Превратите два имени в увлекательную ежедневную гармонию – расчет буквенного ритма и полная офлайн-приватность.",
+        description: "Превратите два имени в увлекательную ежедневную гармонию на основе сочетания букв и ритма имён. Только для развлечения; бесплатная версия Android содержит рекламу.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -3111,7 +3111,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Фонарик и сигналы",
-        description: "Локальный Android-инструмент для освещения, оптических сигналов, азбуки Морзе и экстренных ситуаций.",
+        description: "Локальный Android-инструмент для освещения, световых сигналов, азбуки Морзе и полезных функций. Не заменяет аварийные или спасательные устройства.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -3141,12 +3141,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "3D Монитор батареи",
-        description: "Современный монитор батареи с 3D-индикатором, умными уведомлениями о целевом уровне заряда, точными измерениями тока/мощности и виджетами.",
+        description: "Современный монитор батареи с 3D-визуализацией зарядки, уведомлениями о целевом уровне заряда, зависящими от устройства показаниями тока и мощности и виджетами. Не управляет зарядкой.",
       },
       pdfpouch: {
         name: "PDFPouch",
         tag: "Локальные PDF-инструменты",
-        description: "Приватный набор инструментов для PDF на Android: открытие, чтение, сканирование, объединение, сортировка страниц, подпись и сжатие локально без облака и аккаунта.",
+        description: "Открывайте, читайте, сканируйте, объединяйте и упорядочивайте PDF на устройстве, добавляйте видимые изображения подписей и сжимайте файлы. Не предоставляет криптографические или квалифицированные электронные подписи. Бесплатная версия Android содержит рекламу; аккаунт не требуется.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -3366,7 +3366,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       lemivo: {
         name: "Lemivo",
         tag: "Ekran Görüntüsü Eylemleri",
-        description: "Ekran görüntülerini cihazınızda yerel olarak işleyin; takvim etkinliklerine, harita rotalarına, kargo takibine ve metin kopyalamaya anında dönüştürün.",
+        description: "Ekran görüntülerini cihazınızda işleyin ve takvim, harita, kargo takibi veya metin kopyalama gibi işlemleri açın. Ücretsiz Android sürümünde reklam bulunur; Google ML Kit teknik verileri işlenebilir.",
       },
       riftivo: {
         name: "Riftivo",
@@ -3381,7 +3381,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       mylovecalculator: {
         name: "My Love Calculator",
         tag: "Aşk & İsim Uyumu",
-        description: "İki ismi eğlenceli bir günlük uyuma dönüştürün – harf ahengi, ritim ve %100 çevrimdışı gizlilik.",
+        description: "İki ismi harf ahengi ve isim ritmiyle eğlenceli bir günlük uyuma dönüştürün. Yalnızca eğlence amaçlıdır; ücretsiz Android sürümünde reklam bulunur.",
       },
       buymorrow: {
         name: "BuyMorrow",
@@ -3411,7 +3411,7 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       luxcue: {
         name: "LuxCue",
         tag: "Işık & Araç Takımı",
-        description: "Fener, optik sinyaller, Mors kodu ve acil durum araçları sunan yerel Android yardımcı paketi.",
+        description: "Fener, ışık sinyalleri, Mors kodu ve kullanışlı cihaz işlevleri için yerel Android araçları. Acil durum veya kurtarma cihazlarının yerine geçmez.",
       },
       chiliwise: {
         name: "ChiliWise",
@@ -3441,12 +3441,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
       batterynivo: {
         name: "BatteryNivo",
         tag: "3D Pil & Şarj Monitörü",
-        description: "3D pil göstergesi, akıllı şarj hedefi uyarıları, gerçek zamanlı mA/Watt telemetrisi ve ana ekran widget'ları sunan modern pil takipçisi.",
+        description: "3D şarj görselleştirmesi, şarj hedefi uyarıları, cihaza bağlı akım ve güç değerleri ve widget'lar içeren modern pil monitörü. Şarjı kontrol etmez.",
       },
       pdfpouch: {
         name: "PDFPouch",
-        tag: "Yerel ve Gizli PDF Araçları",
-        description: "Android için hepsi bir arada yerel PDF araç kutusu: hesap veya bulut olmadan PDF açın, okuyun, tarayın, birleştirin, sayfaları düzenleyin, imzalayın ve sıkıştırın.",
+        tag: "Yerel PDF Araçları",
+        description: "PDF'leri cihazınızda açın, okuyun, tarayın, birleştirin, sayfaları düzenleyin, görünür imza görselleri ekleyin ve dosyaları sıkıştırın. Kriptografik veya nitelikli elektronik imza sağlamaz. Ücretsiz Android sürümünde reklam bulunur; hesap gerekmez.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
