@@ -133,7 +133,7 @@ function TikTokIcon({ size }: { size: number }) {
   );
 }
 
-const APPS_META = [
+const ALL_APPS_META = [
   {
     key: "colorwupp" as const,
     image: "/apps/colorwupp.webp",
@@ -387,6 +387,9 @@ const APPS_META = [
     category: "phone" as const,
   },
 ];
+
+// Temporarily withdraw PagiNote from public promotion; retain its source and legal pages.
+const APPS_META = ALL_APPS_META.filter((app) => app.key !== "paginotetrial");
 
 const initialBackApp = APPS_META.find((a) => a.key === "everago")!;
 const initialMainApp = APPS_META.find((a) => a.key === "daymigo")!;

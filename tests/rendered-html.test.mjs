@@ -47,7 +47,6 @@ test("renders the finished German portfolio with real app links", async () => {
     "de.appsmakerdeluxe.storivio",
     "de.appsmakerdeluxe.chiliwise",
     "de.appsmakerdeluxe.Kavorenza",
-    "com.appsmakerdeluxe.paginotetrial",
     "de.appsmakerdeluxe.stimmivo",
     "de.appsmakerdeluxe.shiftano",
     "de.appsmakerdeluxe.batterynivo",
@@ -81,13 +80,9 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /Tavolunio/);
   assert.match(html, /Niwajori/);
   assert.match(html, /Lemivo/);
-  assert.match(html, /PagiNote/);
-  assert.doesNotMatch(html, /PagiNote Trial/);
-  assert.match(html, /2\.0 wird ausgerollt/);
-  assert.match(html, /Verf\u00fcgbarkeit je Land/);
-  assert.doesNotMatch(html, /2\.0 in Vorbereitung/);
+  assert.doesNotMatch(html, /data-app="paginotetrial"|com\.appsmakerdeluxe\.paginotetrial|<h3>PagiNote<\/h3>/i);
   assert.match(html, /Offizielle Store-Grafik/);
-  assert.ok(appList.itemListElement.some((item) => item.name === "PagiNote" && item.url === "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.paginotetrial"));
+  assert.ok(appList.itemListElement.every((item) => !/paginote/i.test(item.name + item.url)));
   assert.match(html, /Stimmivo/);
   assert.match(html, /Shiftano/);
   assert.match(html, /BatteryNivo/);
@@ -317,12 +312,12 @@ test("links every catalog card to the app dialog and keeps its store CTA", async
   }
   for (const { code } of SUPPORTED_LANGUAGES) assert.equal(detailCopy[code].length, 3);
   const html = await (await render()).text();
-  assert.equal((html.match(/data-app="/g) ?? []).length, 36);
-  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 36);
+  assert.equal((html.match(/data-app="/g) ?? []).length, 35);
+  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 35);
   assert.equal((html.match(/data-app="chiliwise"/g) ?? []).length, 1);
   assert.equal((html.match(/data-app="colorwupp"/g) ?? []).length, 1);
   assert.match(html, /\/apps\/colorwupp\.webp/);
   assert.doesNotMatch(html, /class="mobile-spotlight"|has-mobile-spotlight/);
   assert.match(html, /<dialog[^>]+aria-labelledby="app-detail-title"/);
-  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 36);
+  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 35);
 });
