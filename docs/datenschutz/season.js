@@ -1,5 +1,9 @@
 
 (function(){
+var themes=['winter','spring','summer','autumn','christmas','new-year','easter','halloween'];
+var preview=typeof location!=='undefined'?new URLSearchParams(location.search).get('theme'):null;
+if(preview==='standard'){document.documentElement.removeAttribute('data-season');return;}
+if(preview&&themes.indexOf(preview)!==-1){document.documentElement.dataset.season=preview;return;}
 var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
 function part(k){return Number(parts.find(function(p){return p.type===k}).value)}
 var y=part('year'),m=part('month'),d=part('day');

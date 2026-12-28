@@ -281,6 +281,17 @@ test("includes canonical metadata on the Tavlurio privacy page", async () => {
   assert.match(page, /rel="canonical" href="https:\/\/appsmakerdeluxe\.com\/tavlurio-backgammon-privacy\/"/i);
 });
 
+test("impressum omits phone number and switches seasonal themes dynamically", async () => {
+  const page = await readFile(new URL("../public/impressum/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(page, /<html[^>]+data-season=/i);
+  assert.doesNotMatch(page, /tel:|1814616|Telefon|Telephone/i);
+  assert.match(page, /<script src="\/datenschutz\/season\.js"><\/script>/);
+  for (const season of ["winter", "spring", "summer", "autumn", "christmas", "new-year", "easter", "halloween"]) {
+    assert.match(page, new RegExp(`\\[data-season="${season}"\\]`));
+  }
+  assert.match(page, /mailto:support@appsmakerdeluxe\.com/);
+});
+
 test("publishes a host-wide sitemap and crawlable robots policy", async () => {
   const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
