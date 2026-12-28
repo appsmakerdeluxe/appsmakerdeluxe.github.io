@@ -216,6 +216,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Weihnachts-Wimmelbild & Rätsel',
         description: 'Märchenhaftes Weihnachts-Wimmelbildabenteuer in Sternwinkel mit sechs liebevoll gestalteten Schauplätzen, kniffligen Rätseln und einer warmen Geschichte. 100 % offline spielbar.',
       },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Mobile Notenbibliothek & Setlisten',
+        description: 'PDF-Noten lesen, markieren, üben und Setlisten für den Auftritt organisieren – komplett offline.',
+      },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon gegen KI - offline',
@@ -505,6 +510,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Christmas Hidden-Object Mystery',
         description: 'A heartwarming Christmas hidden-object adventure in Sternwinkel featuring six richly illustrated scenes, clever puzzles, and a festive story. Fully playable offline.',
+      },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Mobile Sheet Music & Setlists',
+        description: 'Your mobile sheet music library with PDF reader, annotations, setlists, and practice tools – completely offline.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -796,6 +806,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Objets cachés & énigmes de Noël',
         description: 'Une aventure féerique d’objets cachés de Noël à Sternwinkel avec six scènes illustrées, des énigmes astucieuses et une histoire chaleureuse. 100 % hors ligne.',
       },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Partitions PDF & Setlists',
+        description: 'Votre bibliothèque mobile de partitions PDF avec lecteur, annotations, setlists et outils de répétition.',
+      },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon hors ligne contre l’intelligence artificielle',
@@ -1085,6 +1100,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Aventura navideña de objetos ocultos',
         description: 'Una entrañable aventura navideña de objetos ocultos en Sternwinkel con seis escenarios ilustrados, ingeniosos rompecabezas y una historia festiva. Se puede jugar completamente sin conexión.',
+      },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Partituras PDF y Setlists',
+        description: 'Tu biblioteca móvil de partituras PDF con lector, anotaciones, listas de repertorio y herramientas de ensayo.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -1376,6 +1396,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'مغامرة أشياء مخفية وألغاز شتوية',
         description: 'مغامرة شتوية دافئة للأشياء المخفية في شتيرنوينكل تضم ستة مشاهد مرسومة بعناية وألغازاً ذكية وقصة مؤثرة. 100% بدون إنترنت.',
       },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'مكتبة النوتات الموسيقية وقوائم العرض',
+        description: 'مكتبتك المحمولة للنوتات الموسيقية بصيغة PDF مع قارئ وملاحظات وقوائم تشغيل وأدوات تدريب.',
+      },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'طاولة الزهر دون اتصال ضد الذكاء الاصطناعي',
@@ -1665,6 +1690,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'ماجراجویی اشیای پنهان و معمای زمستانی',
         description: 'ماجراجویی دل‌نشین اشیای پنهان در روستای برفی اشترن‌وینکل با شش صحنه مصور، معماهای هوشمندانه و داستانی گرم. ۱۰۰٪ آفلاین.',
+      },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'کتابخانه نت موسیقی و ست‌لیست',
+        description: 'کتابخانه همراه نت‌های موسیقی PDF با نمایشگر، یادداشت‌گذاری، ست‌لیست و ابزارهای تمرین.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -1956,6 +1986,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'クリスマス探し物＆謎解き冒険',
         description: '雪の村シュテルンヴィンケルを舞台に、6つの美しいシーンと多彩なパズル、心温まる物語を楽しめるクリスマス探し物アドベンチャー。100%オフライン。',
       },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'モバイル楽譜ライブラリ＆セットリスト',
+        description: 'PDF楽譜の閲覧、書き込み、練習ツール、本番用セットリスト管理をひとつにまとめたオフライン楽譜アプリ。',
+      },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'オフラインでAIと対戦するバックギャモン',
@@ -2245,6 +2280,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: '圣诞寻物与解谜冒险',
         description: '在雪夜村庄星角展开温馨的圣诞寻物冒险，包含六个精美插画场景、巧思谜题与动人故事。100%离线。',
+      },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: '移动乐谱库与演出歌单',
+        description: '集PDF乐谱阅读、标注、练习工具与演出歌单管理于一体的离线乐谱库应用。',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -2536,6 +2576,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Avventura natalizia di oggetti nascosti',
         description: 'Una calda avventura natalizia di oggetti nascosti a Sternwinkel con sei scenari illustrati, enigmi ingegnosi e una storia toccante. 100% offline.',
       },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Spartiti PDF e Scalette',
+        description: 'La tua libreria mobile di spartiti PDF con lettore, annotazioni, scalette e strumenti per esercitarti.',
+      },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Backgammon offline contro l’intelligenza artificiale',
@@ -2825,6 +2870,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Aventura natalina de objetos ocultos',
         description: 'Uma encantadora aventura natalina de objetos ocultos em Sternwinkel com seis cenários ilustrados, quebra-cabeças criativos e uma história acolhedora. Jogo totalmente offline.',
+      },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Partituras PDF e Setlists',
+        description: 'Sua biblioteca móvel de partituras em PDF com leitor, anotações, setlists e ferramentas de estudo.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',
@@ -3116,6 +3166,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Рождественский поиск предметов и загадки',
         description: 'Уютное рождественское приключение с поиском предметов в Штернвинкеле: шесть атмосферных сцен, увлекательные головоломки и добрая история. 100% офлайн.',
       },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Мобильная библиотека нот и сет-листы',
+        description: 'Мобильная библиотека PDF-нот с ридером, заметками, сет-листами и инструментами для репетиций.',
+      },
       tavlurio: {
         name: 'Tavlurio Backgammon',
         tag: 'Нарды офлайн против ИИ',
@@ -3405,6 +3460,11 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Kış Gizli Nesne ve Bulmaca Macerası',
         description: 'Sternwinkel’de altı özenle çizilmiş sahne, zekice bulmacalar ve sıcak bir hikâye sunan büyülü bir kış gizli nesne macerası. Tamamen çevrimdışı oynanabilir.',
+      },
+      sirnotethistle: {
+        name: 'SirNotethistle',
+        tag: 'Mobil Nota Kütüphanesi ve Setlist',
+        description: 'PDF nota okuyucu, işaretleme, çalışma araçları ve sahne setlist yönetimi sunan çevrimdışı nota kütüphanesi.',
       },
       tavlurio: {
         name: 'Tavlurio Backgammon',

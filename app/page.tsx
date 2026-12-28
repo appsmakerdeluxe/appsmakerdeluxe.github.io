@@ -360,6 +360,13 @@ const APPS_META = [
     tone: "blue wide",
     category: "phone" as const,
   },
+  {
+    key: "sirnotethistle" as const,
+    image: "/apps/sirnotethistle-feature.webp",
+    url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.sirnotethistle",
+    tone: "indigo wide",
+    category: "phone" as const,
+  },
 ];
 
 const initialBackApp = APPS_META.find((a) => a.key === "everago")!;
