@@ -1,5 +1,4 @@
 import { aggregateAds, aggregatePlay, totalsByCurrency, readReportZip, boundedRead, parseSocialSnapshot, parseAdMobSnapshot } from './commerce.mjs';
-import { decodeCsv, scanGcsObjects, scanInstallHistory, unknownInstallStats, parseCountrySummary, createInstallBudget, boundedResponseBytes, INSTALL_LIMITS, InstallBudgetExceeded } from './install-metrics.mjs';
 export interface Env {
   GOOGLE_SERVICE_ACCOUNT_JSON?: string;
   PLAY_GCS_BUCKET?: string;
@@ -173,82 +172,150 @@ async function getGoogleAccessToken(sa: ServiceAccountKey): Promise<string> {
   return tokenData.access_token;
 }
 
-type InstallBudget = ReturnType<typeof createInstallBudget>;
-function installCacheKey(bucket: string, kind: string, scope: string) {
-  return new Request("https://play-metrics-cache.internal/v3/" + kind + "?bucket=" + encodeURIComponent(bucket) + "&scope=" + encodeURIComponent(scope));
-}
-async function readInstallCache(key: Request, budget: InstallBudget): Promise<any> {
-  budget.cacheOp();
-  try {
-    const response = await caches.default.match(key);
-    if (!response) return {};
-    const size = Number(response.headers.get("content-length") || "0");
-    if (size > INSTALL_LIMITS.cacheBytes) throw new InstallBudgetExceeded("cache size");
-    const text = await response.text();
-    budget.cacheBytes(new TextEncoder().encode(text).length);
-    return JSON.parse(text);
-  } catch (e) { if (e instanceof InstallBudgetExceeded) throw e; return {}; }
-}
-async function writeInstallCache(key: Request, data: unknown, age: number, budget: InstallBudget) {
-  try {
-    const json = JSON.stringify(data);
-    budget.cacheOp(); budget.cacheBytes(new TextEncoder().encode(json).length);
-    await caches.default.put(key, new Response(json, {
-      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=" + age },
-    }));
-    return true;
-  } catch { return false; }
-}
-async function readInstallGcs(token: string, url: string, kind: "page" | "csv", budget: InstallBudget) {
-  if (kind === "csv") budget.take("csv");
-  const remaining = budget.remainingMs();
-  if (remaining <= 0) throw new InstallBudgetExceeded("request deadline");
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), Math.min(remaining, 4000));
-  try {
-    const res = await fetch(url, { signal: controller.signal, headers: { Authorization: "Bearer " + token } });
-    if (!res.ok) throw new Error("Install report HTTP " + res.status);
-    return await boundedResponseBytes(res, kind === "page" ? INSTALL_LIMITS.listingBytes : INSTALL_LIMITS.csvBytes, budget);
-  } finally { clearTimeout(timer); }
-}
-async function listInstallObjects(token: string, bucket: string, prefix: string, budget: InstallBudget, global = false) {
-  const key = installCacheKey(bucket, "listing", prefix);
-  let state;
-  try { state = await readInstallCache(key, budget); }
-  catch { return { objects: [], state: {}, complete: false, reason: "listing_cache_budget" }; }
-  const result = await scanGcsObjects({
-    state, budget,
-    keep: (name: string) => global ? name.endsWith("_overview.csv") :
-      name.startsWith(prefix) && /^\d{6}_(overview|country)\.csv$/.test(name.slice(prefix.length)),
-    fetchPage: async (pageToken: string, pageSize: number) => {
-      const query = new URLSearchParams({ prefix, maxResults: String(pageSize), fields: "nextPageToken,items(name,generation,size)" });
-      if (pageToken) query.set("pageToken", pageToken);
-      const buffer = await readInstallGcs(token, "https://storage.googleapis.com/storage/v1/b/" + encodeURIComponent(bucket) + "/o?" + query, "page", budget);
-      const text = new TextDecoder().decode(buffer);
-      budget.parse(text.length);
-      return JSON.parse(text);
-    },
+async function fetchInstallStatsFromGcs(
+  token: string,
+  bucket: string,
+  packageName: string
+): Promise<{
+  totalDownloads: number | null;
+  activeInstalls: number | null;
+  dailyInstalls: number | null;
+  dailyUninstalls: number | null;
+  dailyUpgrades: number | null;
+  installEvents: number | null;
+  uninstallEvents: number | null;
+  updateEvents: number | null;
+  trend14d: number[];
+}> {
+  const empty = {
+    totalDownloads: null,
+    activeInstalls: null,
+    dailyInstalls: null,
+    dailyUninstalls: null,
+    dailyUpgrades: null,
+    installEvents: null,
+    uninstallEvents: null,
+    updateEvents: null,
+    trend14d: [],
+  };
+  const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o?prefix=${encodeURIComponent(`stats/installs/installs_${packageName}_`)}`;
+  const listRes = await fetch(listUrl, {
+    headers: { Authorization: `Bearer ${token}` },
   });
-  const persisted = result.cached || await writeInstallCache(key, result.state, 86400, budget);
-  return persisted ? result : { ...result, complete: false, reason: "listing_cache_unavailable" };
-}
-async function fetchInstallStatsFromGcs(token: string, bucket: string, packageName: string, budget: InstallBudget, listing: Awaited<ReturnType<typeof listInstallObjects>>, readBudget = 2) {
-  try {
-    const historyKey = installCacheKey(bucket, "install-history", packageName);
-    const state = await readInstallCache(historyKey, budget);
-    const result = await scanInstallHistory({
-      objects: listing.objects, expectedPackage: packageName, state, readBudget, budget,
-      listingComplete: listing.complete, listingReason: listing.reason,
-      fetchReport: async (name: string) => decodeCsv(await readInstallGcs(token,
-        "https://storage.googleapis.com/storage/v1/b/" + encodeURIComponent(bucket) + "/o/" + encodeURIComponent(name) + "?alt=media", "csv", budget)),
-    });
-    const persisted = !listing.complete || await writeInstallCache(historyKey, result.state, 86400, budget);
-    if (!persisted && !result.metrics.installCoverage.complete)
-      result.metrics.installCoverage.reason = "history_cache_unavailable";
-    return result.metrics;
-  } catch {
-    return unknownInstallStats();
+  if (!listRes.ok) return empty;
+  const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
+  const overviewFiles = (listData.items || [])
+    .map((i) => i.name)
+    .filter((n) => n.endsWith("_overview.csv"))
+    .sort();
+
+  if (overviewFiles.length === 0) return empty;
+
+  const latestObject = overviewFiles[overviewFiles.length - 1];
+  const url = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(latestObject)}?alt=media`;
+
+  const res = await fetch(url, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) return empty;
+
+  const buf = await res.arrayBuffer();
+  let text: string;
+  const bytes = new Uint8Array(buf);
+  if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+    text = new TextDecoder("utf-16le").decode(buf);
+  } else {
+    text = new TextDecoder("utf-8").decode(buf);
   }
+
+  const lines = text.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return empty;
+
+  const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+  const lastRow = lines[lines.length - 1].split(",").map((c) => c.trim());
+
+  const findCol = (candidates: string[][]) => {
+    for (const keywords of candidates) {
+      const idx = headers.findIndex((h) => keywords.every((k) => h.includes(k)));
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  };
+
+  const activeIdx = findCol([["active", "device", "installs"], ["active", "installs"]]);
+  const dailyIdx = findCol([["daily", "device", "installs"], ["daily", "user", "installs"], ["install", "events"]]);
+  const dailyUninstallIdx = findCol([["daily", "device", "uninstalls"], ["daily", "user", "uninstalls"], ["uninstall", "events"]]);
+  const dailyUpgradeIdx = findCol([["daily", "device", "upgrades"], ["update", "events"]]);
+  const installEventsIdx = findCol([["install", "events"]]);
+  const uninstallEventsIdx = findCol([["uninstall", "events"]]);
+  const updateEventsIdx = findCol([["update", "events"]]);
+  const totalIdx = findCol([["total", "user", "installs"], ["total", "device", "installs"], ["total", "installs"]]);
+
+  const parseNum = (row: string[], idx: number) =>
+    idx >= 0 && row[idx] && !Number.isNaN(Number(row[idx])) ? Number(row[idx]) : null;
+
+  let totalDownloads = parseNum(lastRow, totalIdx);
+  if (totalDownloads === null || totalDownloads === 0) {
+    let sumAllMonths = 0;
+    const recentFiles = overviewFiles.slice(-12);
+    for (const fileObj of recentFiles) {
+      const fRes = await fetch(
+        `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(fileObj)}?alt=media`,
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      if (!fRes.ok) continue;
+      const fBuf = await fRes.arrayBuffer();
+      const fBytes = new Uint8Array(fBuf);
+      const fText =
+        fBytes.length >= 2 && fBytes[0] === 0xff && fBytes[1] === 0xfe
+          ? new TextDecoder("utf-16le").decode(fBuf)
+          : new TextDecoder("utf-8").decode(fBuf);
+      const fLines = fText.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (fLines.length < 2) continue;
+      const fHeaders = fLines[0].split(",").map((h) => h.trim().toLowerCase());
+      const fDailyIdx = (() => {
+        for (const keywords of [
+          ["daily", "device", "installs"],
+          ["daily", "user", "installs"],
+          ["install", "events"],
+        ]) {
+          const idx = fHeaders.findIndex((h) => keywords.every((k) => h.includes(k)));
+          if (idx >= 0) return idx;
+        }
+        return -1;
+      })();
+      if (fDailyIdx >= 0) {
+        for (let i = 1; i < fLines.length; i++) {
+          const row = fLines[i].split(",").map((c) => c.trim());
+          const v = parseNum(row, fDailyIdx);
+          if (v !== null) sumAllMonths += v;
+        }
+      }
+    }
+    totalDownloads = sumAllMonths;
+  }
+
+  const last14Daily: number[] = [];
+  if (dailyIdx >= 0) {
+    const startIdx = Math.max(1, lines.length - 14);
+    for (let i = startIdx; i < lines.length; i++) {
+      const row = lines[i].split(",").map((c) => c.trim());
+      const v = parseNum(row, dailyIdx);
+      last14Daily.push(v ?? 0);
+    }
+  }
+
+  return {
+    totalDownloads,
+    activeInstalls: parseNum(lastRow, activeIdx),
+    dailyInstalls: parseNum(lastRow, dailyIdx),
+    dailyUninstalls: parseNum(lastRow, dailyUninstallIdx),
+    dailyUpgrades: parseNum(lastRow, dailyUpgradeIdx),
+    installEvents: parseNum(lastRow, installEventsIdx),
+    uninstallEvents: parseNum(lastRow, uninstallEventsIdx),
+    updateEvents: parseNum(lastRow, updateEventsIdx),
+    trend14d: last14Daily,
+  };
 }
 
 async function queryVitalMetric(
@@ -584,9 +651,8 @@ async function fetchAdsSummary(env:Env){
   if(!token||!env.ADMOB_PUBLISHER_ID)return {status:"unavailable",reason:"AdMob-Lesezugang nicht bestätigt"};
   const root="https://admob.googleapis.com/v1/accounts/"+encodeURIComponent(env.ADMOB_PUBLISHER_ID.replace(/^accounts\//,""));
   const headers={Authorization:"Bearer "+token};
-  const apps:any[]=[];let next="";let pages=0;const seenPages=new Set<string>();
+  const apps:any[]=[];let next="";
   do{
-    if(pages++>=5||seenPages.has(next))throw Error("ADMOB_LIMIT");seenPages.add(next);
     const url=new URL(root+"/apps");url.searchParams.set("pageSize","100");if(next)url.searchParams.set("pageToken",next);
     const res=await fetch(url,{headers});if(!res.ok)throw Error("ADMOB_APPS");
     const payload:any=await res.json();apps.push(...(payload.apps||[]));next=payload.nextPageToken||"";
@@ -890,43 +956,43 @@ export default {
       try {
         const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
         const token = await getGoogleAccessToken(sa);
-        const budget = createInstallBudget();
-        const listing = await listInstallObjects(token, env.PLAY_GCS_BUCKET, "stats/installs/installs_", budget, true);
-        const objects = listing.objects;
+        const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(env.PLAY_GCS_BUCKET)}/o?prefix=${encodeURIComponent("stats/installs/installs_")}&maxResults=1000`;
+        const listRes = await fetch(listUrl, { headers: { Authorization: `Bearer ${token}` } });
+        const listData = listRes.ok ? ((await listRes.json()) as { items?: Array<{ name: string }> }) : { items: [] };
         const pkgSet = new Set<string>();
-        for (const item of objects) {
+        for (const item of listData.items || []) {
           const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_\d{6}_overview\.csv$/);
           if (m && m[1]) pkgSet.add(m[1]);
         }
         const packages = Array.from(pkgSet).sort();
         const offset = Math.max(0, Number(url.searchParams.get("offset") || "0") || 0);
-        const limit = Math.min(2, Math.max(1, Number(url.searchParams.get("limit") || "2") || 2));
+        const limit = Math.min(5, Math.max(1, Number(url.searchParams.get("limit") || "5") || 5));
         const slice = packages.slice(offset, offset + limit);
-        const results: Array<{ packageName: string } & ReturnType<typeof unknownInstallStats>> = [];
-        for (const pkg of slice) {
-          const installs = await fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET, pkg, budget, listing, 1);
-          results.push({ packageName: pkg, ...installs });
-        }
+        const results = await Promise.all(
+          slice.map(async (pkg) => {
+            const installs = await fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET!, pkg);
+            return {
+              packageName: pkg,
+              totalDownloads: installs.totalDownloads,
+              activeInstalls: installs.activeInstalls,
+              dailyInstalls: installs.dailyInstalls,
+            };
+          })
+        );
         results.sort((a, b) => (b.totalDownloads ?? -1) - (a.totalDownloads ?? -1));
-        const totalDownloads = listing.complete && results.length && results.every(r => typeof r.reportedDeviceInstalls === "number")
-          ? results.reduce((s, r) => s + (r.reportedDeviceInstalls ?? 0), 0) : null;
-        const activeInstalls = listing.complete && results.length && results.every(r => typeof r.activeInstalls === "number")
-          ? results.reduce((s, r) => s + (r.activeInstalls ?? 0), 0) : null;
+        const totalDownloads = results.reduce((s, r) => s + (r.totalDownloads || 0), 0);
+        const activeInstalls = results.reduce((s, r) => s + (r.activeInstalls || 0), 0);
         return jsonResponse(
           {
             generatedAt: new Date().toISOString(),
-            totalApps: listing.complete ? packages.length : null,
-            listedApps: packages.length,
-            listingComplete: listing.complete,
-            listingReason: listing.reason,
+            totalApps: packages.length,
             offset,
             limit,
-            hasMore: listing.complete && offset + limit < packages.length,
-            nextOffset: listing.complete && offset + limit < packages.length ? offset + limit : null,
+            hasMore: offset + limit < packages.length,
+            nextOffset: offset + limit < packages.length ? offset + limit : null,
             totalsInBatch: {
               appCount: results.length,
               totalDownloads,
-              reportedDeviceInstalls: totalDownloads,
               activeInstalls,
             },
             apps: results,
@@ -953,13 +1019,22 @@ export default {
         const cutoffDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 2, 1));
         const cutoffYm = `${cutoffDate.getUTCFullYear()}${String(cutoffDate.getUTCMonth() + 1).padStart(2, "0")}`;
         const pkgSet = new Set<string>();
-        const budget = createInstallBudget();
-        const listing = await listInstallObjects(token, env.PLAY_GCS_BUCKET, "stats/installs/installs_", budget, true);
-        for (const item of listing.objects) {
-          const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_(\d{6})_overview\.csv$/);
-          if (m && m[1] && m[2] >= cutoffYm) pkgSet.add(m[1]);
+        let pageToken = "";
+        for (let page = 0; page < 10; page++) {
+          const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(env.PLAY_GCS_BUCKET)}/o?prefix=${encodeURIComponent("stats/installs/installs_")}&maxResults=1000&fields=nextPageToken,items(name)${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+          const listRes = await fetch(listUrl, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (!listRes.ok) break;
+          const listData = (await listRes.json()) as { nextPageToken?: string; items?: Array<{ name: string }> };
+          for (const item of listData.items || []) {
+            const m = item.name.match(/^stats\/installs\/installs_([^_]+(?:_[^_]+)*)_(\d{6})_overview\.csv$/);
+            if (m && m[1] && m[2] >= cutoffYm) pkgSet.add(m[1]);
+          }
+          if (!listData.nextPageToken) break;
+          pageToken = listData.nextPageToken;
         }
-        return jsonResponse({ packages: Array.from(pkgSet).sort(), listingComplete: listing.complete, listingReason: listing.reason }, request);
+        return jsonResponse({ packages: Array.from(pkgSet).sort() }, request);
       } catch (err) {
         return jsonResponse({ error: err instanceof Error ? err.message : "Unknown error", packages: [] }, request, 500);
       }
@@ -978,7 +1053,7 @@ export default {
 
       const fresh = url.searchParams.get("fresh") === "1";
       const cache = caches.default;
-      const cacheKey = installCacheKey(env.PLAY_GCS_BUCKET || "unconfigured", "metrics", pkg);
+      const cacheKey = new Request(`https://play-metrics-cache.internal/metrics?package=${encodeURIComponent(pkg)}`);
       if (!fresh) {
         const cached = await cache.match(cacheKey);
         if (cached) {
@@ -1008,53 +1083,96 @@ export default {
         const sa = JSON.parse(env.GOOGLE_SERVICE_ACCOUNT_JSON) as ServiceAccountKey;
         const token = await getGoogleAccessToken(sa);
 async function fetchCountryBreakdownFromGcs(
-  token: string, bucket: string, packageName: string, budget: InstallBudget,
-  listing: Awaited<ReturnType<typeof listInstallObjects>>
-) {
-  const unavailable = (reason: string, month: string | null = null) =>
-    ({ rows: [] as Array<{ country: string; downloads: number; activeInstalls: number | null }>, coverage: { complete:false, month, reason, from:null, to:null, scope:"latest_available_month" } });
-  if (!listing.complete) return unavailable("listing_partial");
-  const prefix = "stats/installs/installs_" + packageName + "_";
-  const files = listing.objects.filter(i => i.name.startsWith(prefix) && /^\d{6}_country\.csv$/.test(i.name.slice(prefix.length))).sort((a,b)=>a.name.localeCompare(b.name));
-  const file = files.at(-1);
-  if (!file) return unavailable("no_country_report");
-  const name = file.name, month = name.slice(prefix.length, prefix.length + 6);
-  if (!file.generation || (file.size !== null && file.size > INSTALL_LIMITS.csvBytes))
-    return unavailable("country_report_size_or_generation", month);
-  if (!budget.can("csv")) return unavailable("request_budget", month);
-  const key = installCacheKey(bucket, "country", packageName);
-  let previous: any;
-  try { previous = await readInstallCache(key, budget); }
-  catch { return unavailable("request_budget", month); }
-  if (previous.generation === file.generation && previous.name === name && previous.result &&
-      (previous.result.coverage.complete || previous.attempts >= 2 || Date.now() < previous.retryAt)) return previous.result;
-  const save = async (result: ReturnType<typeof unavailable>) => {
-    await writeInstallCache(key, { name, generation: file.generation, result,
-      attempts: (previous.generation === file.generation && previous.name === name ? previous.attempts || 0 : 0) + 1,
-      retryAt: Date.now() + 3600000 }, 86400, budget);
-    return result;
-  };
-  try {
-    const text = decodeCsv(await readInstallGcs(token, "https://storage.googleapis.com/storage/v1/b/" + encodeURIComponent(bucket) + "/o/" + encodeURIComponent(name) + "?alt=media", "csv", budget));
-    budget.parse(text.length);
-    return save(parseCountrySummary(text, packageName, month));
-  } catch (e) { return e instanceof InstallBudgetExceeded ? unavailable("request_budget", month) : save(unavailable("country_report_unavailable_or_budget", month)); }
+  token: string,
+  bucket: string,
+  packageName: string
+): Promise<Array<{ country: string; downloads: number; activeInstalls: number | null }>> {
+  const listUrl = `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o?prefix=${encodeURIComponent(`stats/installs/installs_${packageName}_`)}`;
+  const listRes = await fetch(listUrl, { headers: { Authorization: `Bearer ${token}` } });
+  if (!listRes.ok) return [];
+  const listData = (await listRes.json()) as { items?: Array<{ name: string }> };
+  const countryFiles = (listData.items || [])
+    .map((i) => i.name)
+    .filter((n) => n.endsWith("_country.csv"))
+    .sort();
+  if (countryFiles.length === 0) return [];
+
+  const latestObject = countryFiles[countryFiles.length - 1];
+  const res = await fetch(
+    `https://storage.googleapis.com/storage/v1/b/${encodeURIComponent(bucket)}/o/${encodeURIComponent(latestObject)}?alt=media`,
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  if (!res.ok) return [];
+
+  const buf = await res.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const text =
+    bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe
+      ? new TextDecoder("utf-16le").decode(buf)
+      : new TextDecoder("utf-8").decode(buf);
+
+  const lines = text.trim().split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) return [];
+
+  const headers = lines[0].split(",").map((h) => h.trim().toLowerCase());
+  const countryIdx = headers.findIndex((h) => h.includes("country"));
+  const dailyIdx = (() => {
+    for (const kw of [["daily", "device", "installs"], ["daily", "user", "installs"], ["install", "events"]]) {
+      const idx = headers.findIndex((h) => kw.every((k) => h.includes(k)));
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  })();
+  const activeIdx = (() => {
+    for (const kw of [["active", "device", "installs"], ["active", "installs"]]) {
+      const idx = headers.findIndex((h) => kw.every((k) => h.includes(k)));
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  })();
+  if (countryIdx < 0 || dailyIdx < 0) return [];
+
+  const map = new Map<string, { downloads: number; activeInstalls: number | null }>();
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i].split(",").map((c) => c.trim());
+    const country = row[countryIdx];
+    if (!country) continue;
+    const dl = Number(row[dailyIdx]);
+    const act = activeIdx >= 0 && row[activeIdx] ? Number(row[activeIdx]) : null;
+    const prev = map.get(country) || { downloads: 0, activeInstalls: null };
+    map.set(country, {
+      downloads: prev.downloads + (Number.isNaN(dl) ? 0 : dl),
+      activeInstalls: act !== null && !Number.isNaN(act) ? act : prev.activeInstalls,
+    });
+  }
+
+  return Array.from(map.entries())
+    .map(([country, v]) => ({ country, downloads: v.downloads, activeInstalls: v.activeInstalls }))
+    .filter((x) => x.downloads > 0)
+    .sort((a, b) => b.downloads - a.downloads)
+    .slice(0, 15);
 }
 
-        const budget = createInstallBudget();
-        const listing = await listInstallObjects(token, env.PLAY_GCS_BUCKET, "stats/installs/installs_" + pkg + "_", budget);
-        const installs = await fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET, pkg, budget, listing);
-        const country = await fetchCountryBreakdownFromGcs(token, env.PLAY_GCS_BUCKET, pkg, budget, listing);
-        const [vitals, reviews, admob] = await Promise.all([
+        const [installs, vitals, reviews, admob, topCountries] = await Promise.all([
+          fetchInstallStatsFromGcs(token, env.PLAY_GCS_BUCKET, pkg),
           fetchVitals(token, pkg),
           fetchReviewsSummary(token, pkg),
           fetchAdMobForPackage(env, pkg),
+          fetchCountryBreakdownFromGcs(token, env.PLAY_GCS_BUCKET, pkg),
         ]);
 
         const payload = {
           configured: true,
           packageName: pkg,
-          ...installs,
+          totalDownloads: installs.totalDownloads,
+          activeInstalls: installs.activeInstalls,
+          dailyInstalls: installs.dailyInstalls,
+          dailyUninstalls: installs.dailyUninstalls,
+          dailyUpgrades: installs.dailyUpgrades,
+          installEvents: installs.installEvents,
+          uninstallEvents: installs.uninstallEvents,
+          updateEvents: installs.updateEvents,
+          trend14d: installs.trend14d,
           crashRate: vitals.crashRate,
           anrRate: vitals.anrRate,
           avgRating: reviews.avgRating,
@@ -1063,8 +1181,7 @@ async function fetchCountryBreakdownFromGcs(
           admobImpressions: admob.admobImpressions,
           admobClicks: admob.admobClicks,
           admobEcpm: admob.admobEcpm,
-          topCountries: country.rows,
-          countryCoverage: country.coverage,
+          topCountries,
           fetchedAt: new Date().toISOString(),
         };
         const bodyStr = JSON.stringify(payload);
