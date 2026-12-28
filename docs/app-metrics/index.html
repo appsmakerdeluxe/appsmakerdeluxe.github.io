@@ -421,7 +421,7 @@
       </div>
     </section>
 
-    <p class="progress-status">Installationszahlen: Summe der täglichen Geräteinstallationen aus verfügbaren Google-CSV-Berichten. Nicht identisch mit eindeutigen Nutzern oder zwingend mit „Installationen insgesamt“ der Play Console. Historische Berichte werden bei normalen Abrufen schrittweise geladen. Unbekannte oder unvollständige Werte erscheinen nicht als 0.</p>
+    <p id="installCoverageNotice" class="progress-status">Installationszahlen: Summe der täglichen Geräteinstallationen aus verfügbaren Google-CSV-Berichten. Nicht identisch mit eindeutigen Nutzern oder zwingend mit „Installationen insgesamt“ der Play Console. Historische Berichte werden bei normalen Abrufen schrittweise geladen. Unbekannte oder unvollständige Werte erscheinen nicht als 0.</p>
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
         <div class="kpi-label">Geräteinstallationen (Berichte)</div>
@@ -644,7 +644,7 @@
         if (s.sortDir === "asc" || s.sortDir === "desc") sortDir = s.sortDir;
         if (Array.isArray(s.visibleCols) && s.visibleCols.length > 0) {
           visibleCols = s.visibleCols;
-          if (!s.installMetricVersion && visibleCols.includes("totalDownloads") && !visibleCols.includes("installCoverage"))
+          if (s.installMetricVersion !== 3 && visibleCols.includes("totalDownloads") && !visibleCols.includes("installCoverage"))
             visibleCols = [...visibleCols, "installCoverage"];
         }
       } catch {}
@@ -660,7 +660,7 @@
             sortBy,
             sortDir,
             visibleCols,
-            installMetricVersion: 2
+            installMetricVersion: 3
           })
         );
       } catch {}
@@ -704,14 +704,16 @@
     const installNumber = n => Number.isSafeInteger(n) && n >= 0;
     const fmtInstall = n => installNumber(n) ? fmt(n) : "Unbekannt";
     const completeMetricSum = (rows, key) => rows.length > 0 &&
-      rows.every(a => a.installMetricVersion === 2 && installNumber(a[key]))
+      rows.every(a => a.installMetricVersion === 3 && installNumber(a[key]))
       ? rows.reduce((s,a) => s+a[key],0) : null;
     const coverageDate = s => /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s || "") ? s : "";
     const coverageLabel = c => {
       if (!c || !installNumber(c.monthsListed) || !installNumber(c.monthsRead) || !c.monthsListed) return "Unbekannt";
       const from = coverageDate(c.from), to = coverageDate(c.to);
       const dates = from && to ? " · " + from + " – " + to : "";
-      return c.monthsRead + "/" + c.monthsListed + " Monate" + dates +
+      const failed = installNumber(c.failedMonths) && c.failedMonths > 0 ? " · " + c.failedMonths + " nicht lesbar" : "";
+      const listing = c.listingComplete === false ? " · Dateiliste noch unvollständig" : "";
+      return c.monthsRead + "/" + c.monthsListed + " bisher gelistete Monate" + dates + failed + listing +
         (c.complete ? " (verfügbare Berichte)" : " (unvollständig)");
     };
 
@@ -726,8 +728,8 @@
       const avgR = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
       const avgC = crashes.length ? crashes.reduce((a, b) => a + b, 0) / crashes.length : null;
 
-      document.getElementById("kpiDownloads").textContent = hasDl ? fmt(downloads) : "Unbekannt (" + appMetrics.filter(a => a.installMetricVersion === 2 && installNumber(a.totalDownloads)).length + "/" + appMetrics.length + ")";
-      document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "Unbekannt (" + appMetrics.filter(a => a.installMetricVersion === 2 && installNumber(a.activeInstalls)).length + "/" + appMetrics.length + ")";
+      document.getElementById("kpiDownloads").textContent = hasDl ? fmt(downloads) : "Unbekannt (" + appMetrics.filter(a => a.installMetricVersion === 3 && installNumber(a.totalDownloads)).length + "/" + appMetrics.length + ")";
+      document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "Unbekannt (" + appMetrics.filter(a => a.installMetricVersion === 3 && installNumber(a.activeInstalls)).length + "/" + appMetrics.length + ")";
       document.getElementById("kpiRating").textContent = avgR !== null ? avgR.toFixed(2) + " ★" : "–";
       document.getElementById("kpiCrash").textContent = avgC !== null ? (avgC * 100).toFixed(2) + " %" : "–";
 
@@ -823,7 +825,7 @@
       const renderDelta = (pkg, field, curr, { isPct = false, isFloat = false, invert = false } = {}) => {
         if (typeof curr !== "number") return "";
         const installFields = ["totalDownloads","reportedInstallEvents","reportedUserInstalls","cumulativeUserInstalls","cumulativeDeviceInstalls","activeInstalls","dailyInstalls","dailyUninstalls","dailyUpgrades","installEvents","uninstallEvents","updateEvents"];
-        if (installFields.includes(field) && prevSnapshot?.[pkg]?.installMetricVersion !== 2) return "";
+        if (installFields.includes(field) && prevSnapshot?.[pkg]?.installMetricVersion !== 3) return "";
         if (["totalDownloads","reportedInstallEvents","reportedUserInstalls"].includes(field) &&
             (!appMetrics.find(a => a.pkg === pkg)?.installCoverage?.from ||
             appMetrics.find(a => a.pkg === pkg)?.installCoverage?.from !== prevSnapshot?.[pkg]?.installCoverage?.from)) return "";
@@ -993,6 +995,10 @@
           return;
         }
         const appsData = await appsRes.json();
+        if (appsData.listingComplete !== true) {
+          const notice = document.getElementById("installCoverageNotice");
+          if (notice) notice.textContent += " Die automatische App-Liste ist noch unvollständig; bekannte Apps bleiben sichtbar.";
+        }
         if (Array.isArray(appsData.packages)) {
           for (const pkg of appsData.packages) {
             if (!APPS.some((a) => a.pkg === pkg)) {
@@ -1040,21 +1046,21 @@
             const data = await res.json();
             appMetrics[i] = {
               ...app,
-              installMetricVersion: data.installMetricVersion === 2 ? 2 : null,
-              totalDownloads: data.installMetricVersion === 2 ? data.reportedDeviceInstalls ?? null : null,
-              reportedInstallEvents: data.installMetricVersion === 2 ? data.reportedInstallEvents ?? null : null,
-              reportedUserInstalls: data.installMetricVersion === 2 ? data.reportedUserInstalls ?? null : null,
-              cumulativeUserInstalls: data.installMetricVersion === 2 ? data.cumulativeUserInstalls ?? null : null,
-              cumulativeDeviceInstalls: data.installMetricVersion === 2 ? data.cumulativeDeviceInstalls ?? null : null,
-              installCoverage: data.installMetricVersion === 2 ? data.installCoverage ?? null : null,
-              activeInstalls: data.installMetricVersion === 2 ? data.activeInstalls ?? null : null,
-              dailyInstalls: data.installMetricVersion === 2 ? data.dailyInstalls ?? null : null,
-              dailyUninstalls: data.installMetricVersion === 2 ? data.dailyUninstalls ?? null : null,
-              dailyUpgrades: data.installMetricVersion === 2 ? data.dailyUpgrades ?? null : null,
-              installEvents: data.installMetricVersion === 2 ? data.installEvents ?? null : null,
-              uninstallEvents: data.installMetricVersion === 2 ? data.uninstallEvents ?? null : null,
-              updateEvents: data.installMetricVersion === 2 ? data.updateEvents ?? null : null,
-              trend14d: data.installMetricVersion === 2 && Array.isArray(data.trend14d) ? data.trend14d : [],
+              installMetricVersion: data.installMetricVersion === 3 ? 3 : null,
+              totalDownloads: data.installMetricVersion === 3 ? data.reportedDeviceInstalls ?? null : null,
+              reportedInstallEvents: data.installMetricVersion === 3 ? data.reportedInstallEvents ?? null : null,
+              reportedUserInstalls: data.installMetricVersion === 3 ? data.reportedUserInstalls ?? null : null,
+              cumulativeUserInstalls: data.installMetricVersion === 3 ? data.cumulativeUserInstalls ?? null : null,
+              cumulativeDeviceInstalls: data.installMetricVersion === 3 ? data.cumulativeDeviceInstalls ?? null : null,
+              installCoverage: data.installMetricVersion === 3 ? data.installCoverage ?? null : null,
+              activeInstalls: data.installMetricVersion === 3 ? data.activeInstalls ?? null : null,
+              dailyInstalls: data.installMetricVersion === 3 ? data.dailyInstalls ?? null : null,
+              dailyUninstalls: data.installMetricVersion === 3 ? data.dailyUninstalls ?? null : null,
+              dailyUpgrades: data.installMetricVersion === 3 ? data.dailyUpgrades ?? null : null,
+              installEvents: data.installMetricVersion === 3 ? data.installEvents ?? null : null,
+              uninstallEvents: data.installMetricVersion === 3 ? data.uninstallEvents ?? null : null,
+              updateEvents: data.installMetricVersion === 3 ? data.updateEvents ?? null : null,
+              trend14d: data.installMetricVersion === 3 && Array.isArray(data.trend14d) ? data.trend14d : [],
               avgRating: data.avgRating ?? null,
               reviewCount: data.reviewCount ?? null,
               crashRate: data.crashRate ?? null,

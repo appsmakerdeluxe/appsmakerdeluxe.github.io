@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseCsv, parseOverview, decodeCsv, listAllGcsObjects, scanInstallHistory, numberOrNull } from "../workers/play-metrics/src/install-metrics.mjs";
+import { parseCsv, parseOverview, decodeCsv, listAllGcsObjects, scanInstallHistory, numberOrNull, scanGcsObjects, parseCountrySummary, createInstallBudget, boundedResponseBytes, INSTALL_LIMITS, InstallBudgetExceeded } from "../workers/play-metrics/src/install-metrics.mjs";
 
 const pkg = "com.appsmakerdeluxe.callblockerplus";
 const object = (month, generation="1") => ({ name: "stats/installs/installs_"+pkg+"_"+month+"_overview.csv", generation });
@@ -113,17 +113,120 @@ test("absent Daily Device Installs must not fall back to user or uninstall event
   assert.equal(result.metrics.uninstallEvents,99);
 });
 
-test("dashboard v2 mirrors, never aggregates partial metrics or legacy snapshot values", ()=>{
+test("dashboard v3 mirrors, never aggregates partial metrics or legacy snapshot values", ()=>{
   const pub=readFileSync(new URL("../public/app-metrics/index.html",import.meta.url),"utf8");
   const docs=readFileSync(new URL("../docs/app-metrics/index.html",import.meta.url),"utf8");
   assert.equal(pub,docs);
   const src=pub.slice(pub.indexOf("const installNumber"),pub.indexOf("function updateKpis()"));
   const helpers=new Function("const fmt=String;"+src+";return {completeMetricSum,fmtInstall,coverageLabel};")();
-  assert.equal(helpers.completeMetricSum([{installMetricVersion:2,n:0},{installMetricVersion:2,n:4}],"n"),4);
-  assert.equal(helpers.completeMetricSum([{installMetricVersion:2,n:0},{installMetricVersion:2,n:null}],"n"),null);
+  assert.equal(helpers.completeMetricSum([{installMetricVersion:3,n:0},{installMetricVersion:3,n:4}],"n"),4);
+  assert.equal(helpers.completeMetricSum([{installMetricVersion:3,n:0},{installMetricVersion:3,n:null}],"n"),null);
   assert.equal(helpers.completeMetricSum([{installMetricVersion:1,n:7}],"n"),null);
   assert.equal(helpers.fmtInstall(null),"Unbekannt");
   assert.equal(helpers.fmtInstall(0),"0");
   assert.match(helpers.coverageLabel({monthsRead:2,monthsListed:4,from:"2026-01-01",to:"2026-02-01",complete:false}),/unvollständig/);
-  assert.match(pub,/data\.installMetricVersion === 2 \? data\.reportedDeviceInstalls/);
+  assert.match(pub,/data\.installMetricVersion === 3 \? data\.reportedDeviceInstalls/);
+});
+
+test("realistic bounded listing resumes at exact page token; no false complete",async()=>{
+  const sizes=[];
+  const now=100000;
+  const pages=Array.from({length:3},(_,i)=>({items:Array.from({length:80},(_,n)=>({name:"stats/installs/installs_com.appsmakerdeluxe.example"+(i*80+n)+"_202612_overview.csv",generation:"1762345678123456",size:"10584"})),nextPageToken:i<2?"page-"+(i+1):""}));
+  const calls=[];
+  const page=async(token,pageSize,budget)=>{
+    calls.push(token);assert.equal(pageSize,80);
+    const i=token?Number(token.at(-1)):0;
+    const raw=JSON.stringify(pages[i]);sizes.push(Buffer.byteLength(raw));
+    assert.ok(Buffer.byteLength(raw)<INSTALL_LIMITS.listingBytes);
+    const bytes=await boundedResponseBytes(new Response(raw),INSTALL_LIMITS.listingBytes,budget);
+    const text=new TextDecoder().decode(bytes);budget.parse(text.length);return JSON.parse(text);
+  };
+  let budget=createInstallBudget();
+  let r=await scanGcsObjects({fetchPage:(t,s)=>page(t,s,budget),budget,now});
+  assert.equal(r.complete,false);assert.equal(r.state.nextPageToken,"page-2");assert.equal(r.objects.length,160);
+  assert.equal(budget.used.pages,2);assert.ok(budget.used.bytes<=INSTALL_LIMITS.bytes);
+  budget=createInstallBudget();
+  r=await scanGcsObjects({state:r.state,fetchPage:(t,s)=>page(t,s,budget),budget,now:now+1000});
+  assert.equal(r.complete,true);assert.equal(r.objects.length,240);assert.deepEqual(calls,["","page-1","page-2"]);
+});
+
+test("oversized listing is reduced and same cursor resumes only after backoff",async()=>{
+  let now=100000;
+  let budget=createInstallBudget();
+  const r=await scanGcsObjects({budget,now,fetchPage:async()=>{throw Error("response exceeds byte cap");}});
+  assert.equal(r.complete,false);assert.equal(r.state.pageSize,40);assert.equal(r.state.nextPageToken,"");
+  budget=createInstallBudget();
+  const blocked=await scanGcsObjects({budget,now:now+1,state:r.state,fetchPage:async()=>{throw Error("must not call");}});
+  assert.equal(blocked.complete,false);assert.equal(budget.used.pages,0);
+  budget=createInstallBudget();
+  const retry=await scanGcsObjects({budget,now:now+900001,state:r.state,fetchPage:async(t,s)=>{assert.equal(t,"");assert.equal(s,40);return {items:[object("202612")]};}});
+  assert.equal(retry.complete,true);
+});
+
+test("exact shared network, byte, parse, cache limits; streaming cap cancels oversized body",async()=>{
+  const budget=createInstallBudget({...INSTALL_LIMITS,requests:3,pages:1,csvs:2,bytes:15,parseChars:10,cacheOps:2,cacheTotalBytes:10});
+  budget.take("page");budget.take("csv");budget.take("csv");
+  assert.throws(()=>budget.take("csv"),InstallBudgetExceeded);
+  const bytes=await boundedResponseBytes(new Response("hello"),10,budget);assert.equal(bytes.byteLength,5);
+  await assert.rejects(boundedResponseBytes(new Response("abcdefghijklmnop"),8,budget),/byte cap/);
+  assert.ok(budget.used.bytes<=15);
+  budget.parse(7);assert.throws(()=>budget.parse(4),InstallBudgetExceeded);
+  budget.cacheOp();budget.cacheOp();assert.throws(()=>budget.cacheOp(),InstallBudgetExceeded);
+  budget.cacheBytes(6);assert.throws(()=>budget.cacheBytes(5),InstallBudgetExceeded);
+});
+
+test("failed old reports do not starve newer months, backoff and generation change",async()=>{
+  const objects=[object("202610"),object("202611"),object("202612")];
+  const calls=[];let now=100000;
+  const fetchReport=async name=>{calls.push(name);if(name.includes("202610"))throw Error("malformed");return csv(row(name.includes("202611")?"2026-11-01":"2026-12-01",0,10,0,0,0,0));};
+  let r=await scanInstallHistory({objects,expectedPackage:pkg,now,fetchReport,readBudget:1});
+  assert.equal(r.metrics.installCoverage.monthsRead,1);
+  r=await scanInstallHistory({objects,expectedPackage:pkg,now:now+1,state:r.state,fetchReport,readBudget:1});
+  assert.equal(r.metrics.installCoverage.failedMonths,1);
+  r=await scanInstallHistory({objects,expectedPackage:pkg,now:now+2,state:r.state,fetchReport,readBudget:1});
+  assert.equal(r.metrics.installCoverage.monthsRead,2);assert.equal(r.metrics.reportedDeviceInstalls,null);
+  assert.equal(calls.length,3);
+  r=await scanInstallHistory({objects,expectedPackage:pkg,now:now+3,state:r.state,fetchReport,readBudget:1});
+  assert.equal(calls.length,3);
+  r=await scanInstallHistory({objects,expectedPackage:pkg,now:now+3600002,state:r.state,fetchReport,readBudget:1});
+  assert.equal(calls.length,4);
+  r=await scanInstallHistory({objects,expectedPackage:pkg,now:now+7200004,state:r.state,fetchReport,readBudget:1});
+  assert.equal(calls.length,4);assert.equal(r.metrics.installCoverage.failedMonths,1);
+  objects[0]={...objects[0],generation:"2"};
+  await scanInstallHistory({objects,expectedPackage:pkg,now:now+7200005,state:r.state,fetchReport,readBudget:1});
+  assert.equal(calls.length,5);
+});
+
+test("partial listing never exposes aggregate or current snapshot, avoids CSV fetch",async()=>{
+  const r=await scanInstallHistory({objects:[object("202612")],expectedPackage:pkg,listingComplete:false,listingReason:"listing_budget",fetchReport:async()=>{throw Error("should not fetch");}});
+  assert.equal(r.metrics.reportedDeviceInstalls,null);assert.equal(r.metrics.activeInstalls,null);
+  assert.equal(r.metrics.installCoverage.listingComplete,false);
+  assert.equal(r.metrics.installCoverage.reason,"listing_budget");
+});
+
+test("country report uses exact device metric, marks unknown whole ranking on bad rows",()=>{
+  const header="Date,Package Name,Country,Daily Device Installs,Daily User Installs,Installs on active devices";
+  const report=(...lines)=>[header,...lines].join("\n");
+  const x=(date,c,dl,users,active)=>[date,pkg,c,dl,users,active].join(",");
+  const good=parseCountrySummary(report(x("2026-12-01","DE",2,99,4),x("2026-12-02","DE",3,99,5),x("2026-12-02","CH",1,99,1)),pkg,"202612");
+  assert.equal(good.coverage.complete,true);assert.equal(good.coverage.scope,"latest_available_month");
+  assert.equal(good.rows[0].downloads,5);assert.equal(good.rows[0].activeInstalls,5);
+  const bad=parseCountrySummary(report(x("2026-12-01","DE",2,99,4),x("2026-12-02","CH","",99,5)),pkg,"202612");
+  assert.equal(bad.coverage.complete,false);assert.deepEqual(bad.rows,[]);
+  const gap=parseCountrySummary(report(x("2026-12-01","DE",2,99,4),x("2026-12-03","CH",1,99,5)),pkg,"202612");
+  assert.equal(gap.coverage.complete,false);assert.deepEqual(gap.rows,[]);
+});
+
+test("worker route architecture uses bounded shared budget, bucket namespace, auth and no requester pays",()=>{
+  const src=readFileSync(new URL("../workers/play-metrics/src/index.ts",import.meta.url),"utf8");
+  assert.match(src,/\?bucket=/);
+  assert.match(src,/listingComplete: listing\.complete/);
+  assert.match(src,/topCountries: country\.rows,\s*countryCoverage: country\.coverage/);
+  assert.match(src,/const limit = Math\.min\(2,/);
+  assert.match(src,/fetchInstallStatsFromGcs\(token, env\.PLAY_GCS_BUCKET, pkg, budget, listing, 1\)/);
+  assert.doesNotMatch(src,/userProject|x-goog-user-project/i);
+  for(const path of ["/summary","/apps","/metrics"]){
+    const part=src.slice(src.indexOf('if (pathname === "'+path+'")'));
+    assert.ok(part.indexOf("isAuthorizedRequest(request, env)")<part.indexOf("getGoogleAccessToken(sa)"));
+  }
 });
