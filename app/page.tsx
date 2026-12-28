@@ -10,18 +10,6 @@ import LanguageSelector from "./components/LanguageSelector";
 import SeasonalDecor from "./components/SeasonalDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 
-// Localized PagiNote 2.0 previews reflect actual captured app UI, not all website languages.
-const PAGINOTE_PREVIEW_IMAGES: Partial<Record<string, string>> = {
-  de: "/apps/paginotetrial.webp", en: "/apps/paginotetrial-en.webp",
-  fr: "/apps/paginotetrial-fr.webp", es: "/apps/paginotetrial-es.webp",
-  it: "/apps/paginotetrial-it.webp", pt: "/apps/paginotetrial-pt.webp",
-};
-function appPreviewImage(meta: {key: string; image: string}, language: string) {
-  return meta.key === "paginotetrial"
-    ? (PAGINOTE_PREVIEW_IMAGES[language] ?? "/apps/paginotetrial-brand.webp")
-    : meta.image;
-}
-
 const RIFTIVO3D_PROMO_LABEL: Record<string,string> = {
   "de": "Offizielle Store-Grafik",
   "en": "Official store illustration",
@@ -133,7 +121,7 @@ function TikTokIcon({ size }: { size: number }) {
   );
 }
 
-const ALL_APPS_META = [
+const APPS_META = [
   {
     key: "colorwupp" as const,
     image: "/apps/colorwupp.webp",
@@ -244,13 +232,6 @@ const ALL_APPS_META = [
     image: "/apps/kavorenza-store.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.Kavorenza",
     tone: "indigo",
-    category: "phone" as const,
-  },
-  {
-    key: "paginotetrial" as const,
-    image: "/apps/paginotetrial.webp",
-    url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.paginotetrial",
-    tone: "paginote",
     category: "phone" as const,
   },
   {
@@ -388,9 +369,6 @@ const ALL_APPS_META = [
   },
 ];
 
-// Temporarily withdraw PagiNote from public promotion; retain its source and legal pages.
-const APPS_META = ALL_APPS_META.filter((app) => app.key !== "paginotetrial");
-
 const initialBackApp = APPS_META.find((a) => a.key === "everago")!;
 const initialMainApp = APPS_META.find((a) => a.key === "daymigo")!;
 const otherHeroApps = APPS_META.filter(
@@ -404,7 +382,7 @@ const otherHeroApps = APPS_META.filter(
 
 export const HERO_APPS = [initialBackApp, initialMainApp, ...otherHeroApps];
 
-const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "paginotetrial", "pdfpouch", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
+const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "pdfpouch", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
 const catalogCopy: Record<string, readonly [string, string]> = {
   de: ["Apps suchen", "Keine passenden Apps gefunden."],
   en: ["Search apps", "No matching apps found."],
@@ -717,7 +695,7 @@ function PortfolioView() {
                 <div className="app-image-wrap">
                   <picture>
                     {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
-                    <img src={appPreviewImage(meta, language)} alt="" loading={index > 1 ? "lazy" : "eager"} />
+                    <img src={meta.image} alt="" loading={index > 1 ? "lazy" : "eager"} />
                   </picture>
                   <span className="app-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   {meta.category === "wearos" && <span className="platform-pill">Wear OS</span>}
@@ -786,7 +764,7 @@ function PortfolioView() {
                 </div>
                 <figure className={`app-detail-visual ${detailsMeta.tone}`}>
                   <div className="app-image-wrap">
-                    <img src={appPreviewImage(detailsMeta, language)} alt={detailsMeta.key === "paginotetrial" ? `${detailsApp.name} · ${detailsApp.tag}` : detailsMeta.key === "riftivo3d" ? `${detailsApp.name} · ${RIFTIVO3D_PROMO_LABEL[language]}` : `${t.work.screenshotAltPrefix} ${detailsApp.name}`} />
+                    <img src={detailsMeta.image} alt={detailsMeta.key === "riftivo3d" ? `${detailsApp.name} · ${RIFTIVO3D_PROMO_LABEL[language]}` : `${t.work.screenshotAltPrefix} ${detailsApp.name}`} />
                   </div>
                   {detailsMeta.key === "riftivo3d" && <figcaption className="app-promo-caption">{RIFTIVO3D_PROMO_LABEL[language]}</figcaption>}
                 </figure>

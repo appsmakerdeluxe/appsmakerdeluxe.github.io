@@ -151,10 +151,6 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.apps.colorwupp.description);
     assert.ok(dict.apps.daymigo.name, `daymigo exists for ${lang.code}`);
     assert.ok(dict.apps.lemivo.name, `lemivo exists for ${lang.code}`);
-    assert.equal(dict.apps.paginotetrial.name, "PagiNote");
-    assert.equal(dict.apps.paginotetrial.highlights.split("|").length, 4);
-    assert.ok(dict.apps.paginotetrial.tag.includes("2.0"));
-    assert.ok(dict.apps.paginotetrial.description.includes("Premium"));
     assert.ok(dict.apps.shiftano.name, `shiftano exists for ${lang.code}`);
     assert.ok(dict.apps.batterynivo.name, `batterynivo exists for ${lang.code}`);
     assert.ok(dict.apps.pdfpouch.name, `pdfpouch exists for ${lang.code}`);
@@ -164,7 +160,6 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.apps.dialvori.name, `dialvori exists for ${lang.code}`);
     assert.ok(dict.apps.dialvexa.name, `dialvexa exists for ${lang.code}`);
     assert.ok(dict.apps.mylovecalculator.name, `mylovecalculator exists for ${lang.code}`);
-    assert.ok(dict.apps.paginotetrial.name, `paginotetrial exists for ${lang.code}`);
     assert.ok(dict.apps.stimmivo.name, `stimmivo exists for ${lang.code}`);
     assert.ok(dict.apps.niwajoridemo.name, `niwajoridemo exists for ${lang.code}`);
     assert.ok(dict.apps.tavolunio.name, `tavolunio exists for ${lang.code}`);
@@ -201,6 +196,7 @@ test("contains all 12 supported languages in translation dictionary", async () =
       assert.equal(dict.apps.brewvori.tag, "Coffee, made approachable");
       assert.equal(dict.apps.beatskieslite.tag, "Rhythm runner action");
     }
+    assert.equal(dict.apps.paginotetrial, undefined);
     assert.ok(dict.nav.videos, `nav.videos exists for ${lang.code}`);
     assert.ok(dict.youtube.titlePrefix, `youtube.titlePrefix exists for ${lang.code}`);
     assert.ok(dict.footer.youtube, `footer.youtube exists for ${lang.code}`);
@@ -224,7 +220,7 @@ test("keeps final assets and accessibility safeguards in place", async () => {
   await access(new URL("../public/studio-badge.webp", import.meta.url));
   await access(new URL("../public/apps/colorwupp.webp", import.meta.url));
   await access(new URL("../public/apps/lemivo.webp", import.meta.url));
-  await access(new URL("../public/apps/paginotetrial.webp", import.meta.url));
+  await assert.rejects(access(new URL("../public/apps/paginotetrial.webp", import.meta.url)));
   await access(new URL("../public/apps/stimmivo.webp", import.meta.url));
   await access(new URL("../public/apps/shiftano.webp", import.meta.url));
   await access(new URL("../public/apps/batterynivo.webp", import.meta.url));

@@ -123,12 +123,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Multiplayer Mini-Games",
         description: "Ein schneller Raum für gemeinsame Mini-Games mit kurzen Runden, klaren Regeln und Freunden.",
       },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Digitales Notenpult · 2.0 wird ausgerollt",
-        description: "PDF-Noten offline lesen und markieren, Repertoire und Setlisten organisieren. 2.0 bringt edles Petrol-Gold-Design und optionales Premium als Einmalkauf, ohne Abo. Verfügbarkeit je Land.",
-        highlights: "Eigene PDF-Noten importieren, offline lesen und markieren|Setlisten und Metronom nutzen|2.0: neues Design, Hell-/Dunkelmodus und bis zu 20 Stücke kostenlos hinzufügen|Optionales Premium: Mengenlimits für Stücke, Lese- und Sprungmarken sowie Bannerwerbung entfernen; zusätzliche Übungs- und Konzertplanung",
-      },
       stimmivo: {
         name: "Stimmivo",
         tag: "Sprachnachrichten zu Text",
@@ -423,12 +417,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "Kavorenza",
         tag: "Multiplayer Party",
         description: "A lively hub for local multiplayer mini-games with snappy rounds, clear rules, and social fun.",
-      },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Digital music stand · 2.0 rolling out",
-        description: "Read and annotate PDF scores offline, organise repertoire and setlists. 2.0 brings elegant petrol and gold design and optional one-time Premium, no subscription. Availability varies by country.",
-        highlights: "Import, read and annotate your own PDF scores offline|Use setlists and a metronome|2.0: new design, light/dark mode and add up to 20 pieces for free|Optional Premium: remove limits on pieces, bookmarks and link points, remove banner ads, plus practice and concert planning",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -725,12 +713,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Mini-jeux Multijoueur",
         description: "Espace convivial de mini-jeux rapides entre amis aux règles simples et parties rythmées.",
       },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Pupitre numérique · Déploiement de la 2.0",
-        description: "Lisez et annotez vos partitions PDF hors ligne, organisez votre répertoire et vos listes. La 2.0 apporte un design pétrole et or, avec un achat unique Premium facultatif, sans abonnement. Disponibilité selon le pays.",
-        highlights: "Importez, lisez et annotez vos propres partitions PDF hors ligne|Utilisez des listes de morceaux et un métronome|2.0 : nouveau design, mode clair/sombre et ajout gratuit de 20 morceaux au maximum|Premium facultatif : suppression des limites de morceaux, signets, points de saut et bannières publicitaires ; planification des répétitions et concerts",
-      },
       stimmivo: {
         name: "Stimmivo",
         tag: "Messages Vocaux en Texte",
@@ -1025,12 +1007,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "Kavorenza",
         tag: "Minijuegos Multijugador",
         description: "Un espacio dinámico para minijuegos rápidos con amigos, reglas claras y diversión inmediata.",
-      },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Atril digital · Lanzamiento gradual de 2.0",
-        description: "Lee y anota partituras PDF sin conexión, organiza repertorios y listas. La 2.0 trae un diseño en verde petróleo y dorado y una compra única Premium opcional, sin suscripción. Disponibilidad según el país.",
-        highlights: "Importa, lee y anota tus propias partituras PDF sin conexión|Usa repertorios y metrónomo|2.0: nuevo diseño, modo claro/oscuro y hasta 20 piezas añadidas gratis|Premium opcional: elimina límites de piezas, marcadores y puntos de salto, y anuncios de banner; planificación de práctica y conciertos",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -1327,12 +1303,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "ألعاب جماعية سريعة",
         description: "مساحة ممتعة للألعاب المصغرة مع الأصدقاء بجولات سريعة وقواعد واضحة.",
       },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "حامل نوتات رقمي · طرح الإصدار 2.0 تدريجيًا",
-        description: "اقرأ نوتات PDF وأضف التعليقات عليها دون اتصال، ونظّم مقطوعاتك وقوائم العزف. يأتي الإصدار 2.0 بتصميم بترولي وذهبي وترقية Premium اختيارية بشراء لمرة واحدة دون اشتراك. يختلف التوفر حسب البلد.",
-        highlights: "استورد نوتات PDF الخاصة بك واقرأها وأضف التعليقات دون اتصال|استخدم قوائم العزف والمترونوم|الإصدار 2.0: تصميم جديد ووضع فاتح/داكن وإضافة حتى 20 مقطوعة مجانًا|Premium اختياري: إزالة حدود المقطوعات والإشارات المرجعية ونقاط الانتقال وإعلانات البانر، مع تخطيط التمرين والحفلات",
-      },
       stimmivo: {
         name: "Stimmivo",
         tag: "تحويل الرسائل الصوتية إلى نص",
@@ -1627,12 +1597,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "Kavorenza",
         tag: "مینی‌گیم‌های چندنفره",
         description: "فضایی سرگرم‌کننده برای بازی‌های گروهی سریع با دوستان و قوانینی ساده.",
-      },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "پایهٔ نت دیجیتال · عرضهٔ تدریجی نسخهٔ 2.0",
-        description: "نت‌های PDF را آفلاین بخوانید، حاشیه‌نویسی کنید و رپرتوار و فهرست اجرا را سازمان‌دهی کنید. نسخهٔ 2.0 طراحی سبز نفتی و طلایی و خرید اختیاری یک‌بارهٔ Premium بدون اشتراک دارد. دسترسی بسته به کشور متفاوت است.",
-        highlights: "نت‌های PDF خود را وارد کنید، آفلاین بخوانید و حاشیه‌نویسی کنید|از فهرست اجرا و مترونوم استفاده کنید|نسخهٔ 2.0: طراحی جدید، حالت روشن/تاریک و افزودن رایگان تا 20 قطعه|Premium اختیاری: حذف محدودیت قطعه‌ها، نشانک‌ها، نقاط پرش و تبلیغات بنری؛ برنامه‌ریزی تمرین و کنسرت",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -1929,12 +1893,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "マルチプレイミニゲーム",
         description: "友達とサクッと遊べる、分かりやすいルールの対戦ミニゲーム集。",
       },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "デジタル譜面台 · 2.0を順次配信中",
-        description: "PDF楽譜をオフラインで閲覧・書き込みし、レパートリーやセットリストを整理。2.0では上品な深緑とゴールドのデザインと、買い切り型の任意のPremium（サブスクリプションなし）を追加。提供状況は国によって異なります。",
-        highlights: "自分のPDF楽譜を取り込み、オフラインで閲覧・書き込み|セットリストとメトロノームを利用|2.0：新デザイン、ライト/ダークモード、最大20曲を無料で追加|任意のPremium：曲数・ブックマーク・ジャンプポイントの制限とバナー広告を解除し、練習・コンサート計画を追加",
-      },
       stimmivo: {
         name: "Stimmivo",
         tag: "音声メッセージをテキスト化",
@@ -2229,12 +2187,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "Kavorenza",
         tag: "多人聚会迷你游戏",
         description: "好友同乐的快节奏迷你游戏空间，规则明了，即开即玩。",
-      },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "数字谱架 · 2.0 正逐步推出",
-        description: "离线阅读并标注 PDF 乐谱，整理曲目和演出列表。2.0 采用优雅的深青绿与金色设计，可选 Premium 一次性购买，无需订阅。具体可用性因国家或地区而异。",
-        highlights: "导入自己的 PDF 乐谱，离线阅读和标注|使用演出列表和节拍器|2.0：全新设计、浅色/深色模式，免费添加多达 20 首曲目|可选 Premium：解除曲目、书签和跳转点数量限制，移除横幅广告，增加练习和演出计划",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -2531,12 +2483,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Minigiochi Multiplayer",
         description: "Uno spazio divertente per minigiochi rapidi tra amici con regole semplici e turni frenetici.",
       },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Leggio digitale · 2.0 in distribuzione",
-        description: "Leggi e annota spartiti PDF offline, organizza repertorio e scalette. La 2.0 introduce un raffinato design verde petrolio e oro e un acquisto Premium facoltativo una tantum, senza abbonamento. Disponibilità in base al Paese.",
-        highlights: "Importa, leggi e annota offline i tuoi spartiti PDF|Usa scalette e metronomo|2.0: nuovo design, modalità chiara/scura e fino a 20 brani aggiunti gratis|Premium facoltativo: elimina i limiti di brani, segnalibri e punti di salto e i banner pubblicitari; pianificazione dello studio e dei concerti",
-      },
       stimmivo: {
         name: "Stimmivo",
         tag: "Messaggi Vocali in Testo",
@@ -2831,12 +2777,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "Kavorenza",
         tag: "Minijogos Multijogador",
         description: "Um espaço dinâmico para minijogos rápidos com amigos, regras simples e partidas empolgantes.",
-      },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Estante digital · 2.0 em lançamento gradual",
-        description: "Leia e anote partituras PDF offline, organize o repertório e listas de músicas. A versão 2.0 traz visual verde-petróleo e dourado e compra única Premium opcional, sem assinatura. Disponibilidade varia por país.",
-        highlights: "Importe, leia e anote suas próprias partituras PDF offline|Use listas de músicas e metrônomo|2.0: novo visual, modo claro/escuro e adição gratuita de até 20 peças|Premium opcional: elimina limites de peças, marcadores e pontos de salto e anúncios em banner; planejamento de prática e concertos",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -3133,12 +3073,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Мини-игры с друзьями",
         description: "Пространство для быстрых мини-игр с друзьями, простыми правилами и азартными раундами.",
       },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Цифровой пюпитр · 2.0 постепенно выпускается",
-        description: "Читайте и размечайте PDF-партитуры офлайн, организуйте репертуар и сет-листы. В версии 2.0 — стильный дизайн в тёмно-бирюзовых и золотых тонах и необязательная разовая покупка Premium без подписки. Доступность зависит от страны.",
-        highlights: "Импортируйте, читайте и размечайте собственные PDF-партитуры офлайн|Используйте сет-листы и метроном|2.0: новый дизайн, светлый/тёмный режим, бесплатно до 20 произведений|Необязательный Premium: снятие ограничений на произведения, закладки и точки перехода и удаление баннерной рекламы; планирование репетиций и концертов",
-      },
       stimmivo: {
         name: "Stimmivo",
         tag: "Голосовые сообщения в текст",
@@ -3433,12 +3367,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "Kavorenza",
         tag: "Çok Oyunculu Mini Oyunlar",
         description: "Arkadaşlarınızla hızlı turlar ve basit kurallarla oynayabileceğiniz eğlenceli mini oyun alanı.",
-      },
-      paginotetrial: {
-        name: "PagiNote",
-        tag: "Dijital nota sehpası · 2.0 kademeli dağıtımda",
-        description: "PDF notalarınızı çevrimdışı okuyun ve işaretleyin, repertuvar ve set listelerinizi düzenleyin. 2.0, petrol yeşili ve altın tasarımı ve abonelik olmadan isteğe bağlı tek seferlik Premium satın alımını getiriyor. Kullanılabilirlik ülkeye göre değişir.",
-        highlights: "Kendi PDF notalarınızı içe aktarın, çevrimdışı okuyun ve işaretleyin|Set listeleri ve metronomu kullanın|2.0: yeni tasarım, açık/koyu mod ve ücretsiz olarak 20 parçaya kadar ekleme|İsteğe bağlı Premium: parça, yer imi ve atlama noktası sınırları ile banner reklamları kaldırma; prova ve konser planlama",
       },
       stimmivo: {
         name: "Stimmivo",

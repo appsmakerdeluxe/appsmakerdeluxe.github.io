@@ -78,7 +78,6 @@ export interface TranslationSchema {
     luxcue: AppItemTranslation;
     chiliwise: AppItemTranslation;
     kavorenza: AppItemTranslation;
-    paginotetrial: AppItemTranslation;
     stimmivo: AppItemTranslation;
     shiftano: AppItemTranslation;
     batterynivo: AppItemTranslation;
