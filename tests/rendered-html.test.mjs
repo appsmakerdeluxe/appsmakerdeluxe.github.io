@@ -83,7 +83,9 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /Lemivo/);
   assert.match(html, /PagiNote/);
   assert.doesNotMatch(html, /PagiNote Trial/);
-  assert.match(html, /2\.0 in Vorbereitung/);
+  assert.match(html, /2\.0 wird ausgerollt/);
+  assert.match(html, /Verf\u00fcgbarkeit je Land/);
+  assert.doesNotMatch(html, /2\.0 in Vorbereitung/);
   assert.match(html, /Offizielle Store-Grafik/);
   assert.ok(appList.itemListElement.some((item) => item.name === "PagiNote" && item.url === "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.paginotetrial"));
   assert.match(html, /Stimmivo/);
