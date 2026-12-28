@@ -81,7 +81,6 @@ export interface TranslationSchema {
     stimmivo: AppItemTranslation;
     shiftano: AppItemTranslation;
     batterynivo: AppItemTranslation;
-    pdfpouch: AppItemTranslation;
     solitowers: AppItemTranslation;
     wallivex: AppItemTranslation;
     reframiq: AppItemTranslation;

@@ -50,7 +50,6 @@ test("renders the finished German portfolio with real app links", async () => {
     "de.appsmakerdeluxe.stimmivo",
     "de.appsmakerdeluxe.shiftano",
     "de.appsmakerdeluxe.batterynivo",
-    "com.appsmakerdeluxe.pdfpouch",
     "com.appsmakerdeluxe.solitowers",
     "com.appsmakerdeluxe.wallivex",
     "com.appsmakerdeluxe.reframiq",
@@ -86,7 +85,7 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /Stimmivo/);
   assert.match(html, /Shiftano/);
   assert.match(html, /BatteryNivo/);
-  assert.match(html, /PDFPouch/);
+  assert.doesNotMatch(html, /data-app="pdfpouch"|com\.appsmakerdeluxe\.pdfpouch|<h3>PDFPouch<\/h3>/i);
   assert.match(html, /SoliTowers/);
   assert.match(html, /Wallivex/);
   assert.match(html, /Reframiq/);
@@ -153,7 +152,7 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.apps.lemivo.name, `lemivo exists for ${lang.code}`);
     assert.ok(dict.apps.shiftano.name, `shiftano exists for ${lang.code}`);
     assert.ok(dict.apps.batterynivo.name, `batterynivo exists for ${lang.code}`);
-    assert.ok(dict.apps.pdfpouch.name, `pdfpouch exists for ${lang.code}`);
+    assert.equal(dict.apps.pdfpouch, undefined);
     assert.ok(dict.apps.solitowers.name, `solitowers exists for ${lang.code}`);
     assert.ok(dict.apps.wallivex.name, `wallivex exists for ${lang.code}`);
     assert.ok(dict.apps.reframiq.name, `reframiq exists for ${lang.code}`);
@@ -224,7 +223,7 @@ test("keeps final assets and accessibility safeguards in place", async () => {
   await access(new URL("../public/apps/stimmivo.webp", import.meta.url));
   await access(new URL("../public/apps/shiftano.webp", import.meta.url));
   await access(new URL("../public/apps/batterynivo.webp", import.meta.url));
-  await access(new URL("../public/apps/pdfpouch.webp", import.meta.url));
+  await assert.rejects(access(new URL("../public/apps/pdfpouch.webp", import.meta.url)));
   await access(new URL("../public/apps/solitowers.webp", import.meta.url));
   await access(new URL("../public/apps/wallivex.webp", import.meta.url));
   await access(new URL("../public/apps/reframiq.webp", import.meta.url));
@@ -308,12 +307,12 @@ test("links every catalog card to the app dialog and keeps its store CTA", async
   }
   for (const { code } of SUPPORTED_LANGUAGES) assert.equal(detailCopy[code].length, 3);
   const html = await (await render()).text();
-  assert.equal((html.match(/data-app="/g) ?? []).length, 35);
-  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 35);
+  assert.equal((html.match(/data-app="/g) ?? []).length, 34);
+  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 34);
   assert.equal((html.match(/data-app="chiliwise"/g) ?? []).length, 1);
   assert.equal((html.match(/data-app="colorwupp"/g) ?? []).length, 1);
   assert.match(html, /\/apps\/colorwupp\.webp/);
   assert.doesNotMatch(html, /class="mobile-spotlight"|has-mobile-spotlight/);
   assert.match(html, /<dialog[^>]+aria-labelledby="app-detail-title"/);
-  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 35);
+  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 34);
 });

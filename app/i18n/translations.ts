@@ -138,11 +138,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Akku Monitor & 3D Anzeige",
         description: "Moderner Akku-Monitor mit 3D-Ladevisualisierung, Ladeziel-Warnungen, geräteabhängigen Strom- und Leistungswerten sowie Live-Widgets. Keine Steuerung des Ladevorgangs.",
       },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "PDF-Werkzeuge ohne Cloud",
-        description: "PDFs lokal öffnen, lesen, scannen, zusammenführen, Seiten sortieren, sichtbare Unterschriftsbilder hinzufügen und komprimieren. Keine kryptografischen oder qualifizierten elektronischen Signaturen. Die kostenlose Android-Version enthält Werbung; ein Konto ist nicht erforderlich.",
-      },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Tropisches TriPeaks Solitaire",
@@ -432,11 +427,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "BatteryNivo",
         tag: "Battery Monitor & 3D Gauge",
         description: "Modern battery monitor with 3D charging visuals, charge target reminders, device-dependent current and power readings, and live widgets. Does not control charging.",
-      },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Local-First PDF Tools",
-        description: "Open, read, scan, merge and organize PDFs locally, add visible signature images, and compress files. Does not provide cryptographic or qualified electronic signatures. The free Android version contains ads; no account is required.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -728,11 +718,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Moniteur de Batterie 3D",
         description: "Moniteur de batterie moderne avec visualisation 3D, alertes de niveau de charge, valeurs de courant et de puissance dépendantes de l’appareil et widgets dynamiques. Ne commande pas la charge.",
       },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Outils PDF Locaux",
-        description: "Ouvrez, lisez, numérisez, fusionnez et organisez vos PDF localement, ajoutez des images de signature visibles et compressez les fichiers. Pas de signatures électroniques cryptographiques ou qualifiées. La version Android gratuite contient des publicités ; aucun compte requis.",
-      },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Solitaire TriPeaks Tropical",
@@ -1022,11 +1007,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "BatteryNivo",
         tag: "Monitor de Batería 3D",
         description: "Monitor de batería moderno con visualización 3D, avisos de objetivo de carga, valores de corriente y potencia dependientes del dispositivo y widgets. No controla la carga.",
-      },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Herramientas PDF Locales",
-        description: "Abre, lee, escanea, combina y organiza PDF localmente, añade imágenes visibles de firmas y comprime archivos. No proporciona firmas electrónicas criptográficas ni cualificadas. La versión gratuita de Android contiene anuncios; no requiere cuenta.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -1318,11 +1298,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "مراقب البطارية ثلاثي الأبعاد",
         description: "مراقب بطارية حديث مع عرض ثلاثي الأبعاد للشحن وتنبيهات لمستوى الشحن المستهدف وقيم التيار والطاقة التي تعتمد على الجهاز وأدوات للشاشة الرئيسية. لا يتحكم في الشحن.",
       },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "أدوات PDF محلية",
-        description: "افتح ملفات PDF واقرأها وامسحها ضوئيًا وادمجها ورتب صفحاتها محليًا، وأضف صورًا مرئية للتوقيعات واضغط الملفات. لا يوفر توقيعات إلكترونية تشفيرية أو مؤهلة. تتضمن نسخة أندرويد المجانية إعلانات؛ ولا يلزم حساب.",
-      },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "سوليتير تريبيكس الاستوائية",
@@ -1612,11 +1587,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "BatteryNivo",
         tag: "پایشگر باتری سه‌بعدی",
         description: "پایشگر مدرن باتری با نمایش سه‌بعدی شارژ، هشدار سطح شارژ هدف، مقادیر جریان و توان وابسته به دستگاه و ویجت‌های صفحه اصلی. شارژ را کنترل نمی‌کند.",
-      },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "ابزار همه‌کاره PDF محلی",
-        description: "فایل‌های PDF را روی دستگاه باز کنید، بخوانید، اسکن و ادغام کنید، صفحات را مرتب کنید، تصاویر قابل مشاهده امضا اضافه کنید و فایل‌ها را فشرده کنید. امضای الکترونیکی رمزنگاری‌شده یا واجد شرایط ارائه نمی‌کند. نسخه رایگان اندروید دارای تبلیغات است؛ حساب لازم نیست.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -1908,11 +1878,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "3Dバッテリーモニター",
         description: "3D充電表示、充電目標の通知、端末によって異なる電流・電力の表示値、ホーム画面ウィジェットを備えたバッテリーモニター。充電の制御は行いません。",
       },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "端末内PDFツール",
-        description: "端末内でPDFを開く・閲覧・スキャン・結合・ページ整理し、目に見える署名画像の追加や圧縮ができます。暗号化方式の電子署名や適格電子署名は提供しません。無料Android版には広告があり、アカウント不要です。",
-      },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "南国トライピークスソリティア",
@@ -2202,11 +2167,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "BatteryNivo",
         tag: "3D 电池工况监测",
         description: "现代电池监测工具，支持 3D 充电显示、充电目标提醒、取决于设备的电流和功率读数以及桌面小组件。不控制充电过程。",
-      },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "本地轻量级 PDF 全能工具",
-        description: "在设备上打开、阅读、扫描、合并及整理 PDF 页面，添加可见签名图像并压缩文件。不提供密码学电子签名或合格电子签名。免费 Android 版含广告，无需注册账户。",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -2498,11 +2458,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "Monitor Batteria 3D",
         description: "Monitor moderno della batteria con visualizzazione 3D, avvisi per l’obiettivo di ricarica, valori di corrente e potenza dipendenti dal dispositivo e widget live. Non controlla la ricarica.",
       },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Strumenti PDF Locali",
-        description: "Apri, leggi, scansiona, unisci e riordina PDF in locale, aggiungi immagini visibili di firme e comprimi i file. Non offre firme elettroniche crittografiche o qualificate. La versione Android gratuita contiene pubblicità; non serve un account.",
-      },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Solitario TriPeaks Tropicale",
@@ -2792,11 +2747,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "BatteryNivo",
         tag: "Monitor de Bateria 3D",
         description: "Monitor moderno de bateria com visualização 3D, alertas de nível de carga, valores de corrente e potência dependentes do dispositivo e widgets. Não controla o carregamento.",
-      },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Ferramentas PDF Locais",
-        description: "Abra, leia, digitalize, combine e organize PDFs localmente, adicione imagens visíveis de assinaturas e comprima ficheiros. Não fornece assinaturas eletrónicas criptográficas ou qualificadas. A versão Android gratuita contém anúncios; não é necessária uma conta.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
@@ -3088,11 +3038,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: "3D Монитор батареи",
         description: "Современный монитор батареи с 3D-визуализацией зарядки, уведомлениями о целевом уровне заряда, зависящими от устройства показаниями тока и мощности и виджетами. Не управляет зарядкой.",
       },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Локальные PDF-инструменты",
-        description: "Открывайте, читайте, сканируйте, объединяйте и упорядочивайте PDF на устройстве, добавляйте видимые изображения подписей и сжимайте файлы. Не предоставляет криптографические или квалифицированные электронные подписи. Бесплатная версия Android содержит рекламу; аккаунт не требуется.",
-      },
       solitowers: {
         name: "SoliTowers: Tropics",
         tag: "Тропический пасьянс Трипикс",
@@ -3382,11 +3327,6 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: "BatteryNivo",
         tag: "3D Pil & Şarj Monitörü",
         description: "3D şarj görselleştirmesi, şarj hedefi uyarıları, cihaza bağlı akım ve güç değerleri ve widget'lar içeren modern pil monitörü. Şarjı kontrol etmez.",
-      },
-      pdfpouch: {
-        name: "PDFPouch",
-        tag: "Yerel PDF Araçları",
-        description: "PDF'leri cihazınızda açın, okuyun, tarayın, birleştirin, sayfaları düzenleyin, görünür imza görselleri ekleyin ve dosyaları sıkıştırın. Kriptografik veya nitelikli elektronik imza sağlamaz. Ücretsiz Android sürümünde reklam bulunur; hesap gerekmez.",
       },
       solitowers: {
         name: "SoliTowers: Tropics",
