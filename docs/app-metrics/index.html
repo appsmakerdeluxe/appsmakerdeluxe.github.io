@@ -421,9 +421,10 @@
       </div>
     </section>
 
+    <p class="progress-status">Installationszahlen: Summe der täglichen Geräteinstallationen aus verfügbaren Google-CSV-Berichten. Nicht identisch mit eindeutigen Nutzern oder zwingend mit „Installationen insgesamt“ der Play Console. Historische Berichte werden bei normalen Abrufen schrittweise geladen. Unbekannte oder unvollständige Werte erscheinen nicht als 0.</p>
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
-        <div class="kpi-label">Gesamt-Downloads</div>
+        <div class="kpi-label">Geräteinstallationen (Berichte)</div>
         <div id="kpiDownloads" class="kpi-value">–</div>
         <div id="kpiDownloadsDelta" class="metric-delta"></div>
       </div>
@@ -581,14 +582,19 @@
       { id: "rank", label: "#", defaultOn: true, sortable: false },
       { id: "name", label: "App", defaultOn: true, sortable: true },
       { id: "cat", label: "Plattform", defaultOn: true, sortable: true },
-      { id: "totalDownloads", label: "Downloads (Gesamt)", defaultOn: true, sortable: true },
-      { id: "trend14d", label: "14T-Trend", defaultOn: true, sortable: false },
-      { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
-      { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
+      { id: "totalDownloads", label: "Geräteinstall. (Berichte)", defaultOn: true, sortable: true },
+      { id: "installCoverage", label: "Berichtsabdeckung", defaultOn: true, sortable: false },
+      { id: "reportedInstallEvents", label: "Installationsereignisse (Berichte)", defaultOn: false, sortable: true },
+      { id: "reportedUserInstalls", label: "Nutzerinstallationen (Berichte)", defaultOn: false, sortable: true },
+      { id: "cumulativeUserInstalls", label: "Nutzer kumuliert (Google-Altmetrik)", defaultOn: false, sortable: true },
+      { id: "cumulativeDeviceInstalls", label: "Geräte kumuliert (Google-Bericht)", defaultOn: false, sortable: true },
+      { id: "trend14d", label: "Geräte-Trend (bis 14 Tage)", defaultOn: true, sortable: false },
+      { id: "activeInstalls", label: "Aktive Geräte", defaultOn: true, sortable: true },
+      { id: "dailyInstalls", label: "Tägl. Geräteinstallationen", defaultOn: false, sortable: true },
       { id: "dailyUpgrades", label: "Tägl. Updates", defaultOn: false, sortable: true },
-      { id: "installEvents", label: "Install-Events", defaultOn: false, sortable: true },
-      { id: "uninstallEvents", label: "Deinstall-Events", defaultOn: false, sortable: true },
-      { id: "updateEvents", label: "Update-Events", defaultOn: false, sortable: true },
+      { id: "installEvents", label: "Installationsereignisse (Tag)", defaultOn: false, sortable: true },
+      { id: "uninstallEvents", label: "Deinstallationsereignisse (Tag)", defaultOn: false, sortable: true },
+      { id: "updateEvents", label: "Aktualisierungsereignisse (Tag)", defaultOn: false, sortable: true },
       { id: "avgRating", label: "Ø Bewertung", defaultOn: true, sortable: true },
       { id: "reviewCount", label: "Reviews", defaultOn: false, sortable: true },
       { id: "crashRate", label: "Crash-Rate", defaultOn: true, sortable: true },
@@ -636,7 +642,11 @@
         }
         if (typeof s.sortBy === "string") sortBy = s.sortBy;
         if (s.sortDir === "asc" || s.sortDir === "desc") sortDir = s.sortDir;
-        if (Array.isArray(s.visibleCols) && s.visibleCols.length > 0) visibleCols = s.visibleCols;
+        if (Array.isArray(s.visibleCols) && s.visibleCols.length > 0) {
+          visibleCols = s.visibleCols;
+          if (!s.installMetricVersion && visibleCols.includes("totalDownloads") && !visibleCols.includes("installCoverage"))
+            visibleCols = [...visibleCols, "installCoverage"];
+        }
       } catch {}
     }
 
@@ -649,7 +659,8 @@
             filter: currentFilter,
             sortBy,
             sortDir,
-            visibleCols
+            visibleCols,
+            installMetricVersion: 2
           })
         );
       } catch {}
@@ -690,26 +701,43 @@
       el.textContent = `${diff > 0 ? "↑" : "↓"} ${diff > 0 ? "+" : ""}${fmtVal(diff)} (${fmtVal(prev)})`;
     }
 
+    const installNumber = n => Number.isSafeInteger(n) && n >= 0;
+    const fmtInstall = n => installNumber(n) ? fmt(n) : "Unbekannt";
+    const completeMetricSum = (rows, key) => rows.length > 0 &&
+      rows.every(a => a.installMetricVersion === 2 && installNumber(a[key]))
+      ? rows.reduce((s,a) => s+a[key],0) : null;
+    const coverageDate = s => /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s || "") ? s : "";
+    const coverageLabel = c => {
+      if (!c || !installNumber(c.monthsListed) || !installNumber(c.monthsRead) || !c.monthsListed) return "Unbekannt";
+      const from = coverageDate(c.from), to = coverageDate(c.to);
+      const dates = from && to ? " · " + from + " – " + to : "";
+      return c.monthsRead + "/" + c.monthsListed + " Monate" + dates +
+        (c.complete ? " (verfügbare Berichte)" : " (unvollständig)");
+    };
+
     function updateKpis() {
-      const downloads = appMetrics.reduce((s, a) => s + (a.totalDownloads || 0), 0);
-      const active = appMetrics.reduce((s, a) => s + (a.activeInstalls || 0), 0);
+      const downloads = completeMetricSum(appMetrics, "totalDownloads");
+      const active = completeMetricSum(appMetrics, "activeInstalls");
       const ratings = appMetrics.map((a) => a.avgRating).filter((r) => typeof r === "number");
       const crashes = appMetrics.map((a) => a.crashRate).filter((c) => typeof c === "number");
 
-      const hasDl = appMetrics.some((a) => typeof a.totalDownloads === "number");
-      const hasAct = appMetrics.some((a) => typeof a.activeInstalls === "number");
+      const hasDl = downloads !== null;
+      const hasAct = active !== null;
       const avgR = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
       const avgC = crashes.length ? crashes.reduce((a, b) => a + b, 0) / crashes.length : null;
 
-      document.getElementById("kpiDownloads").textContent = hasDl ? fmt(downloads) : "–";
-      document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "–";
+      document.getElementById("kpiDownloads").textContent = hasDl ? fmt(downloads) : "Unbekannt (" + appMetrics.filter(a => a.installMetricVersion === 2 && installNumber(a.totalDownloads)).length + "/" + appMetrics.length + ")";
+      document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "Unbekannt (" + appMetrics.filter(a => a.installMetricVersion === 2 && installNumber(a.activeInstalls)).length + "/" + appMetrics.length + ")";
       document.getElementById("kpiRating").textContent = avgR !== null ? avgR.toFixed(2) + " ★" : "–";
       document.getElementById("kpiCrash").textContent = avgC !== null ? (avgC * 100).toFixed(2) + " %" : "–";
 
       const prevVals = Object.values(prevSnapshot || {});
       if (prevVals.length > 0) {
-        const prevDl = prevVals.reduce((s, v) => s + (typeof v.totalDownloads === "number" ? v.totalDownloads : 0), 0);
-        const prevAct = prevVals.reduce((s, v) => s + (typeof v.activeInstalls === "number" ? v.activeInstalls : 0), 0);
+        const sameApps = appMetrics.length === prevVals.length && appMetrics.every(a => prevSnapshot?.[a.pkg]);
+        const sameStart = sameApps && appMetrics.every(a => a.installCoverage?.from &&
+          a.installCoverage.from === prevSnapshot?.[a.pkg]?.installCoverage?.from);
+        const prevDl = sameStart ? completeMetricSum(prevVals, "totalDownloads") : null;
+        const prevAct = sameApps ? completeMetricSum(prevVals, "activeInstalls") : null;
         const prevRList = prevVals.map((v) => v.avgRating).filter((r) => typeof r === "number");
         const prevCList = prevVals.map((v) => v.crashRate).filter((c) => typeof c === "number");
         const prevR = prevRList.length ? prevRList.reduce((a, b) => a + b, 0) / prevRList.length : null;
@@ -794,6 +822,11 @@
 
       const renderDelta = (pkg, field, curr, { isPct = false, isFloat = false, invert = false } = {}) => {
         if (typeof curr !== "number") return "";
+        const installFields = ["totalDownloads","reportedInstallEvents","reportedUserInstalls","cumulativeUserInstalls","cumulativeDeviceInstalls","activeInstalls","dailyInstalls","dailyUninstalls","dailyUpgrades","installEvents","uninstallEvents","updateEvents"];
+        if (installFields.includes(field) && prevSnapshot?.[pkg]?.installMetricVersion !== 2) return "";
+        if (["totalDownloads","reportedInstallEvents","reportedUserInstalls"].includes(field) &&
+            (!appMetrics.find(a => a.pkg === pkg)?.installCoverage?.from ||
+            appMetrics.find(a => a.pkg === pkg)?.installCoverage?.from !== prevSnapshot?.[pkg]?.installCoverage?.from)) return "";
         const prev = prevSnapshot?.[pkg]?.[field];
         if (typeof prev !== "number") return "";
         const diff = curr - prev;
@@ -810,7 +843,7 @@
       };
 
       const renderSparkline = (arr) => {
-        if (!Array.isArray(arr) || arr.length < 2) return "–";
+        if (!Array.isArray(arr) || arr.length < 2 || arr.some(v => !installNumber(v))) return "–";
         const max = Math.max(...arr, 1);
         const min = Math.min(...arr, 0);
         const span = max - min || 1;
@@ -831,14 +864,17 @@
           if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
           if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
-          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(a.pkg, fmt(a.totalDownloads))}${renderDelta(a.pkg, "totalDownloads", a.totalDownloads)}</td>`;
+          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(a.pkg, fmtInstall(a.totalDownloads))}${renderDelta(a.pkg, "totalDownloads", a.totalDownloads)}</td>`;
+          if (c.id === "installCoverage") return '<td>' + coverageLabel(a.installCoverage) + '</td>';
+          if (["reportedInstallEvents","reportedUserInstalls","cumulativeUserInstalls","cumulativeDeviceInstalls"].includes(c.id))
+            return '<td>' + consoleLink(a.pkg, fmtInstall(a[c.id])) + renderDelta(a.pkg, c.id, a[c.id]) + '</td>';
           if (c.id === "trend14d") return `<td>${renderSparkline(a.trend14d)}</td>`;
-          if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmt(a.activeInstalls))}${renderDelta(a.pkg, "activeInstalls", a.activeInstalls)}</td>`;
-          if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyInstalls))}${renderDelta(a.pkg, "dailyInstalls", a.dailyInstalls)}</td>`;
-          if (c.id === "dailyUpgrades") return `<td>${consoleLink(a.pkg, fmt(a.dailyUpgrades))}${renderDelta(a.pkg, "dailyUpgrades", a.dailyUpgrades)}</td>`;
-          if (c.id === "installEvents") return `<td>${consoleLink(a.pkg, fmt(a.installEvents))}${renderDelta(a.pkg, "installEvents", a.installEvents)}</td>`;
-          if (c.id === "uninstallEvents") return `<td>${consoleLink(a.pkg, fmt(a.uninstallEvents))}${renderDelta(a.pkg, "uninstallEvents", a.uninstallEvents, { invert: true })}</td>`;
-          if (c.id === "updateEvents") return `<td>${consoleLink(a.pkg, fmt(a.updateEvents))}${renderDelta(a.pkg, "updateEvents", a.updateEvents)}</td>`;
+          if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmtInstall(a.activeInstalls))}${renderDelta(a.pkg, "activeInstalls", a.activeInstalls)}</td>`;
+          if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmtInstall(a.dailyInstalls))}${renderDelta(a.pkg, "dailyInstalls", a.dailyInstalls)}</td>`;
+          if (c.id === "dailyUpgrades") return `<td>${consoleLink(a.pkg, fmtInstall(a.dailyUpgrades))}${renderDelta(a.pkg, "dailyUpgrades", a.dailyUpgrades)}</td>`;
+          if (c.id === "installEvents") return `<td>${consoleLink(a.pkg, fmtInstall(a.installEvents))}${renderDelta(a.pkg, "installEvents", a.installEvents)}</td>`;
+          if (c.id === "uninstallEvents") return `<td>${consoleLink(a.pkg, fmtInstall(a.uninstallEvents))}${renderDelta(a.pkg, "uninstallEvents", a.uninstallEvents, { invert: true })}</td>`;
+          if (c.id === "updateEvents") return `<td>${consoleLink(a.pkg, fmtInstall(a.updateEvents))}${renderDelta(a.pkg, "updateEvents", a.updateEvents)}</td>`;
           if (c.id === "avgRating") {
             const cls = typeof a.avgRating === "number" ? (a.avgRating >= 4.5 ? "rating-good" : a.avgRating < 4.0 ? "rating-warn" : "rating-pill") : "rating-pill";
             return `<td class="${cls}">${consoleLink(a.pkg, typeof a.avgRating === "number" ? a.avgRating.toFixed(1) + " ★" : "–")}${renderDelta(a.pkg, "avgRating", a.avgRating, { isFloat: true })}</td>`;
@@ -1004,15 +1040,21 @@
             const data = await res.json();
             appMetrics[i] = {
               ...app,
-              totalDownloads: data.totalDownloads ?? null,
-              activeInstalls: data.activeInstalls ?? null,
-              dailyInstalls: data.dailyInstalls ?? null,
-              dailyUninstalls: data.dailyUninstalls ?? null,
-              dailyUpgrades: data.dailyUpgrades ?? null,
-              installEvents: data.installEvents ?? null,
-              uninstallEvents: data.uninstallEvents ?? null,
-              updateEvents: data.updateEvents ?? null,
-              trend14d: Array.isArray(data.trend14d) ? data.trend14d : [],
+              installMetricVersion: data.installMetricVersion === 2 ? 2 : null,
+              totalDownloads: data.installMetricVersion === 2 ? data.reportedDeviceInstalls ?? null : null,
+              reportedInstallEvents: data.installMetricVersion === 2 ? data.reportedInstallEvents ?? null : null,
+              reportedUserInstalls: data.installMetricVersion === 2 ? data.reportedUserInstalls ?? null : null,
+              cumulativeUserInstalls: data.installMetricVersion === 2 ? data.cumulativeUserInstalls ?? null : null,
+              cumulativeDeviceInstalls: data.installMetricVersion === 2 ? data.cumulativeDeviceInstalls ?? null : null,
+              installCoverage: data.installMetricVersion === 2 ? data.installCoverage ?? null : null,
+              activeInstalls: data.installMetricVersion === 2 ? data.activeInstalls ?? null : null,
+              dailyInstalls: data.installMetricVersion === 2 ? data.dailyInstalls ?? null : null,
+              dailyUninstalls: data.installMetricVersion === 2 ? data.dailyUninstalls ?? null : null,
+              dailyUpgrades: data.installMetricVersion === 2 ? data.dailyUpgrades ?? null : null,
+              installEvents: data.installMetricVersion === 2 ? data.installEvents ?? null : null,
+              uninstallEvents: data.installMetricVersion === 2 ? data.uninstallEvents ?? null : null,
+              updateEvents: data.installMetricVersion === 2 ? data.updateEvents ?? null : null,
+              trend14d: data.installMetricVersion === 2 && Array.isArray(data.trend14d) ? data.trend14d : [],
               avgRating: data.avgRating ?? null,
               reviewCount: data.reviewCount ?? null,
               crashRate: data.crashRate ?? null,
@@ -1035,7 +1077,13 @@
         const snap = {};
         for (const m of appMetrics) {
           snap[m.pkg] = {
+            installMetricVersion: m.installMetricVersion,
             totalDownloads: m.totalDownloads,
+            reportedInstallEvents: m.reportedInstallEvents,
+            reportedUserInstalls: m.reportedUserInstalls,
+            cumulativeUserInstalls: m.cumulativeUserInstalls,
+            cumulativeDeviceInstalls: m.cumulativeDeviceInstalls,
+            installCoverage: m.installCoverage,
             activeInstalls: m.activeInstalls,
             dailyInstalls: m.dailyInstalls,
             dailyUninstalls: m.dailyUninstalls,
