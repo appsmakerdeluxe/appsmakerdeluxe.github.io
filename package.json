@@ -9,6 +9,7 @@
     "dev": "vinext dev",
     "build": "vinext build",
     "build:pages": "npm run build && node scripts/export-github-pages.mjs",
+    "sync:com": "gh workflow run publish.yml --repo appsmakerdeluxe/studio-web",
     "start": "vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
