@@ -364,7 +364,7 @@ const APPS_META = [
     key: "sirnotethistle" as const,
     image: "/apps/sirnotethistle-feature.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.sirnotethistle",
-    tone: "indigo wide",
+    tone: "green wide",
     category: "phone" as const,
   },
 ];
@@ -382,7 +382,7 @@ const otherHeroApps = APPS_META.filter(
 
 export const HERO_APPS = [initialBackApp, initialMainApp, ...otherHeroApps];
 
-const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
+const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "sirnotethistle", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
 const catalogCopy: Record<string, readonly [string, string]> = {
   de: ["Apps suchen", "Keine passenden Apps gefunden."],
   en: ["Search apps", "No matching apps found."],
