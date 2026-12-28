@@ -148,7 +148,8 @@
     .kpi-purple::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
     .kpi-amber::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
     .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .coverage-note { display:block; font-size:0.72rem; color:var(--muted); line-height:1.35; margin-top:4px; white-space:normal; }
+    .coverage-note { display:none; font-size:0.72rem; color:var(--muted); line-height:1.35; margin-top:4px; white-space:normal; }
+    #metricsSection.show-advanced-info .coverage-note { display:block; }
     .kpi-value { font-size: 1.75rem; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; }
 
     /* Controls & Column Editor */
@@ -424,7 +425,7 @@
 
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
-        <div class="kpi-label">Downloads (alle verfügbaren Berichte)</div>
+        <div id="kpiDownloadsLabel" class="kpi-label">Geräteinstallationen</div>
         <div id="kpiDownloads" class="kpi-value">–</div>
         <div id="kpiDownloadsCoverage" class="coverage-note">Berichtsabdeckung wird geprüft.</div>
         <div id="kpiDownloadsDelta" class="metric-delta"></div>
@@ -447,6 +448,7 @@
     </section>
 
     <section class="controls">
+      <button id="advancedInfoBtn" type="button" aria-pressed="false" aria-controls="kpiDownloadsCoverage tableBody">Erweiterte Infos</button>
       <input id="searchInput" class="search-input" type="search" placeholder="App oder Paketname suchen…" />
       <div class="filter-group">
         <button class="chip active" data-filter="all" type="button">Alle</button>
@@ -583,7 +585,7 @@
       { id: "rank", label: "#", defaultOn: true, sortable: false },
       { id: "name", label: "App", defaultOn: true, sortable: true },
       { id: "cat", label: "Plattform", defaultOn: true, sortable: true },
-      { id: "totalDownloads", label: "Downloads (alle Berichte)", defaultOn: true, sortable: true },
+      { id: "totalDownloads", label: "Downloads", defaultOn: true, sortable: true },
       { id: "trend14d", label: "14T-Trend", defaultOn: true, sortable: false },
       { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
       { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
@@ -727,6 +729,7 @@
       const avgR = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
       const avgC = crashes.length ? crashes.reduce((a, b) => a + b, 0) / crashes.length : null;
 
+      document.getElementById("kpiDownloadsLabel").textContent=dlKpi.completeCount<appMetrics.length ? "Geräteinstallationen (Teilsumme)" : "Geräteinstallationen";
       document.getElementById("kpiDownloads").textContent=dlKpi.value;
       document.getElementById("kpiDownloadsCoverage").textContent=dlKpi.note;
       document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "–";
@@ -1104,6 +1107,13 @@
       }, 400);
     }
 
+    function setAdvancedInfo(show) {
+      document.getElementById("metricsSection").classList.toggle("show-advanced-info", show);
+      document.getElementById("advancedInfoBtn").setAttribute("aria-pressed", String(show));
+    }
+    document.getElementById("advancedInfoBtn").addEventListener("click", (event) => {
+      setAdvancedInfo(event.currentTarget.getAttribute("aria-pressed") !== "true");
+    });
     document.getElementById("refreshBtn").addEventListener("click", () => loadLiveMetrics(true));
     document.getElementById("toggleColsBtn").addEventListener("click", () => {
       document.getElementById("colEditor").classList.toggle("open");
