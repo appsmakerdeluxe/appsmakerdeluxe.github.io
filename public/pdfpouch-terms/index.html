@@ -6,73 +6,39 @@
   <meta name="description" content="Terms of Use for PDFPouch Android app, in English and German.">
   <title>PDFPouch Terms of Use / Nutzungsbedingungen</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #1d4ed8;
-      --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 2rem 1.25rem 4rem;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-    }
-    main {
-      max-width: 740px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.25rem 2rem;
-    }
-    .eyebrow {
-      margin: 0 0 0.5rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    nav {
-      margin-bottom: 1.75rem;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-    nav a { color: var(--accent); text-decoration: none; font-weight: 500; }
-    nav a:hover { text-decoration: underline; }
-    h1 { margin: 0 0 0.75rem; font-size: 1.9rem; line-height: 1.2; }
-    h2 { margin: 1.75rem 0 0.5rem; font-size: 1.15rem; }
-    .lead { color: var(--muted); margin-bottom: 1.25rem; }
-    hr { border: 0; border-top: 1px solid var(--border); margin: 2.25rem 0; }
-    a { color: var(--accent); }
-  </style>
+/* PDFPouch Navy / Paper / Teal / Coral; local system fonts only */
+:root{color-scheme:light dark;--bg:#f6f7fb;--surface:#fff;--text:#18213e;--muted:#46526b;--navy:#1e2d6b;--accent:#0f766e;--coral:#c4353a;--border:#ccd3e8;--soft:#eaf1f4}
+@media(prefers-color-scheme:dark){:root{--bg:#10172b;--surface:#18223a;--text:#f0f3ff;--muted:#bac5e1;--navy:#dbe2ff;--accent:#79ddd2;--coral:#ffa6a6;--border:#445171;--soft:#26344c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:2px solid var(--coral);outline-offset:3px}img{max-width:100%;height:auto}.wrap{max-width:950px;margin:auto;padding-inline:24px}
+header{background:var(--surface);border-bottom:1px solid var(--border)}.header-inner,.brand-wrap,.footer-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.header-inner{justify-content:space-between;padding-block:14px}.brand-icon{width:44px;height:44px;max-width:44px;max-height:44px;flex:0 0 44px;object-fit:contain;border-radius:12px}.brand-title{font-size:1.04rem;font-weight:750;color:var(--navy)}.brand-subtitle{font-size:.83rem;color:var(--muted)}.lang-switcher,.nav-pills,.footer-links{display:flex;flex-wrap:wrap;gap:8px}.lang-btn,.nav-pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;text-decoration:none;background:var(--surface);font-size:.87rem;font-weight:600}.lang-btn.active{border-color:var(--accent);color:var(--accent)}
+main.wrap{padding-block:24px}.card,.version-note,.terms-card,#admob-data-disclosure{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:clamp(18px,3vw,34px);margin:18px 0}.card-title,h1{font-size:clamp(1.38rem,3vw,1.9rem);line-height:1.25;color:var(--navy);margin:.5rem 0 1rem}h2{font-size:1.15rem;line-height:1.35;color:var(--navy);margin:1.8rem 0 .45rem}h3{font-size:1rem;color:var(--text);margin:1.2rem 0 .4rem}p,ul{margin:.65rem 0}li{margin:.35rem 0}code{font-size:.86em}.tag-badge,.eyebrow{display:inline-block;font-size:.81rem;font-weight:650;color:var(--accent);letter-spacing:.015em}.info-box,.contact-box{background:var(--soft);border-inline-start:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:12px 0}.info-box-title{font-weight:700}
+.trust-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}.trust-badge{display:flex;gap:9px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.trust-icon{font-size:1.1rem}.trust-title{font-size:.91rem;font-weight:700}.trust-desc{font-size:.85rem;color:var(--muted)}.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--border);border-radius:9px}table{border-collapse:collapse;min-width:560px;width:100%;font-size:.9rem;text-align:start}th,td{text-align:start;padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--border)}th{background:var(--soft)}
+footer{border-top:1px solid var(--border);color:var(--muted);padding:18px 0;font-size:.85rem}.footer-inner{justify-content:space-between}.lead{color:var(--muted)}hr{border:0;border-top:1px solid var(--border);margin:24px 0}.review-banner{display:block;margin:10px 0;background:var(--soft);border:1px solid var(--border);border-inline-start:5px solid var(--coral);border-radius:8px;padding:10px 14px;font-weight:650;font-size:.88rem}
+@media(max-width:600px){.wrap{padding-inline:13px}.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trust-badge{display:block;padding:9px}.trust-icon{display:inline-block;float:inline-start;margin-inline-end:5px;font-size:.95rem}.trust-title{font-size:.84rem}.trust-desc{font-size:.79rem;line-height:1.45}.header-inner{align-items:flex-start}.card,.version-note,.terms-card,#admob-data-disclosure{border-radius:12px;padding:17px}.nav-pill{min-height:44px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<main>
+<header><div class="wrap header-inner"><div class="brand-wrap"><img src="icon-v2-512.png" alt="PDFPouch" class="brand-icon" width="44" height="44" style="width:44px;height:44px;max-width:44px;max-height:44px;flex:0 0 44px;object-fit:contain;border-radius:12px"><div><div class="brand-title">PDFPouch</div><div class="brand-subtitle">Terms · Nutzungsbedingungen</div></div></div><nav class="lang-switcher" aria-label="Language"><a href="#de" class="lang-btn">Deutsch</a><a href="#en" class="lang-btn">English</a></nav></div></header><main class="wrap"><article class="terms-card">
   <p class="eyebrow">AppsMakerDeluxe · PDFPouch</p>
   <nav aria-label="Language"><a href="#en">English</a> · <a href="#de">Deutsch</a> · <a href="https://appsmakerdeluxe.github.io/pdfpouch-privacy/">Privacy Policy / Datenschutz</a></nav>
 
   <section id="en" lang="en">
     <h1>Terms of Use</h1>
-    <p class="lead"><strong>Last updated: 3 December 2026.</strong> These Terms of Use apply to the PDFPouch Android application (<code>com.appsmakerdeluxe.pdfpouch</code>), published by AppsMakerDeluxe.</p>
+    <p class="lead"><strong>Version 1.0.7 · updated: 28 December 2026.</strong> These Terms of Use apply to the PDFPouch Android application (<code>com.appsmakerdeluxe.pdfpouch</code>), published by AppsMakerDeluxe.</p>
 
     <h2>1. Acceptance of Terms</h2>
-    <p>By downloading or using <strong>PDFPouch</strong>, you agree to these Terms of Use and our <a href="https://appsmakerdeluxe.github.io/pdfpouch-privacy/">Privacy Policy</a>.</p>
+    <p>By downloading or using <strong>PDFPouch</strong>, these terms apply. Information on personal data is provided in our <a href="https://appsmakerdeluxe.github.io/pdfpouch-privacy/">Privacy Policy</a>.</p>
 
     <h2>2. License &amp; Intended Use</h2>
-    <p>AppsMakerDeluxe grants you a personal, non-exclusive, non-transferable, revocable license to use PDFPouch for private, non-commercial purposes in accordance with applicable laws and Google Play terms. All app content and outputs are provided as-is without warranty of completeness or fitness for a particular purpose.</p>
+    <p>AppsMakerDeluxe grants you a personal, non-exclusive, non-transferable, revocable license to use PDFPouch for private, non-commercial purposes in accordance with applicable laws and Google Play terms. Please check the document output before relying on it; this does not restrict statutory rights.</p>
 
     <h2>3. Intellectual Property</h2>
     <p>Rights to app content and software remain with the respective rights holders. Third-party components and media are subject to their own license terms; these are not restricted by these Terms. Rights to user-provided content remain unaffected.</p>
 
     <h2>4. Advertisements</h2>
-    <p>PDFPouch displays third-party advertisements via Google AdMob (with consent management via Google UMP where required). We are not responsible for the content, accuracy, or availability of external websites, products, or services linked in advertisements.</p>
+    <p>PDFPouch displays third-party advertisements via Google AdMob (with consent management via Google UMP where required). Third-party websites, products and services linked from advertising are subject to their own terms and privacy notices. Statutory liability remains unaffected.</p>
 
     <h2>5. Liability</h2>
     <p>Applicable statutory liability rules apply. Mandatory statutory consumer rights remain unaffected.</p>
@@ -86,19 +52,19 @@
   <section id="de" lang="de">
     <p class="eyebrow">Deutsche Fassung</p>
     <h1>Nutzungsbedingungen</h1>
-    <p class="lead"><strong>Stand: 3. Dezember 2026.</strong> Diese Nutzungsbedingungen gelten für die Android-App PDFPouch (<code>com.appsmakerdeluxe.pdfpouch</code>), veröffentlicht von AppsMakerDeluxe.</p>
+    <p class="lead"><strong>Version 1.0.7 · Stand: 28. Dezember 2026.</strong> Diese Nutzungsbedingungen gelten für die Android-App PDFPouch (<code>com.appsmakerdeluxe.pdfpouch</code>), veröffentlicht von AppsMakerDeluxe.</p>
 
     <h2>1. Geltungsbereich</h2>
-    <p>Durch das Herunterladen oder Nutzen der App <strong>PDFPouch</strong> erklärst du dich mit diesen Nutzungsbedingungen sowie unserer <a href="https://appsmakerdeluxe.github.io/pdfpouch-privacy/">Datenschutzerklärung</a> einverstanden.</p>
+    <p>Durch das Herunterladen oder Nutzen der App <strong>PDFPouch</strong> gelten diese Nutzungsbedingungen. Informationen zur Datenverarbeitung findest du in unserer <a href="https://appsmakerdeluxe.github.io/pdfpouch-privacy/">Datenschutzerklärung</a> einverstanden.</p>
 
     <h2>2. Nutzungsrecht &amp; Zweck</h2>
-    <p>AppsMakerDeluxe räumt dir ein persönliches, nicht ausschließliches, nicht übertragbares und widerrufliches Recht zur privaten, nicht-kommerziellen Nutzung von PDFPouch gemäß den geltenden Gesetzen und Google-Play-Bedingungen ein. Alle Inhalte und Ausgaben der App werden ohne Gewähr auf Vollständigkeit oder Eignung für einen bestimmten Zweck bereitgestellt.</p>
+    <p>AppsMakerDeluxe räumt dir ein persönliches, nicht ausschließliches, nicht übertragbares und widerrufliches Recht zur privaten, nicht-kommerziellen Nutzung von PDFPouch gemäß den geltenden Gesetzen und Google-Play-Bedingungen ein. Prüfe das erzeugte Dokument vor der weiteren Verwendung; gesetzliche Rechte werden dadurch nicht eingeschränkt.</p>
 
     <h2>3. Urheberrecht</h2>
     <p>Die Rechte an App-Inhalten und Software verbleiben bei den jeweiligen Rechteinhabern. Für Komponenten und Medien Dritter gelten deren jeweilige Lizenzbedingungen; diese werden durch diese Nutzungsbedingungen nicht eingeschränkt. Rechte an von Nutzerinnen und Nutzern bereitgestellten Inhalten bleiben unberührt.</p>
 
     <h2>4. Werbung</h2>
-    <p>PDFPouch zeigt Werbung von Drittanbietern über Google AdMob an (mit Einwilligungsverwaltung über Google UMP, soweit erforderlich). Für Inhalte, Richtigkeit oder Verfügbarkeit verlinkter externer Websites, Produkte oder Dienste übernehmen wir keine Verantwortung.</p>
+    <p>PDFPouch zeigt Werbung von Drittanbietern über Google AdMob an (mit Einwilligungsverwaltung über Google UMP, soweit erforderlich). Für verlinkte Websites, Produkte und Dienste Dritter gelten deren eigene Bedingungen und Datenschutzinformationen. Die gesetzlichen Haftungsregeln bleiben unberührt.</p>
 
     <h2>5. Haftung</h2>
     <p>Es gelten die gesetzlichen Haftungsvorschriften. Zwingende gesetzliche Verbraucherrechte bleiben unberührt.</p>
@@ -106,6 +72,6 @@
     <h2>6. Kontakt</h2>
     <p>Bei Fragen schreibe an <a href="mailto:support@appsmakerdeluxe.com">support@appsmakerdeluxe.com</a> oder besuche <a href="https://appsmakerdeluxe.com">https://appsmakerdeluxe.com</a>.</p>
   </section>
-</main>
+</article></main>
 </body>
 </html>
