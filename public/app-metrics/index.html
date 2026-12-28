@@ -148,6 +148,7 @@
     .kpi-purple::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
     .kpi-amber::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
     .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .coverage-note { display:block; font-size:0.72rem; color:var(--muted); line-height:1.35; margin-top:4px; white-space:normal; }
     .kpi-value { font-size: 1.75rem; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; }
 
     /* Controls & Column Editor */
@@ -423,8 +424,9 @@
 
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
-        <div class="kpi-label">Gesamt-Downloads</div>
+        <div class="kpi-label">Downloads (alle verfügbaren Berichte)</div>
         <div id="kpiDownloads" class="kpi-value">–</div>
+        <div id="kpiDownloadsCoverage" class="coverage-note">Berichtsabdeckung wird geprüft.</div>
         <div id="kpiDownloadsDelta" class="metric-delta"></div>
       </div>
       <div class="kpi-card kpi-green">
@@ -581,7 +583,7 @@
       { id: "rank", label: "#", defaultOn: true, sortable: false },
       { id: "name", label: "App", defaultOn: true, sortable: true },
       { id: "cat", label: "Plattform", defaultOn: true, sortable: true },
-      { id: "totalDownloads", label: "Downloads (Gesamt)", defaultOn: true, sortable: true },
+      { id: "totalDownloads", label: "Downloads (alle Berichte)", defaultOn: true, sortable: true },
       { id: "trend14d", label: "14T-Trend", defaultOn: true, sortable: false },
       { id: "activeInstalls", label: "Aktive Installs", defaultOn: true, sortable: true },
       { id: "dailyInstalls", label: "Tägl. Installs", defaultOn: false, sortable: true },
@@ -690,32 +692,61 @@
       el.textContent = `${diff > 0 ? "↑" : "↓"} ${diff > 0 ? "+" : ""}${fmtVal(diff)} (${fmtVal(prev)})`;
     }
 
+    // Only exact device-install totals, never mix cumulative users with device acquisitions or silently treat missing as zero.
+    const DOWNLOAD_METRIC = "daily_device_installs_all_reports_v1";
+    const safeCount = n => Number.isSafeInteger(n) && n >= 0;
+    const completeDownloads = a => a?.downloadHistory?.metric===DOWNLOAD_METRIC &&
+      a.downloadHistory.complete===true && safeCount(a.totalDownloads);
+    const safeDate = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
+    function downloadsView(a) {
+      const h=a?.downloadHistory;
+      if(h?.metric!==DOWNLOAD_METRIC) return {value:"–",note:"Bericht nicht verfügbar"};
+      const read=safeCount(h.monthsRead)?h.monthsRead:0, listed=safeCount(h.monthsListed)?h.monthsListed:0;
+      const duration=safeDate(h.from)&&safeDate(h.to) ? "; "+safeDate(h.from)+" bis "+safeDate(h.to) : "";
+      const gaps=safeCount(h.missingCalendarMonths)&&h.missingCalendarMonths>0 ? "; "+h.missingCalendarMonths+" Kalendermonate ohne Datei" : "";
+      const dayGaps=safeCount(h.missingCalendarDays)&&h.missingCalendarDays>0 ? "; "+h.missingCalendarDays+" Kalendertage ohne Zeile" : "";
+      if(completeDownloads(a))return {value:fmt(a.totalDownloads),note:read+"/"+listed+" Berichte"+duration+gaps+dayGaps};
+      if(safeCount(h.reportedDeviceInstalls)&&read>0)return {value:"≥ "+fmt(h.reportedDeviceInstalls),note:"Teilbestand "+read+"/"+listed+" Berichte"+duration};
+      return {value:"–",note:listed?("Berichte noch nicht vollständig: "+read+"/"+listed):h.listingComplete===true?"Keine Installationsberichte verfügbar":"Berichtabruf nicht verfügbar"};
+    }
+    function downloadsKpi(rows) {
+      const known=rows.filter(completeDownloads);
+      const n=known.reduce((sum,a)=>sum+a.totalDownloads,0);
+      return {value:known.length?fmt(n):"–",number:known.length?n:null,completeCount:known.length,
+        note:(known.length<rows.length?"Teilsumme: ":"")+known.length+"/"+rows.length+" Apps vollständig aus verfügbaren Berichten"+(known.length<rows.length?"; "+(rows.length-known.length)+" nicht verfügbar / offen":"")};
+    }
+
     function updateKpis() {
-      const downloads = appMetrics.reduce((s, a) => s + (a.totalDownloads || 0), 0);
+      const dlKpi=downloadsKpi(appMetrics);
       const active = appMetrics.reduce((s, a) => s + (a.activeInstalls || 0), 0);
       const ratings = appMetrics.map((a) => a.avgRating).filter((r) => typeof r === "number");
       const crashes = appMetrics.map((a) => a.crashRate).filter((c) => typeof c === "number");
 
-      const hasDl = appMetrics.some((a) => typeof a.totalDownloads === "number");
+
       const hasAct = appMetrics.some((a) => typeof a.activeInstalls === "number");
       const avgR = ratings.length ? ratings.reduce((a, b) => a + b, 0) / ratings.length : null;
       const avgC = crashes.length ? crashes.reduce((a, b) => a + b, 0) / crashes.length : null;
 
-      document.getElementById("kpiDownloads").textContent = hasDl ? fmt(downloads) : "–";
+      document.getElementById("kpiDownloads").textContent=dlKpi.value;
+      document.getElementById("kpiDownloadsCoverage").textContent=dlKpi.note;
       document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "–";
       document.getElementById("kpiRating").textContent = avgR !== null ? avgR.toFixed(2) + " ★" : "–";
       document.getElementById("kpiCrash").textContent = avgC !== null ? (avgC * 100).toFixed(2) + " %" : "–";
 
       const prevVals = Object.values(prevSnapshot || {});
       if (prevVals.length > 0) {
-        const prevDl = prevVals.reduce((s, v) => s + (typeof v.totalDownloads === "number" ? v.totalDownloads : 0), 0);
+        const comparableDownloadRows=appMetrics.filter(completeDownloads);
+        const previousComplete=Object.entries(prevSnapshot||{}).filter(([,v])=>completeDownloads(v));
+        const sameDownloadScope=comparableDownloadRows.length>0&&previousComplete.length===comparableDownloadRows.length&&
+          comparableDownloadRows.every(a=>completeDownloads(prevSnapshot?.[a.pkg]));
+        const prevDl=sameDownloadScope?comparableDownloadRows.reduce((n,a)=>n+prevSnapshot[a.pkg].totalDownloads,0):null;
         const prevAct = prevVals.reduce((s, v) => s + (typeof v.activeInstalls === "number" ? v.activeInstalls : 0), 0);
         const prevRList = prevVals.map((v) => v.avgRating).filter((r) => typeof r === "number");
         const prevCList = prevVals.map((v) => v.crashRate).filter((c) => typeof c === "number");
         const prevR = prevRList.length ? prevRList.reduce((a, b) => a + b, 0) / prevRList.length : null;
         const prevC = prevCList.length ? prevCList.reduce((a, b) => a + b, 0) / prevCList.length : null;
 
-        setKpiDelta("kpiDownloadsDelta", hasDl ? downloads : null, prevDl);
+        setKpiDelta("kpiDownloadsDelta", sameDownloadScope?dlKpi.number:null, prevDl);
         setKpiDelta("kpiActiveDelta", hasAct ? active : null, prevAct);
         setKpiDelta("kpiRatingDelta", avgR, prevR, { isFloat: true });
         setKpiDelta("kpiCrashDelta", avgC, prevC, { isPct: true, invert: true });
@@ -831,7 +862,11 @@
           if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
           if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
-          if (c.id === "totalDownloads") return `<td class="num-strong">${consoleLink(a.pkg, fmt(a.totalDownloads))}${renderDelta(a.pkg, "totalDownloads", a.totalDownloads)}</td>`;
+          if (c.id === "totalDownloads") {
+            const v=downloadsView(a);
+            const delta=completeDownloads(a)&&completeDownloads(prevSnapshot?.[a.pkg])?renderDelta(a.pkg,"totalDownloads",a.totalDownloads):"";
+            return `<td class="num-strong">${consoleLink(a.pkg,v.value)}<span class="coverage-note">${v.note}</span>${delta}</td>`;
+          }
           if (c.id === "trend14d") return `<td>${renderSparkline(a.trend14d)}</td>`;
           if (c.id === "activeInstalls") return `<td>${consoleLink(a.pkg, fmt(a.activeInstalls))}${renderDelta(a.pkg, "activeInstalls", a.activeInstalls)}</td>`;
           if (c.id === "dailyInstalls") return `<td>${consoleLink(a.pkg, fmt(a.dailyInstalls))}${renderDelta(a.pkg, "dailyInstalls", a.dailyInstalls)}</td>`;
@@ -1005,6 +1040,7 @@
             appMetrics[i] = {
               ...app,
               totalDownloads: data.totalDownloads ?? null,
+              downloadHistory: data.downloadHistory ?? null,
               activeInstalls: data.activeInstalls ?? null,
               dailyInstalls: data.dailyInstalls ?? null,
               dailyUninstalls: data.dailyUninstalls ?? null,
@@ -1036,6 +1072,7 @@
         for (const m of appMetrics) {
           snap[m.pkg] = {
             totalDownloads: m.totalDownloads,
+            downloadHistory: m.downloadHistory ?? null,
             activeInstalls: m.activeInstalls,
             dailyInstalls: m.dailyInstalls,
             dailyUninstalls: m.dailyUninstalls,
