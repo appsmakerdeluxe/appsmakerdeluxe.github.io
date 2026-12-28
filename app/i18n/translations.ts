@@ -124,9 +124,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Ein schneller Raum für gemeinsame Mini-Games mit kurzen Runden, klaren Regeln und Freunden.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Digitales Notenpult",
-        description: "Offline Noten-Viewer für Musiker mit präzisen Annotationen, integriertem Metronom, schnellem Umblättern und flexibler Setlist-Verwaltung.",
+        name: "PagiNote",
+        tag: "Digitales Notenpult · 2.0 in Vorbereitung",
+        description: "PDF-Noten offline lesen und markieren, Repertoire und Setlisten organisieren. 2.0-Vorschau: edles Petrol-Gold-Design und optionales Premium als Einmalkauf, ohne Abo.",
+        highlights: "Eigene PDF-Noten importieren, offline lesen und markieren|Setlisten und Metronom nutzen|2.0-Vorschau: neues Design, Hell-/Dunkelmodus und bis zu 20 Stücke kostenlos hinzufügen|Geplantes Premium: Mengenlimits für Stücke, Lese- und Sprungmarken sowie Bannerwerbung entfernen; zusätzliche Übungs- und Konzertplanung",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -424,9 +425,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "A lively hub for local multiplayer mini-games with snappy rounds, clear rules, and social fun.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Digital Sheet Music",
-        description: "Offline sheet music viewer for musicians featuring precise annotations, built-in metronome, responsive page turns, and flexible setlist management.",
+        name: "PagiNote",
+        tag: "Digital music stand · 2.0 in preparation",
+        description: "Read and annotate PDF scores offline, organise repertoire and setlists. 2.0 preview: elegant petrol and gold design and optional one-time Premium, no subscription.",
+        highlights: "Import, read and annotate your own PDF scores offline|Use setlists and a metronome|2.0 preview: new design, light/dark mode and add up to 20 pieces for free|Planned Premium: remove limits on pieces, bookmarks and link points, remove banner ads, plus practice and concert planning",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -724,9 +726,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Espace convivial de mini-jeux rapides entre amis aux règles simples et parties rythmées.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Lecteur de partitions",
-        description: "Visionneuse de partitions hors ligne pour musiciens avec annotations précises, métronome intégré, tourne de page fluide et gestion de setlists.",
+        name: "PagiNote",
+        tag: "Pupitre numérique · 2.0 en préparation",
+        description: "Lisez et annotez vos partitions PDF hors ligne, organisez votre répertoire et vos listes. Aperçu 2.0 : design pétrole et or, achat unique Premium facultatif, sans abonnement.",
+        highlights: "Importez, lisez et annotez vos propres partitions PDF hors ligne|Utilisez des listes de morceaux et un métronome|Aperçu 2.0 : nouveau design, mode clair/sombre et ajout gratuit de 20 morceaux au maximum|Premium prévu : suppression des limites de morceaux, signets, points de saut et bannières publicitaires ; planification des répétitions et concerts",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -1024,9 +1027,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Un espacio dinámico para minijuegos rápidos con amigos, reglas claras y diversión inmediata.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Atril digital de partituras",
-        description: "Visor de partituras sin conexión para músicos con anotaciones precisas, metrónomo integrado, cambio de página ágil y gestión de repertorios.",
+        name: "PagiNote",
+        tag: "Atril digital · 2.0 en preparación",
+        description: "Lee y anota partituras PDF sin conexión, organiza repertorios y listas. Avance de 2.0: diseño en verde petróleo y dorado y compra única Premium opcional, sin suscripción.",
+        highlights: "Importa, lee y anota tus propias partituras PDF sin conexión|Usa repertorios y metrónomo|Avance de 2.0: nuevo diseño, modo claro/oscuro y hasta 20 piezas añadidas gratis|Premium previsto: elimina límites de piezas, marcadores, puntos de salto y anuncios de banner; planificación de práctica y conciertos",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -1324,9 +1328,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "مساحة ممتعة للألعاب المصغرة مع الأصدقاء بجولات سريعة وقواعد واضحة.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "قارئ النوتات الموسيقية",
-        description: "عارض نوتات موسيقية أوفلاين للموسيقيين مع تدوين ملاحظات دقيقة، بندول إيقاع مدمج، تقليب سريع للصفحات وإدارة قوائم العزف.",
+        name: "PagiNote",
+        tag: "حامل نوتات رقمي · الإصدار 2.0 قيد الإعداد",
+        description: "اقرأ نوتات PDF وعلّق عليها دون اتصال ونظّم مقطوعاتك وقوائم العزف. نظرة مسبقة على 2.0: تصميم أنيق بلون بترولي وذهبي وشراء Premium اختياري لمرة واحدة دون اشتراك.",
+        highlights: "استورد نوتات PDF الخاصة بك واقرأها وعلّق عليها دون اتصال|استخدم قوائم العزف والمترونوم|نظرة مسبقة على 2.0: تصميم جديد ووضع فاتح/داكن وإضافة حتى 20 مقطوعة مجانًا|Premium المخطط له: إزالة حدود المقطوعات والإشارات المرجعية ونقاط الانتقال والإعلانات الشريطية؛ تخطيط التدريبات والحفلات",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -1624,9 +1629,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "فضایی سرگرم‌کننده برای بازی‌های گروهی سریع با دوستان و قوانینی ساده.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "پایه نت دیجیتال",
-        description: "نمایشگر آفلاین نت‌های موسیقی برای نوازندگان با یادداشت‌نویسی دقیق، مترونوم داخلی، ورق زدن سریع و مدیریت لیست قطعات.",
+        name: "PagiNote",
+        tag: "پایه نت دیجیتال · نسخه 2.0 در دست آماده‌سازی",
+        description: "نت‌های PDF را آفلاین بخوانید، روی آن‌ها یادداشت بنویسید و فهرست اجرا را سازمان‌دهی کنید. پیش‌نمایش 2.0: طراحی سبز نفتی و طلایی و خرید اختیاری و یک‌باره Premium بدون اشتراک.",
+        highlights: "نت‌های PDF خود را وارد کنید و آفلاین بخوانید و یادداشت‌گذاری کنید|از فهرست اجرا و مترونوم استفاده کنید|پیش‌نمایش 2.0: طراحی جدید، حالت روشن/تاریک و افزودن رایگان تا ۲۰ قطعه|Premium برنامه‌ریزی‌شده: حذف محدودیت قطعات، نشانک‌ها، نقاط پرش و تبلیغات بنری؛ برنامه‌ریزی تمرین و کنسرت",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -1924,9 +1930,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "友達とサクッと遊べる、分かりやすいルールの対戦ミニゲーム集。",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "デジタル楽譜ビューア",
-        description: "演奏家のためのオフライン楽譜リーダー。正確な手書き注釈、内蔵メトロノーム、素早い譜めくり、セットリスト管理に対応。",
+        name: "PagiNote",
+        tag: "デジタル譜面台 · 2.0準備中",
+        description: "PDF楽譜をオフラインで閲覧・書き込みし、レパートリーやセットリストを整理。2.0プレビュー：深緑とゴールドのデザイン、任意の買い切りPremium（サブスクリプションなし）。",
+        highlights: "自分のPDF楽譜を取り込み、オフラインで閲覧・書き込み|セットリストとメトロノームを利用|2.0プレビュー：新デザイン、ライト／ダーク表示、無料で20曲まで追加可能|予定のPremium：曲数・ブックマーク・ジャンプポイント制限とバナー広告を解除し、練習・コンサート計画を追加",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -2224,9 +2231,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "好友同乐的快节奏迷你游戏空间，规则明了，即开即玩。",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "专业数字乐谱架",
-        description: "专为音乐人打造的离线乐谱阅读器，支持精确手写批注、内置节拍器、快速翻页与演出曲目单管理。",
+        name: "PagiNote",
+        tag: "数字乐谱架 · 2.0 准备中",
+        description: "离线阅读和批注 PDF 乐谱，整理曲目和演出歌单。2.0 预览：优雅的深绿与金色设计，可选 Premium 一次性购买，无需订阅。",
+        highlights: "导入自己的 PDF 乐谱，离线阅读和批注|使用歌单和节拍器|2.0 预览：新设计、浅色/深色模式，免费添加最多 20 首曲目|计划中的 Premium：解除曲目、书签和跳转点数量限制，移除横幅广告，增加练习和演出规划",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -2524,9 +2532,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Uno spazio divertente per minigiochi rapidi tra amici con regole semplici e turni frenetici.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Leggio Digitale per Spartiti",
-        description: "Visualizzatore di spartiti offline per musicisti con annotazioni precise, metronomo integrato, volta-pagina rapido e gestione setlist.",
+        name: "PagiNote",
+        tag: "Leggio digitale · 2.0 in preparazione",
+        description: "Leggi e annota spartiti PDF offline, organizza repertorio e scalette. Anteprima 2.0: design verde petrolio e oro e acquisto singolo Premium facoltativo, senza abbonamento.",
+        highlights: "Importa, leggi e annota offline i tuoi spartiti PDF|Usa scalette e metronomo|Anteprima 2.0: nuovo design, modalità chiara/scura e fino a 20 brani aggiunti gratis|Premium previsto: elimina i limiti di brani, segnalibri e punti di salto e i banner pubblicitari; pianificazione dello studio e dei concerti",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -2824,9 +2833,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Um espaço dinâmico para minijogos rápidos com amigos, regras simples e partidas empolgantes.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Leitor Digital de Partituras",
-        description: "Visualizador de partituras offline para músicos com anotações precisas, metrônomo integrado, virada rápida de páginas e gestão de repertório.",
+        name: "PagiNote",
+        tag: "Estante digital · 2.0 em preparação",
+        description: "Leia e anote partituras PDF offline, organize o repertório e listas de músicas. Prévia 2.0: visual verde-petróleo e dourado, compra única Premium opcional, sem assinatura.",
+        highlights: "Importe, leia e anote suas próprias partituras PDF offline|Use listas de músicas e metrônomo|Prévia 2.0: novo visual, modo claro/escuro e adição gratuita de até 20 peças|Premium planejado: elimina limites de peças, marcadores e pontos de salto e anúncios em banner; planejamento de prática e concertos",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -3124,9 +3134,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Пространство для быстрых мини-игр с друзьями, простыми правилами и азартными раундами.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Цифровой нотный пульт",
-        description: "Офлайн-ридер нотных партитур для музыкантов с точными аннотациями, встроенным метрономом, быстрым перелистыванием и управлением сет-листами.",
+        name: "PagiNote",
+        tag: "Цифровой нотный пульт · 2.0 готовится",
+        description: "Читайте и размечайте PDF-партитуры офлайн, организуйте репертуар и сет-листы. Превью 2.0: дизайн в тёмно-зелёных и золотых тонах, необязательная разовая покупка Premium без подписки.",
+        highlights: "Импортируйте, читайте и размечайте собственные PDF-партитуры офлайн|Используйте сет-листы и метроном|Превью 2.0: новый дизайн, светлый/тёмный режим, бесплатно до 20 произведений|Планируемый Premium: снятие ограничений на произведения, закладки и точки перехода и удаление баннерной рекламы; планирование репетиций и концертов",
       },
       stimmivo: {
         name: "Stimmivo",
@@ -3424,9 +3435,10 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         description: "Arkadaşlarınızla hızlı turlar ve basit kurallarla oynayabileceğiniz eğlenceli mini oyun alanı.",
       },
       paginotetrial: {
-        name: "PagiNote Trial",
-        tag: "Dijital Nota Sehpası",
-        description: "Müzisyenler için hassas not alma, dahili metronom, hızlı sayfa çevirme ve setlist yönetimi sunan çevrimdışı nota görüntüleyici.",
+        name: "PagiNote",
+        tag: "Dijital nota sehpası · 2.0 hazırlanıyor",
+        description: "PDF notalarınızı çevrimdışı okuyun ve işaretleyin, repertuvar ve set listelerinizi düzenleyin. 2.0 ön izlemesi: petrol yeşili ve altın tasarım, abonelik olmadan isteğe bağlı tek seferlik Premium satın alımı.",
+        highlights: "Kendi PDF notalarınızı içe aktarın, çevrimdışı okuyun ve işaretleyin|Set listeleri ve metronomu kullanın|2.0 ön izlemesi: yeni tasarım, açık/koyu mod ve ücretsiz olarak 20 parçaya kadar ekleme|Planlanan Premium: parça, yer imi ve atlama noktası sınırları ile banner reklamları kaldırma; prova ve konser planlama",
       },
       stimmivo: {
         name: "Stimmivo",

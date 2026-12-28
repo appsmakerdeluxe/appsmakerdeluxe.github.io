@@ -10,6 +10,33 @@ import LanguageSelector from "./components/LanguageSelector";
 import SeasonalDecor from "./components/SeasonalDecor";
 import { LanguageProvider, useLanguage } from "./i18n/LanguageContext";
 
+// Localized PagiNote 2.0 previews reflect actual captured app UI, not all website languages.
+const PAGINOTE_PREVIEW_IMAGES: Partial<Record<string, string>> = {
+  de: "/apps/paginotetrial.webp", en: "/apps/paginotetrial-en.webp",
+  fr: "/apps/paginotetrial-fr.webp", es: "/apps/paginotetrial-es.webp",
+  it: "/apps/paginotetrial-it.webp", pt: "/apps/paginotetrial-pt.webp",
+};
+function appPreviewImage(meta: {key: string; image: string}, language: string) {
+  return meta.key === "paginotetrial"
+    ? (PAGINOTE_PREVIEW_IMAGES[language] ?? "/apps/paginotetrial-brand.webp")
+    : meta.image;
+}
+
+const RIFTIVO3D_PROMO_LABEL: Record<string,string> = {
+  "de": "Offizielle Store-Grafik",
+  "en": "Official store illustration",
+  "fr": "Illustration officielle de la boutique",
+  "es": "Ilustración oficial de la tienda",
+  "ar": "الرسم التوضيحي الرسمي للمتجر",
+  "fa": "تصویرسازی رسمی فروشگاه",
+  "ja": "公式ストア用イラスト",
+  "zh": "官方商店宣传图",
+  "it": "Illustrazione ufficiale dello store",
+  "pt": "Ilustração oficial da loja",
+  "ru": "Официальная иллюстрация для магазина",
+  "tr": "Resmî mağaza görseli"
+};
+
 const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@AppsMakerDeluxeStudios";
 const INSTAGRAM_PROFILE_URL = "https://www.instagram.com/appsmakerdeluxestudios/";
 const INSTAGRAM_FOLLOW_LABEL = {
@@ -153,7 +180,7 @@ const APPS_META = [
     key: "riftivo3d" as const,
     image: "/apps/riftivo3d.webp",
     url: "https://play.google.com/store/apps/details?id=de.appsmakerdeluxe.riftivo3d",
-    tone: "lime",
+    tone: "lime wide riftivo3d-promo",
     category: "phone" as const,
   },
   {
@@ -223,7 +250,7 @@ const APPS_META = [
     key: "paginotetrial" as const,
     image: "/apps/paginotetrial.webp",
     url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.paginotetrial",
-    tone: "slate",
+    tone: "paginote",
     category: "phone" as const,
   },
   {
@@ -687,10 +714,11 @@ function PortfolioView() {
                 <div className="app-image-wrap">
                   <picture>
                     {mobileAppIcons.has(meta.key) && <source media="(max-width: 720px)" srcSet={`/app-icons/${meta.key}.webp`} />}
-                    <img src={meta.image} alt="" loading={index > 1 ? "lazy" : "eager"} />
+                    <img src={appPreviewImage(meta, language)} alt="" loading={index > 1 ? "lazy" : "eager"} />
                   </picture>
                   <span className="app-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   {meta.category === "wearos" && <span className="platform-pill">Wear OS</span>}
+                  {meta.key === "riftivo3d" && <span className="app-promo-label">{RIFTIVO3D_PROMO_LABEL[language]}</span>}
                 </div>
                 <div className="app-info">
                   <div className="app-tag">{app.tag}</div>
@@ -755,8 +783,9 @@ function PortfolioView() {
                 </div>
                 <figure className={`app-detail-visual ${detailsMeta.tone}`}>
                   <div className="app-image-wrap">
-                    <img src={detailsMeta.image} alt={`${t.work.screenshotAltPrefix} ${detailsApp.name}`} />
+                    <img src={appPreviewImage(detailsMeta, language)} alt={detailsMeta.key === "paginotetrial" ? `${detailsApp.name} · ${detailsApp.tag}` : detailsMeta.key === "riftivo3d" ? `${detailsApp.name} · ${RIFTIVO3D_PROMO_LABEL[language]}` : `${t.work.screenshotAltPrefix} ${detailsApp.name}`} />
                   </div>
+                  {detailsMeta.key === "riftivo3d" && <figcaption className="app-promo-caption">{RIFTIVO3D_PROMO_LABEL[language]}</figcaption>}
                 </figure>
               </div>
             </div>

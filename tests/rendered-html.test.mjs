@@ -81,7 +81,11 @@ test("renders the finished German portfolio with real app links", async () => {
   assert.match(html, /Tavolunio/);
   assert.match(html, /Niwajori/);
   assert.match(html, /Lemivo/);
-  assert.match(html, /PagiNote Trial/);
+  assert.match(html, /PagiNote/);
+  assert.doesNotMatch(html, /PagiNote Trial/);
+  assert.match(html, /2\.0 in Vorbereitung/);
+  assert.match(html, /Offizielle Store-Grafik/);
+  assert.ok(appList.itemListElement.some((item) => item.name === "PagiNote" && item.url === "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.paginotetrial"));
   assert.match(html, /Stimmivo/);
   assert.match(html, /Shiftano/);
   assert.match(html, /BatteryNivo/);
@@ -150,6 +154,10 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.apps.colorwupp.description);
     assert.ok(dict.apps.daymigo.name, `daymigo exists for ${lang.code}`);
     assert.ok(dict.apps.lemivo.name, `lemivo exists for ${lang.code}`);
+    assert.equal(dict.apps.paginotetrial.name, "PagiNote");
+    assert.equal(dict.apps.paginotetrial.highlights.split("|").length, 4);
+    assert.ok(dict.apps.paginotetrial.tag.includes("2.0"));
+    assert.ok(dict.apps.paginotetrial.description.includes("Premium"));
     assert.ok(dict.apps.shiftano.name, `shiftano exists for ${lang.code}`);
     assert.ok(dict.apps.batterynivo.name, `batterynivo exists for ${lang.code}`);
     assert.ok(dict.apps.pdfpouch.name, `pdfpouch exists for ${lang.code}`);
