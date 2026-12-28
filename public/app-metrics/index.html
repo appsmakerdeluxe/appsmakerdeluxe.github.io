@@ -149,6 +149,8 @@
     .kpi-amber::before { background: linear-gradient(90deg, #f59e0b, #f97316); }
     .kpi-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
     .coverage-note { display:none; font-size:0.72rem; color:var(--muted); line-height:1.35; margin-top:4px; white-space:normal; }
+    .period-toggle { display:inline-flex; flex-wrap:wrap; gap:.3rem; padding:.25rem; border:1px solid currentColor; border-radius:.6rem; }
+    .period-toggle button[aria-pressed="true"] { font-weight:700; outline:2px solid currentColor; outline-offset:-2px; }
     #metricsSection.show-advanced-info .coverage-note { display:block; }
     .kpi-value { font-size: 1.75rem; font-weight: 800; margin-top: 5px; font-variant-numeric: tabular-nums; }
 
@@ -423,6 +425,12 @@
       </div>
     </section>
 
+    <section class="controls" aria-label="Zeitraum der Geräteinstallationen">
+      <div class="period-toggle" role="group" aria-label="Zeitraum der Geräteinstallationen">
+        <button id="periodAll" type="button" aria-pressed="true">Gesamtzeitraum</button>
+        <button id="period12" type="button" aria-pressed="false">Letzte 12 Monate</button>
+      </div>
+    </section>
     <section class="kpi-grid">
       <div class="kpi-card kpi-blue">
         <div id="kpiDownloadsLabel" class="kpi-label">Geräteinstallationen</div>
@@ -431,7 +439,7 @@
         <div id="kpiDownloadsDelta" class="metric-delta"></div>
       </div>
       <div class="kpi-card kpi-green">
-        <div class="kpi-label">Aktive Installationen</div>
+        <div class="kpi-label">Aktive Installationen (aktuell)</div>
         <div id="kpiActive" class="kpi-value">–</div>
         <div id="kpiActiveDelta" class="metric-delta"></div>
       </div>
@@ -696,24 +704,28 @@
 
     // Only exact device-install totals, never mix cumulative users with device acquisitions or silently treat missing as zero.
     const DOWNLOAD_METRIC = "daily_device_installs_all_reports_v1";
+    const PERIOD_METRIC = "daily_device_installs_last12_calendar_months_v1";
+    let selectedDownloadPeriod = "all";
+    const periodHistory = a => selectedDownloadPeriod==="all" ? a?.downloadHistory : a?.downloadHistory?.last12Months;
+    const periodCount = a => selectedDownloadPeriod==="all" ? a?.totalDownloads : periodHistory(a)?.complete===true ? periodHistory(a).reportedDeviceInstalls : null;
     const safeCount = n => Number.isSafeInteger(n) && n >= 0;
-    const completeDownloads = a => a?.downloadHistory?.metric===DOWNLOAD_METRIC &&
-      a.downloadHistory.complete===true && safeCount(a.totalDownloads);
+    const completeDownloads = a => periodHistory(a)?.metric===(selectedDownloadPeriod==="all"?DOWNLOAD_METRIC:PERIOD_METRIC) &&
+      periodHistory(a).complete===true && safeCount(periodCount(a));
     const safeDate = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : "";
     function downloadsView(a) {
-      const h=a?.downloadHistory;
-      if(h?.metric!==DOWNLOAD_METRIC) return {value:"–",note:"Bericht nicht verfügbar"};
+      const h=periodHistory(a);
+      if(h?.metric!==(selectedDownloadPeriod==="all"?DOWNLOAD_METRIC:PERIOD_METRIC)) return {value:"–",note:"Bericht nicht verfügbar"};
       const read=safeCount(h.monthsRead)?h.monthsRead:0, listed=safeCount(h.monthsListed)?h.monthsListed:0;
       const duration=safeDate(h.from)&&safeDate(h.to) ? "; "+safeDate(h.from)+" bis "+safeDate(h.to) : "";
       const gaps=safeCount(h.missingCalendarMonths)&&h.missingCalendarMonths>0 ? "; "+h.missingCalendarMonths+" Kalendermonate ohne Datei" : "";
       const dayGaps=safeCount(h.missingCalendarDays)&&h.missingCalendarDays>0 ? "; "+h.missingCalendarDays+" Kalendertage ohne Zeile" : "";
-      if(completeDownloads(a))return {value:fmt(a.totalDownloads),note:read+"/"+listed+" Berichte"+duration+gaps+dayGaps};
+      if(completeDownloads(a))return {value:fmt(periodCount(a)),note:read+"/"+listed+" Berichte"+duration+gaps+dayGaps};
       if(safeCount(h.reportedDeviceInstalls)&&read>0)return {value:"≥ "+fmt(h.reportedDeviceInstalls),note:"Teilbestand "+read+"/"+listed+" Berichte"+duration};
       return {value:"–",note:listed?("Berichte noch nicht vollständig: "+read+"/"+listed):h.listingComplete===true?"Keine Installationsberichte verfügbar":"Berichtabruf nicht verfügbar"};
     }
     function downloadsKpi(rows) {
       const known=rows.filter(completeDownloads);
-      const n=known.reduce((sum,a)=>sum+a.totalDownloads,0);
+      const n=known.reduce((sum,a)=>sum+periodCount(a),0);
       return {value:known.length?fmt(n):"–",number:known.length?n:null,completeCount:known.length,
         note:(known.length<rows.length?"Teilsumme: ":"")+known.length+"/"+rows.length+" Apps vollständig aus verfügbaren Berichten"+(known.length<rows.length?"; "+(rows.length-known.length)+" nicht verfügbar / offen":"")};
     }
@@ -731,7 +743,9 @@
 
       document.getElementById("kpiDownloadsLabel").textContent=dlKpi.completeCount<appMetrics.length ? "Geräteinstallationen (Teilsumme)" : "Geräteinstallationen";
       document.getElementById("kpiDownloads").textContent=dlKpi.value;
-      document.getElementById("kpiDownloadsCoverage").textContent=dlKpi.note;
+      const p=appMetrics.map(periodHistory).find(h=>h?.metric===PERIOD_METRIC);
+      const periodDetail=selectedDownloadPeriod==="12" ? "Letzte 12 Kalendermonate inkl. laufendem Monat"+(safeDate(p?.requestedFrom)?": "+safeDate(p.requestedFrom)+" bis "+safeDate(p.requestedThrough):"")+"; nur verfügbare Meldungen. " : "";
+      document.getElementById("kpiDownloadsCoverage").textContent=periodDetail+dlKpi.note;
       document.getElementById("kpiActive").textContent = hasAct ? fmt(active) : "–";
       document.getElementById("kpiRating").textContent = avgR !== null ? avgR.toFixed(2) + " ★" : "–";
       document.getElementById("kpiCrash").textContent = avgC !== null ? (avgC * 100).toFixed(2) + " %" : "–";
@@ -740,7 +754,7 @@
       if (prevVals.length > 0) {
         const comparableDownloadRows=appMetrics.filter(completeDownloads);
         const previousComplete=Object.entries(prevSnapshot||{}).filter(([,v])=>completeDownloads(v));
-        const sameDownloadScope=comparableDownloadRows.length>0&&previousComplete.length===comparableDownloadRows.length&&
+        const sameDownloadScope=selectedDownloadPeriod==="all"&&comparableDownloadRows.length>0&&previousComplete.length===comparableDownloadRows.length&&
           comparableDownloadRows.every(a=>completeDownloads(prevSnapshot?.[a.pkg]));
         const prevDl=sameDownloadScope?comparableDownloadRows.reduce((n,a)=>n+prevSnapshot[a.pkg].totalDownloads,0):null;
         const prevAct = prevVals.reduce((s, v) => s + (typeof v.activeInstalls === "number" ? v.activeInstalls : 0), 0);
@@ -808,8 +822,8 @@
         .filter((a) => currentFilter === "all" || a.cat === currentFilter)
         .filter((a) => !q || a.name.toLowerCase().includes(q) || a.pkg.toLowerCase().includes(q))
         .sort((a, b) => {
-          const va = a[sortBy];
-          const vb = b[sortBy];
+          const va = sortBy==="totalDownloads"?periodCount(a):a[sortBy];
+          const vb = sortBy==="totalDownloads"?periodCount(b):b[sortBy];
           if (typeof va === "string" || typeof vb === "string") {
             const cmp = String(va || "").localeCompare(String(vb || ""), "de");
             return sortDir === "asc" ? cmp : -cmp;
@@ -867,7 +881,7 @@
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
           if (c.id === "totalDownloads") {
             const v=downloadsView(a);
-            const delta=completeDownloads(a)&&completeDownloads(prevSnapshot?.[a.pkg])?renderDelta(a.pkg,"totalDownloads",a.totalDownloads):"";
+            const delta=selectedDownloadPeriod==="all"&&completeDownloads(a)&&completeDownloads(prevSnapshot?.[a.pkg])?renderDelta(a.pkg,"totalDownloads",a.totalDownloads):"";
             return `<td class="num-strong">${consoleLink(a.pkg,v.value)}<span class="coverage-note">${v.note}</span>${delta}</td>`;
           }
           if (c.id === "trend14d") return `<td>${renderSparkline(a.trend14d)}</td>`;
@@ -1107,6 +1121,15 @@
       }, 400);
     }
 
+    function setDownloadPeriod(period) {
+      selectedDownloadPeriod=period==="12"?"12":"all";
+      document.getElementById("periodAll").setAttribute("aria-pressed",String(selectedDownloadPeriod==="all"));
+      document.getElementById("period12").setAttribute("aria-pressed",String(selectedDownloadPeriod==="12"));
+      document.getElementById("kpiDownloadsDelta").textContent="";
+      updateKpis(); renderTable();
+    }
+    document.getElementById("periodAll").addEventListener("click",()=>setDownloadPeriod("all"));
+    document.getElementById("period12").addEventListener("click",()=>setDownloadPeriod("12"));
     function setAdvancedInfo(show) {
       document.getElementById("metricsSection").classList.toggle("show-advanced-info", show);
       document.getElementById("advancedInfoBtn").setAttribute("aria-pressed", String(show));
