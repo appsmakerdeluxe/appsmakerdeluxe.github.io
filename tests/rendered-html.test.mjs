@@ -65,8 +65,12 @@ test("renders the finished German portfolio with real app links", async () => {
     "com.appsmakerdeluxe.herbalunio",
     "com.appsmakerdeluxe.noelstoria",
     "com.appsmakerdeluxe.sirnotethistle",
+    "com.appsmakerdeluxe.mrfiletophat",
   ]) assert.match(html, new RegExp(appId.replaceAll(".", "\\.")));
   assert.match(html, /SirNotethistle/);
+  assert.match(html, /Mr\. Filetophat – PDF Editor/);
+  assert.match(html, /data-app="mrfiletophat"/);
+  assert.match(html, /srcset="\/app-icons\/mrfiletophat\.webp"/i);
   assert.match(html, /Noelstoria/);
   assert.match(html, /Tavlurio Backgammon/);
   assert.match(html, /play\.google\.com\/store\/apps\/details\?id=com\.appsmakerdeluxe\.tavlurio/);
@@ -188,6 +192,10 @@ test("contains all 12 supported languages in translation dictionary", async () =
     assert.ok(dict.apps.noelstoria.tag, `noelstoria tag exists for ${lang.code}`);
     assert.ok(dict.apps.noelstoria.description, `noelstoria description exists for ${lang.code}`);
     assert.ok(dict.apps.sirnotethistle.name, `sirnotethistle exists for ${lang.code}`);
+    assert.equal(dict.apps.mrfiletophat.name, "Mr. Filetophat – PDF Editor");
+    assert.ok(dict.apps.mrfiletophat.tag);
+    assert.ok(dict.apps.mrfiletophat.description);
+    assert.equal(dict.apps.mrfiletophat.highlights.split("|").length, 3);
     if (lang.code === "de") {
       assert.match(dict.apps.brewvori.tag, /Kaffee/);
       assert.match(dict.apps.brewvori.description, /Kaffeewissen/);
@@ -246,6 +254,8 @@ test("keeps final assets and accessibility safeguards in place", async () => {
   await access(new URL("../public/apps/beatskieslite-feature.webp", import.meta.url));
   await access(new URL("../public/apps/noelstoria-feature.webp", import.meta.url));
   await access(new URL("../public/apps/sirnotethistle-feature.webp", import.meta.url));
+  await access(new URL("../public/apps/mrfiletophat-feature.webp", import.meta.url));
+  await access(new URL("../public/app-icons/mrfiletophat.webp", import.meta.url));
   await access(new URL("../public/apps/tavlurio.webp", import.meta.url));
   await access(new URL("../public/apps/glacierfort-prologue.webp", import.meta.url));
   await access(new URL("../public/trailer-solitowers.webp", import.meta.url));
@@ -322,12 +332,13 @@ test("links every catalog card to the app dialog and keeps its store CTA", async
   }
   for (const { code } of SUPPORTED_LANGUAGES) assert.equal(detailCopy[code].length, 3);
   const html = await (await render()).text();
-  assert.equal((html.match(/data-app="/g) ?? []).length, 35);
-  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 35);
+  assert.equal((html.match(/data-app="/g) ?? []).length, 36);
+  assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 36);
   assert.equal((html.match(/data-app="chiliwise"/g) ?? []).length, 1);
   assert.equal((html.match(/data-app="colorwupp"/g) ?? []).length, 1);
+  assert.equal((html.match(/data-app="mrfiletophat"/g) ?? []).length, 1);
   assert.match(html, /\/apps\/colorwupp\.webp/);
   assert.doesNotMatch(html, /class="mobile-spotlight"|has-mobile-spotlight/);
   assert.match(html, /<dialog[^>]+aria-labelledby="app-detail-title"/);
-  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 35);
+  assert.equal((html.match(/class="app-card-actions"/g) ?? []).length, 36);
 });

@@ -216,6 +216,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Weihnachts-Wimmelbild & Rätsel',
         description: 'Märchenhaftes Weihnachts-Wimmelbildabenteuer in Sternwinkel mit sechs liebevoll gestalteten Schauplätzen, kniffligen Rätseln und einer warmen Geschichte. 100 % offline spielbar.',
       },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'PDF-Werkzeuge für Dokumente',
+        description: 'PDFs lesen, scannen, zusammenführen und unterschreiben. Optionales Premium bietet unter anderem OCR und zusätzliche Bearbeitungswerkzeuge.',
+        highlights: 'PDFs lesen und Seiten organisieren|Dokumente scannen, zusammenführen und sichtbare Unterschriften setzen|Optionales Premium: Offline-OCR (Deutsch/Englisch), unterstützte Textbearbeitung und werbefreie Nutzung',
+      },
       sirnotethistle: {
         name: 'SirNotethistle',
         tag: 'Mobile Notenbibliothek & Setlisten',
@@ -510,6 +516,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Christmas Hidden-Object Mystery',
         description: 'A heartwarming Christmas hidden-object adventure in Sternwinkel featuring six richly illustrated scenes, clever puzzles, and a festive story. Fully playable offline.',
+      },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'PDF tools for documents',
+        description: 'Read, scan, merge and sign PDFs. Optional Premium adds OCR and more editing tools.',
+        highlights: 'Read PDFs and organize pages|Scan and merge documents, add visible signatures|Optional Premium: offline OCR (German/English), supported text editing, and no banner ads',
       },
       sirnotethistle: {
         name: 'SirNotethistle',
@@ -806,6 +818,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Objets cachés & énigmes de Noël',
         description: 'Une aventure féerique d’objets cachés de Noël à Sternwinkel avec six scènes illustrées, des énigmes astucieuses et une histoire chaleureuse. 100 % hors ligne.',
       },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'Outils PDF pour documents',
+        description: 'Lisez, numérisez, fusionnez et signez vos PDF. Le mode Premium en option ajoute notamment la reconnaissance de texte et des outils de modification.',
+        highlights: 'Lire des PDF et organiser les pages|Numériser et fusionner des documents, ajouter des signatures visibles|Premium en option : OCR hors ligne (allemand/anglais), modification de texte compatible et suppression des bannières publicitaires',
+      },
       sirnotethistle: {
         name: 'SirNotethistle',
         tag: 'Partitions PDF & Setlists',
@@ -1100,6 +1118,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Aventura navideña de objetos ocultos',
         description: 'Una entrañable aventura navideña de objetos ocultos en Sternwinkel con seis escenarios ilustrados, ingeniosos rompecabezas y una historia festiva. Se puede jugar completamente sin conexión.',
+      },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'Herramientas PDF para documentos',
+        description: 'Lee, escanea, combina y firma archivos PDF. Premium opcional añade OCR y más herramientas de edición.',
+        highlights: 'Leer PDF y organizar páginas|Escanear y combinar documentos, añadir firmas visibles|Premium opcional: OCR sin conexión (alemán/inglés), edición de texto compatible y sin anuncios de banner',
       },
       sirnotethistle: {
         name: 'SirNotethistle',
@@ -1396,6 +1420,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'مغامرة أشياء مخفية وألغاز شتوية',
         description: 'مغامرة شتوية دافئة للأشياء المخفية في شتيرنوينكل تضم ستة مشاهد مرسومة بعناية وألغازاً ذكية وقصة مؤثرة. 100% بدون إنترنت.',
       },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'أدوات PDF للمستندات',
+        description: 'اقرأ ملفات PDF وامسحها ضوئيًا وادمجها ووقّعها. يضيف الإصدار المميز الاختياري التعرف على النصوص وأدوات تحرير إضافية.',
+        highlights: 'قراءة ملفات PDF وتنظيم الصفحات|مسح المستندات ودمجها وإضافة توقيعات مرئية|الإصدار المميز الاختياري: التعرف على النصوص دون اتصال (الألمانية والإنجليزية)، وتحرير النصوص المدعومة، وإزالة إعلانات البانر',
+      },
       sirnotethistle: {
         name: 'SirNotethistle',
         tag: 'مكتبة النوتات الموسيقية وقوائم العرض',
@@ -1690,6 +1720,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'ماجراجویی اشیای پنهان و معمای زمستانی',
         description: 'ماجراجویی دل‌نشین اشیای پنهان در روستای برفی اشترن‌وینکل با شش صحنه مصور، معماهای هوشمندانه و داستانی گرم. ۱۰۰٪ آفلاین.',
+      },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'ابزارهای PDF برای اسناد',
+        description: 'فایل‌های PDF را بخوانید، اسکن و ادغام کنید و امضا کنید. نسخهٔ پریمیوم اختیاری قابلیت تشخیص متن و ابزارهای ویرایش بیشتری دارد.',
+        highlights: 'خواندن PDF و مرتب‌سازی صفحات|اسکن و ادغام اسناد و افزودن امضای قابل مشاهده|پریمیوم اختیاری: تشخیص متن آفلاین (آلمانی و انگلیسی)، ویرایش متن پشتیبانی‌شده و حذف تبلیغات بنری',
       },
       sirnotethistle: {
         name: 'SirNotethistle',
@@ -1986,6 +2022,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'クリスマス探し物＆謎解き冒険',
         description: '雪の村シュテルンヴィンケルを舞台に、6つの美しいシーンと多彩なパズル、心温まる物語を楽しめるクリスマス探し物アドベンチャー。100%オフライン。',
       },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: '書類のためのPDFツール',
+        description: 'PDFの閲覧、スキャン、結合、署名ができます。任意のPremiumではOCRや追加の編集ツールを利用できます。',
+        highlights: 'PDFの閲覧とページ整理|書類をスキャン・結合し、目に見える署名を追加|任意のPremium：オフラインOCR（ドイツ語・英語）、対応するテキストの編集、バナー広告の非表示',
+      },
       sirnotethistle: {
         name: 'SirNotethistle',
         tag: 'モバイル楽譜ライブラリ＆セットリスト',
@@ -2280,6 +2322,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: '圣诞寻物与解谜冒险',
         description: '在雪夜村庄星角展开温馨的圣诞寻物冒险，包含六个精美插画场景、巧思谜题与动人故事。100%离线。',
+      },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: '文档 PDF 工具',
+        description: '阅读、扫描、合并 PDF 并添加签名。可选的高级版提供 OCR 和更多编辑工具。',
+        highlights: '阅读 PDF 并整理页面|扫描、合并文档并添加可见签名|可选高级版：离线 OCR（德语/英语）、支持的文本编辑及去除横幅广告',
       },
       sirnotethistle: {
         name: 'SirNotethistle',
@@ -2576,6 +2624,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Avventura natalizia di oggetti nascosti',
         description: 'Una calda avventura natalizia di oggetti nascosti a Sternwinkel con sei scenari illustrati, enigmi ingegnosi e una storia toccante. 100% offline.',
       },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'Strumenti PDF per documenti',
+        description: 'Leggi, scansiona, unisci e firma i PDF. Premium facoltativo aggiunge OCR e altri strumenti di modifica.',
+        highlights: 'Leggere PDF e organizzare le pagine|Scansionare e unire documenti, aggiungere firme visibili|Premium facoltativo: OCR offline (tedesco/inglese), modifica del testo supportato e rimozione dei banner pubblicitari',
+      },
       sirnotethistle: {
         name: 'SirNotethistle',
         tag: 'Spartiti PDF e Scalette',
@@ -2870,6 +2924,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Aventura natalina de objetos ocultos',
         description: 'Uma encantadora aventura natalina de objetos ocultos em Sternwinkel com seis cenários ilustrados, quebra-cabeças criativos e uma história acolhedora. Jogo totalmente offline.',
+      },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'Ferramentas PDF para documentos',
+        description: 'Leia, digitalize, combine e assine PDFs. O Premium opcional acrescenta OCR e mais ferramentas de edição.',
+        highlights: 'Ler PDFs e organizar páginas|Digitalizar e juntar documentos, adicionar assinaturas visíveis|Premium opcional: OCR offline (alemão/inglês), edição de texto compatível e remoção de anúncios em banner',
       },
       sirnotethistle: {
         name: 'SirNotethistle',
@@ -3166,6 +3226,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         tag: 'Рождественский поиск предметов и загадки',
         description: 'Уютное рождественское приключение с поиском предметов в Штернвинкеле: шесть атмосферных сцен, увлекательные головоломки и добрая история. 100% офлайн.',
       },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'Инструменты PDF для документов',
+        description: 'Читайте, сканируйте, объединяйте и подписывайте PDF. Дополнительная версия Premium включает OCR и другие инструменты редактирования.',
+        highlights: 'Чтение PDF и организация страниц|Сканирование и объединение документов, добавление видимых подписей|Дополнительная версия Premium: офлайн-OCR (немецкий/английский), редактирование поддерживаемого текста и удаление баннерной рекламы',
+      },
       sirnotethistle: {
         name: 'SirNotethistle',
         tag: 'Мобильная библиотека нот и сет-листы',
@@ -3460,6 +3526,12 @@ export const translations: Record<LanguageCode, TranslationSchema> = {
         name: 'Noelstoria',
         tag: 'Kış Gizli Nesne ve Bulmaca Macerası',
         description: 'Sternwinkel’de altı özenle çizilmiş sahne, zekice bulmacalar ve sıcak bir hikâye sunan büyülü bir kış gizli nesne macerası. Tamamen çevrimdışı oynanabilir.',
+      },
+      mrfiletophat: {
+        name: 'Mr. Filetophat – PDF Editor',
+        tag: 'Belgeler için PDF araçları',
+        description: 'PDF okuyun, tarayın, birleştirin ve imzalayın. İsteğe bağlı Premium, OCR ve daha fazla düzenleme aracı ekler.',
+        highlights: 'PDF okuyun ve sayfaları düzenleyin|Belgeleri tarayın, birleştirin ve görünür imzalar ekleyin|İsteğe bağlı Premium: çevrimdışı OCR (Almanca/İngilizce), desteklenen metinleri düzenleme ve banner reklamlarının kaldırılması',
       },
       sirnotethistle: {
         name: 'SirNotethistle',

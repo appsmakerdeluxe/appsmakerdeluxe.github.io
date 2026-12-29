@@ -36,6 +36,7 @@ export const appHighlights: Record<keyof TranslationSchema["apps"], Highlights> 
   noelstoria: ["Sechs Schauplätze in Sternwinkel|Versteckte Gegenstände und Rätsel|Weihnachtsgeschichte offline erleben", "Six locations in Sternwinkel|Hidden objects and puzzles|Enjoy a Christmas story offline"],
   tavlurio: ["Drei KI-Spielstärken|Geführte Übungen|Fünf Brettdesigns und offline spielbar", "Three AI difficulty levels|Guided practice|Five board designs and offline play"],
   glacierfortprologue: ["Zuflucht im verschneiten Berg errichten|Bewohner versorgen|Die Geschichte unter dem Eis entdecken", "Build a shelter in a snowy mountain|Look after your residents|Uncover the story beneath the ice"],
+  mrfiletophat: ["PDFs lesen und Seiten organisieren|Dokumente scannen und zusammenführen|Optionales Premium: Offline-OCR und zusätzliche Bearbeitung", "Read PDFs and organize pages|Scan and merge documents|Optional Premium: offline OCR and additional editing"],
   sirnotethistle: ["PDF-Noten lesen und markieren|Setlisten für Auftritte organisieren|Mit Metronom üben – offline nutzbar", "Read and annotate PDF sheet music|Organize setlists for performances|Practice with a metronome offline"],
 };
 

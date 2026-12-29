@@ -367,6 +367,13 @@ const APPS_META = [
     tone: "green wide",
     category: "phone" as const,
   },
+  {
+    key: "mrfiletophat" as const,
+    image: "/apps/mrfiletophat-feature.webp",
+    url: "https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.mrfiletophat",
+    tone: "blue wide",
+    category: "phone" as const,
+  },
 ];
 
 const initialBackApp = APPS_META.find((a) => a.key === "everago")!;
@@ -382,7 +389,7 @@ const otherHeroApps = APPS_META.filter(
 
 export const HERO_APPS = [initialBackApp, initialMainApp, ...otherHeroApps];
 
-const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "sirnotethistle", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
+const mobileAppIcons = new Set<string>(["batterynivo", "beatskieslite", "brewvori", "buymorrow", "callblockerplus", "chiliwise", "daymigo", "dialvexa", "dialvori", "everago", "glacierfortprologue", "herbalunio", "indexgenie", "kavorenza", "lemivo", "luxcue", "mahlvori", "mosaquli", "mylovecalculator", "niwajoridemo", "noelstoria", "petalnori", "reframiq", "riftivo", "riftivo3d", "rotiluma", "shiftano", "sirnotethistle", "mrfiletophat", "solitowers", "stimmivo", "storivio", "tavlurio", "tavolunio", "wallivex"]);
 const catalogCopy: Record<string, readonly [string, string]> = {
   de: ["Apps suchen", "Keine passenden Apps gefunden."],
   en: ["Search apps", "No matching apps found."],
