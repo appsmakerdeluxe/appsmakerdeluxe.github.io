@@ -459,9 +459,10 @@
       <button id="advancedInfoBtn" type="button" aria-pressed="false" aria-controls="kpiDownloadsCoverage tableBody">Erweiterte Infos</button>
       <input id="searchInput" class="search-input" type="search" placeholder="App oder Paketname suchen…" />
       <div class="filter-group">
-        <button class="chip active" data-filter="all" type="button">Alle</button>
+        <button class="chip active" data-filter="all" type="button">Aktive Apps</button>
         <button class="chip" data-filter="phone" type="button">Android</button>
         <button class="chip" data-filter="wearos" type="button">Wear OS</button>
+        <button class="chip" data-filter="archive" type="button">Archiv</button>
       </div>
     </section>
 
@@ -567,11 +568,11 @@
       { name: "LuxCue", pkg: "de.appsmakerdeluxe.luxcue", cat: "phone" },
       { name: "ChiliWise", pkg: "de.appsmakerdeluxe.chiliwise", cat: "phone" },
       { name: "Kavorenza", pkg: "de.appsmakerdeluxe.Kavorenza", cat: "phone" },
-      { name: "PagiNote Trial", pkg: "com.appsmakerdeluxe.paginotetrial", cat: "phone" },
+      { name: "PagiNote Trial (Archiv)", pkg: "com.appsmakerdeluxe.paginotetrial", cat: "phone", archived: true },
       { name: "Stimmivo", pkg: "de.appsmakerdeluxe.stimmivo", cat: "phone" },
       { name: "Shiftano", pkg: "de.appsmakerdeluxe.shiftano", cat: "phone" },
       { name: "BatteryNivo", pkg: "de.appsmakerdeluxe.batterynivo", cat: "phone" },
-      { name: "PDFPouch", pkg: "com.appsmakerdeluxe.pdfpouch", cat: "phone" },
+      { name: "PDFPouch (Archiv)", pkg: "com.appsmakerdeluxe.pdfpouch", cat: "phone", archived: true },
       { name: "SoliTowers", pkg: "com.appsmakerdeluxe.solitowers", cat: "phone" },
       { name: "Wallivex", pkg: "com.appsmakerdeluxe.wallivex", cat: "phone" },
       { name: "Reframiq", pkg: "com.appsmakerdeluxe.reframiq", cat: "phone" },
@@ -587,7 +588,8 @@
       { name: "Tavlurio Backgammon", pkg: "com.appsmakerdeluxe.tavlurio", cat: "phone" },
       { name: "GlacierFort: Prolog", pkg: "com.appsmakerdeluxe.glacierfortprologue", cat: "phone" },
       { name: "Noelstoria", pkg: "com.appsmakerdeluxe.noelstoria", cat: "phone" },
-      { name: "SirNotethistle", pkg: "com.appsmakerdeluxe.sirnotethistle", cat: "phone" }
+      { name: "Sir Notethistle", pkg: "com.appsmakerdeluxe.sirnotethistle", cat: "phone" },
+      { name: "Mr. Filetophat", pkg: "com.appsmakerdeluxe.mrfiletophat", cat: "phone" }
     ];
 
     const COLUMNS = [
@@ -643,7 +645,7 @@
         if (!raw) return;
         const s = JSON.parse(raw);
         if (typeof s.q === "string") document.getElementById("searchInput").value = s.q;
-        if (s.filter === "all" || s.filter === "phone" || s.filter === "wearos") {
+        if (s.filter === "all" || s.filter === "phone" || s.filter === "wearos" || s.filter === "archive") {
           currentFilter = s.filter;
           document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.filter === currentFilter));
         }
@@ -820,7 +822,7 @@
 
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const rows = appMetrics
-        .filter((a) => currentFilter === "all" || a.cat === currentFilter)
+        .filter((a) => currentFilter === "archive" ? a.archived === true : a.archived !== true && (currentFilter === "all" || a.cat === currentFilter))
         .filter((a) => !q || a.name.toLowerCase().includes(q) || a.pkg.toLowerCase().includes(q))
         .sort((a, b) => {
           const va = sortBy==="totalDownloads"?periodCount(a):a[sortBy];
@@ -911,6 +913,7 @@
           if (c.id === "admobEcpm") return `<td>${typeof a.admobEcpm === "number" ? a.admobEcpm.toFixed(2) + " €" : "–"}</td>`;
           if (c.id === "pkg") return `<td style="color:var(--muted);font-size:0.8rem">${a.pkg}</td>`;
           if (c.id === "note") return `<td><input class="note-input" data-pkg="${a.pkg}" value="${(notesMap[a.pkg] || "").replace(/"/g, "&quot;")}" placeholder="Notiz…" /></td>`;
+          if (c.id === "link" && a.archived === true) return `<td>–</td>`;
           if (c.id === "link") return `<td><a class="store-link" href="https://play.google.com/store/apps/details?id=${encodeURIComponent(a.pkg)}" target="_blank" rel="noreferrer">Play ↗</a></td>`;
           return "<td>–</td>";
         }).join("");
