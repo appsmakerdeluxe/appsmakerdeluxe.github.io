@@ -462,7 +462,7 @@
         <button class="chip active" data-filter="all" type="button">Aktive Apps</button>
         <button class="chip" data-filter="phone" type="button">Android</button>
         <button class="chip" data-filter="wearos" type="button">Wear OS</button>
-        <button class="chip" data-filter="archive" type="button">Archiv</button>
+        <button class="chip" data-filter="archive" type="button">Archiv / Weitere</button>
       </div>
     </section>
 
@@ -553,6 +553,7 @@
     } catch {}
 
     const APPS = [
+      { name: "ColorWupp", pkg: "com.appsmakerdeluxe.colorwupp", cat: "phone" },
       { name: "Daymigo", pkg: "de.appsmakerdeluxe.daymigo", cat: "phone" },
       { name: "Lemivo", pkg: "de.appsmakerdeluxe.lemivo", cat: "phone" },
       { name: "Dialvori", pkg: "de.appsmakerdeluxe.dialvori", cat: "wearos" },
@@ -880,7 +881,7 @@
       tbody.innerHTML = rows.map((a, idx) => {
         const cells = activeCols.map((c) => {
           if (c.id === "rank") return `<td class="rank-cell">${idx + 1}</td>`;
-          if (c.id === "name") return `<td class="app-title">${a.name}</td>`;
+          if (c.id === "name") return `<td class="app-title">${escapeAppName(a.name)}</td>`;
           if (c.id === "cat") return `<td><span class="badge ${a.cat === "wearos" ? "badge-wearos" : "badge-phone"}">${a.cat === "wearos" ? "Wear OS" : "Android"}</span></td>`;
           if (c.id === "totalDownloads") {
             const v=downloadsView(a);
@@ -987,6 +988,56 @@
       if (googleIdToken !== token) unlockDashboard(token);
     }
 
+    // The Studio catalogue supplies current listings even before the first Play report.
+    // Report and previous-snapshot packages are retained separately; unavailable data is not zero.
+    const validPackage = pkg => typeof pkg === "string" && pkg.length <= 160 && /^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+$/.test(pkg);
+    const escapeAppName = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function parseStudioList(data) {
+      if (data?.["@type"] !== "ItemList" || !Array.isArray(data.itemListElement) || data.itemListElement.length < 20 || data.itemListElement.length > 200) return null;
+      const out = new Map();
+      for (const item of data.itemListElement) {
+        try {
+          const match = /^https:\/\/play\.google\.com\/store\/apps\/details\?id=([A-Za-z0-9_.]+)(?:&[^#]*)?$/.exec(item.url || "");
+          const pkg = match?.[1], name = item.name?.trim();
+          if (!validPackage(pkg) || typeof name !== "string" || !name || name.length > 150 || out.has(pkg)) return null;
+          out.set(pkg, name);
+        } catch { return null; }
+      }
+      return out;
+    }
+    async function loadStudioList() {
+      try {
+        const res = await fetch(new URL("../", window.location.href), {cache:"no-cache", credentials:"omit"});
+        if (!res.ok) return null;
+        const page = new DOMParser().parseFromString(await res.text(), "text/html");
+        for (const script of page.querySelectorAll('script[type="application/ld+json"]')) {
+          try { const list = parseStudioList(JSON.parse(script.textContent)); if (list) return list; } catch {}
+        }
+      } catch {}
+      return null;
+    }
+    function syncAppCatalog(roster, reports) {
+      const byPkg = new Map(APPS.map(a => [a.pkg, a]));
+      const discovered = new Set([...(roster ? roster.keys() : []), ...reports, ...Object.keys(prevSnapshot || {})]);
+      for (const pkg of discovered) {
+        if (!validPackage(pkg) || byPkg.has(pkg)) continue;
+        const short = pkg.split(".").pop();
+        const name = roster?.get(pkg) || short.charAt(0).toUpperCase()+short.slice(1);
+        byPkg.set(pkg, {name, pkg, cat:"phone"});
+      }
+      const previousRows = new Map(appMetrics.map(a=>[a.pkg,a]));
+      const next = [...byPkg.values()].map(a => {
+        if (!roster) return a;
+        const listed = roster.has(a.pkg);
+        const base = a.name.replace(/ \((?:Archiv|nicht im Katalog)\)$/, "");
+        // Existing explicitly archived packages stay historical unless actually relisted.
+        const name = listed ? base : base + (a.archived && a.name.endsWith("(Archiv)") ? " (Archiv)" : " (nicht im Katalog)");
+        return {...a, name, archived:!listed};
+      });
+      APPS.splice(0, APPS.length, ...next);
+      appMetrics = next.map(a => ({...previousRows.get(a.pkg), ...a}));
+    }
+
     async function loadLiveMetrics(fresh = false) {
       if (!googleIdToken) return;
       const progressCard = document.querySelector(".progress-card");
@@ -1003,7 +1054,9 @@
           }
         }
       } catch {}
-      setProgress(0, APPS.length, "Suche nach neuen Apps in der Play Console…");
+      setProgress(0, APPS.length, "Gleiche Studio-Katalog und Google-Berichte ab…");
+      const rosterPromise = loadStudioList();
+      let reportPackages = [];
       try {
         const appsRes = await fetch(`${WORKER_URL}/apps`, {
           headers: { Authorization: `Bearer ${googleIdToken}` }
@@ -1012,34 +1065,13 @@
           lockDashboard("Sitzung abgelaufen oder nicht berechtigt. Bitte erneut anmelden.");
           return;
         }
-        const appsData = await appsRes.json();
-        if (Array.isArray(appsData.packages)) {
-          for (const pkg of appsData.packages) {
-            if (!APPS.some((a) => a.pkg === pkg)) {
-              const short = pkg.split(".").pop() || pkg;
-              const pretty = short.charAt(0).toUpperCase() + short.slice(1);
-              APPS.push({ name: pretty, pkg, cat: "phone" });
-              appMetrics.push({
-                name: pretty,
-                pkg,
-                cat: "phone",
-                totalDownloads: null,
-                activeInstalls: null,
-                dailyInstalls: null,
-                dailyUninstalls: null,
-                dailyUpgrades: null,
-                installEvents: null,
-                uninstallEvents: null,
-                updateEvents: null,
-                avgRating: null,
-                reviewCount: null,
-                crashRate: null,
-                anrRate: null
-              });
-            }
-          }
-        }
+        const appsData = appsRes.ok ? await appsRes.json() : null;
+        if (Array.isArray(appsData?.packages)) reportPackages = appsData.packages.filter(validPackage).slice(0,200);
       } catch {}
+      const roster = await rosterPromise;
+      syncAppCatalog(roster, reportPackages);
+      updateKpis();
+      renderTable();
 
       let completed = 0;
       let nextIdx = 0;
