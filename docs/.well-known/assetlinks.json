@@ -1,6 +1,8 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.appsmakerdeluxe.tavolunio",
@@ -9,6 +11,18 @@
         "9A:30:D4:06:8A:9F:81:08:62:80:9C:37:8E:C7:68:17:69:6B:B4:F6:A3:79:75:6D:BB:36:E4:FA:F8:1C:01:B6",
         "E9:7C:0C:B8:8B:3B:75:B6:75:D3:A2:09:AA:20:12:92:FC:92:11:59:A1:D8:2B:C8:CC:21:5B:FD:56:6F:8B:39"
       ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "sha256_cert_fingerprints": [
+        "7D:F1:DB:45:64:E2:0A:37:6B:43:23:97:E3:FB:17:47:B7:D6:B1:5F:89:DF:B9:4B:B7:BD:3A:F2:A5:2B:49:4E"
+      ],
+      "namespace": "android_app",
+      "package_name": "com.appsmakerdeluxe.tavlurio"
     }
   }
 ]

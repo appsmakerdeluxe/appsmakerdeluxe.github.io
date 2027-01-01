@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Tavlurio Backgammon</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a211c; color: #fff1d2; font: 1.1rem system-ui; }
+    main { width: min(28rem, 85vw); text-align: center; }
+    a { color: #ffda84; }
+    #open { display: block; padding: 1rem; border-radius: .65rem; background: #f0c470; color: #211708; font-weight: bold; text-decoration: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tavlurio Backgammon</h1>
+    <p id="status" role="status">Open this invitation in Tavlurio.</p>
+    <a id="open" hidden>Open Tavlurio</a>
+    <p><a id="install" href="https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.tavlurio">Get the app on Google Play</a></p><p id="retry">After installing, tap the same invitation link again before it expires.</p>
+  </main>
+  <script>
+    const german = navigator.language.toLowerCase().startsWith("de");
+    const status = document.getElementById("status");
+    const open = document.getElementById("open");
+    if (german) {
+      document.documentElement.lang = "de";
+      document.getElementById("install").textContent = "App bei Google Play laden";
+      document.getElementById("retry").textContent = "Nach der Installation denselben Einladungslink erneut antippen, bevor er abläuft.";
+    }
+    // Keep room details in the fragment, which is not part of the HTTP request.
+    const invite = /^#([a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})\/([a-f0-9]{12})$/i.exec(location.hash);
+    if (invite) {
+      status.textContent = german ? "Öffne diese Einladung in Tavlurio." : "Open this invitation in Tavlurio.";
+      open.textContent = german ? "Tavlurio öffnen" : "Open Tavlurio";
+      open.href = "tavlurio://join/" + invite[1].toLowerCase() + "/" + invite[2].toUpperCase();
+      open.hidden = false;
+      // Verified Android App Links are intercepted before this page. In browsers, forward only the public store URL.
+      location.replace("https://play.google.com/store/apps/details?id=com.appsmakerdeluxe.tavlurio");
+    } else {
+      status.textContent = german ? "Dieser Einladungslink ist ungültig." : "This invitation link is invalid.";
+    }
+  </script>
+</body>
+</html>
